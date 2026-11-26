@@ -397,7 +397,7 @@ img {
 
 .siatka-kart-walut {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--odstep-4);
   margin-bottom: var(--odstep-5);
 }

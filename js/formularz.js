@@ -5,17 +5,18 @@
  * obsługę zdarzeń (submit, input, change, click) oraz generowanie podsumowania.
  */
 
-// Aktualne kursy referencyjne NBP do weryfikacji progów alertów
+// Aktualne kursy referencyjne NBP (zgodne z najnowszymi danymi z 13.11.2026)
 const KURSY_REFERENCYJNE = {
-  EUR: 4.3873,
-  USD: 3.9199,
-  GBP: 5.2593,
-  CHF: 4.7925,
+  EUR: 4.4070,
+  USD: 3.9852,
+  GBP: 5.2737,
+  CHF: 4.7618,
+  AUD: 2.7083,
+  JPY: 0.024927,
   NOK: 0.4179,
   SEK: 0.3989,
   CZK: 0.1802,
   HUF: 1.2080,
-  JPY: 2.5840,
   CAD: 2.8712
 };
 
