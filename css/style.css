@@ -2555,3 +2555,54 @@ img {
   font-size: 0.95rem;
   line-height: 1.6;
 }
+
+
+/* ==========================================================
+   Baner otwierający na stronie głównej z grafiką wykresu
+   ========================================================== */
+
+.baner-glowny {
+  background-color: var(--kolor-powierzchnia);
+  border: 1px solid var(--kolor-obramowanie);
+  border-radius: var(--promien);
+  padding: var(--odstep-5);
+  box-shadow: var(--cien);
+  margin-bottom: var(--odstep-5);
+}
+
+.baner-glowny-siatka {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: var(--odstep-5);
+}
+
+.baner-glowny-tresc {
+  display: flex;
+  flex-direction: column;
+}
+
+.baner-glowny .hero-grafika {
+  background-color: var(--kolor-tlo);
+  padding: var(--odstep-3);
+  border-radius: var(--promien);
+  border: 1px solid var(--kolor-obramowanie);
+  box-shadow: none;
+}
+
+.baner-glowny .podpis-grafiki {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 992px) {
+  .baner-glowny-siatka {
+    grid-template-columns: 1fr;
+    gap: var(--odstep-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .baner-glowny {
+    padding: var(--odstep-3);
+  }
+}

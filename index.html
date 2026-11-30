@@ -55,19 +55,28 @@
         </ol>
       </nav>
 
-      <!-- Nagłówek strony (identyczny styl jak na wszystkich podstronach) -->
-      <header class="podstrona-naglowek">
-        <span class="nadtytul">Inżynieria i analiza danych finansowych</span>
-        <h1 id="tytul-hero" class="tytul-podstrony">Interaktywna platforma analizy kursów walut NBP</h1>
-        <p class="podstrona-opis">
-          Śledź dzienne notowania, analizuj trendy historyczne 6 głównych walut światowych oraz błyskawicznie przeliczaj kwoty według oficjalnych kursów średnich (Tabela A) oraz kupna i sprzedaży (Tabela C).
-        </p>
-        <div class="hero-przyciski naglowek-przyciski">
-          <a href="#sekcja-kalkulator" class="przycisk przycisk-glowny">Otwórz kalkulator walut</a>
-          <a href="dane.html" class="przycisk przycisk-drugorzedny">Przeglądaj pełną tabelę</a>
-          <a href="analiza.html" class="przycisk przycisk-drugorzedny">Panel analizy i wykresów</a>
+      <!-- Nagłówek strony z grafiką wykresu (spójna typografia z podstronami) -->
+      <section class="baner-glowny" aria-labelledby="tytul-hero">
+        <div class="baner-glowny-siatka">
+          <header class="baner-glowny-tresc">
+            <span class="nadtytul">Inżynieria i analiza danych finansowych</span>
+            <h1 id="tytul-hero" class="tytul-podstrony">Interaktywna platforma analizy kursów walut NBP</h1>
+            <p class="podstrona-opis">
+              Śledź dzienne notowania, analizuj trendy historyczne 6 głównych walut światowych oraz błyskawicznie przeliczaj kwoty według oficjalnych kursów średnich (Tabela A) oraz kupna i sprzedaży (Tabela C).
+            </p>
+            <div class="hero-przyciski naglowek-przyciski">
+              <a href="#sekcja-kalkulator" class="przycisk przycisk-glowny">Otwórz kalkulator walut</a>
+              <a href="dane.html" class="przycisk przycisk-drugorzedny">Przeglądaj pełną tabelę</a>
+              <a href="analiza.html" class="przycisk przycisk-drugorzedny">Panel analizy i wykresów</a>
+            </div>
+          </header>
+
+          <figure class="hero-grafika">
+            <img src="img/hero-finanse.svg" alt="Wizualizacja wykresu wahań kursów walut oraz symboli EUR, USD i PLN" width="520" height="320">
+            <figcaption class="podpis-grafiki">Wizualizacja dynamiki rynku walutowego i relacji kursowych do złotego (PLN).</figcaption>
+          </figure>
         </div>
-      </header>
+      </section>
 
       <!-- Sekcja popularnych walut (Szybki podgląd rynkowy) -->
       <section class="sekcja-popularne" aria-labelledby="tytul-popularne">
