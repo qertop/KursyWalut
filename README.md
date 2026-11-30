@@ -1,6 +1,6 @@
 # KursyWalut
 
-Interaktywna witryna internetowa prezentująca i analizująca historyczne oraz bieżące kursy walut Narodowego Banku Polskiego (Tabela A i C).
+Interaktywna witryna internetowa prezentująca i analizująca historyczne oraz bieżące kursy walut Narodowego Banku Polskiego (Tabela A i C), z systemem kont użytkowników (logowanie i rejestracja) oraz alertami kursowymi.
 
 Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *Inżynieria i analiza danych*, III rok, rok akademicki 2026/2027).
 
@@ -11,38 +11,37 @@ Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *I
 
 ## Funkcje aplikacji
 
-- **Kalkulator walut** (`index.html`) – przeliczanie kwot między wybranymi walutami (w tym PLN) po kursie średnim NBP (Tabela A) lub w trybie wymiany kantorowej (kurs kupna/sprzedaży z Tabeli C) z wybranego dnia oraz dynamiczny mini-wykres trendu.
-- **Tabela kursów** (`dane.html`) – dynamicznie generowana tabela ze 246 notowaniami historycznymi NBP (6 walut × 41 dni sesyjnych), filtrowanie po walucie, zakresie dat i wyszukiwarce tekstowej, szybkie kategorie, sortowanie po wszystkich 8 kolumnach oraz paginacja.
-- **Panel analizy i wykresów** (`analiza.html`) – 5 dynamicznie wyliczanych wskaźników statystycznych (Min, Max, Średnia, Zmiana, Rozstęp), wykres Chart.js (liniowy, obszarowy, słupkowy) dla 4 horyzontów czasowych, ranking TOP 3 wzrostów i spadków oraz porównywarka dwóch walut.
-- **Formularz alertu kursowego** (`formularz.html`) – 14 kontrolek pogrupowanych w 3 sekcje `fieldset`, walidacja HTML5 + 3 dodatkowe reguły w JavaScript (weryfikacja telefonu dla SMS, walidacja dni roboczych NBP, kontrola realizmu progu) oraz podsumowanie generowane na stronie.
+- **Kalkulator walut** (`public/index.html`) – przeliczanie kwot między 6 podstawowymi walutami (EUR, USD, GBP, CHF, JPY, AUD) i PLN po kursie średnim NBP (Tabela A) lub w trybie wymiany kantorowej (kurs kupna/sprzedaży z Tabeli C) z wybranego dnia oraz dynamiczny mini-wykres trendu.
+- **Tabela kursów** (`public/dane.html`) – dynamicznie generowana tabela z 246 notowaniami historycznymi NBP (6 walut × 41 dni sesyjnych), filtrowanie po walucie, zakresie dat i wyszukiwarce tekstowej, szybkie kategorie, sortowanie po wszystkich 8 kolumnach oraz paginacja.
+- **Panel analizy i wykresów** (`public/analiza.html`) – 5 dynamicznie wyliczanych wskaźników statystycznych (Min, Max, Średnia, Zmiana, Rozstęp), wykres Chart.js (liniowy, obszarowy, słupkowy) dla 4 horyzontów czasowych, ranking TOP 3 wzrostów i spadków oraz porównywarka dwóch walut.
+- **System kont (Logowanie i Rejestracja)** (`public/logowanie.html`, `public/rejestracja.html`) – zakładanie konta z danymi kontaktowymi (imię i nazwisko, e-mail, telefon, silne hasło ze wskaźnikiem siły) oraz logowanie wysyłane przez `fetch` do `/api/register` i `/api/login` (Node + Express + PostgreSQL na Render).
+- **Formularz alertu kursowego** (`public/formularz.html`) – 11 kontrolek w 2 sekcjach `fieldset` (parametry walutowe + kanał dostarczenia i zgody), dostępny do zatwierdzenia wyłącznie po zalogowaniu; walidacja HTML5 + 3 reguły JS oraz dynamiczne podsumowanie zlecenia na stronie.
 - **Tryb jasny / ciemny** – przełącznik dostępny na każdej podstronie, zapamiętywany w `localStorage` i automatycznie dostosowujący kolory wykresów Chart.js.
 
-## Podstrony
+## Podstrony (katalog `public/`)
 
 | Strona | Zawartość |
 |---|---|
-| `index.html` | strona główna, karty popularnych walut, kalkulator, mini-wykres |
-| `dane.html` | tabela kursów z filtrami, wyszukiwarką, sortowaniem i paginacją |
-| `analiza.html` | panel statystyczny, wykres główny Chart.js, ranking TOP 3, porównywarka |
-| `formularz.html` | konfigurator alertu kursowego z walidacją HTML5 i JS |
-| `o-projekcie.html` | opis projektu, architektura, technologie i źródła danych |
+| `public/index.html` | strona główna, karty 6 popularnych walut, kalkulator, mini-wykres |
+| `public/dane.html` | tabela kursów z filtrami, wyszukiwarką, sortowaniem i paginacją |
+| `public/analiza.html` | panel statystyczny, wykres główny Chart.js, ranking TOP 3, porównywarka |
+| `public/formularz.html` | konfigurator alertu kursowego (aktywacja wymaga zalogowania) |
+| `public/logowanie.html` | formularz logowania użytkownika (`POST /api/login`) |
+| `public/rejestracja.html` | formularz rejestracji konta z e-mailem i telefonem (`POST /api/register`) |
+| `public/o-projekcie.html` | opis projektu, architektura, technologie i źródła danych |
 
-## Instrukcja uruchomienia
+## Uruchomienie i hosting
 
-Projekt działa lokalnie w dowolnej nowoczesnej przeglądarce internetowej (Chrome, Firefox, Edge, Safari) i **nie wymaga instalacji serwera ani dodatkowych narzędzi**:
-
-1. Pobierz lub sklonuj repozytorium na dysk.
-2. Otwórz plik `index.html` bezpośrednio w przeglądarce.
-3. Nawiguj między podstronami za pomocą górnego menu.
-
-*(Do załadowania biblioteki Chart.js z CDN wymagany jest dostęp do internetu; pozostałe funkcje i dane działają również offline.)*
+- **Lokalnie (podgląd statyczny):** otwórz `public/index.html` bezpośrednio w dowolnej nowoczesnej przeglądarce (Chrome, Firefox, Edge, Safari) — wszystkie ścieżki są względne.
+- **Z backendem (Node + Express / Render):** aplikacja hostowana jest jako Web Service na **Render** z bazą **PostgreSQL**. Darmowy serwer przechodzi w stan uśpienia po 15 minutach bezczynności, więc pierwsze wejście / logowanie może potrwać ok. 30 sekund.
 
 ## Technologie i źródła
 
-- **Technologie:** HTML5 · CSS3 (Flexbox, Grid, Custom Properties, RWD) · czysty JavaScript (ES6+) · [Chart.js](https://www.chartjs.org/)
+- **Front-end:** HTML5 · CSS3 (Flexbox, Grid, Custom Properties, RWD) · czysty JavaScript (ES6+) · [Chart.js](https://www.chartjs.org/)
+- **Back-end i hosting:** Node.js · Express · PostgreSQL · Render
 - **Źródło danych:** [Oficjalne API NBP](https://api.nbp.pl/) – Tabela A (kursy średnie) oraz Tabela C (kursy kupna i sprzedaży), okres `2026-10-01` – `2026-11-27`.
-- **Zasoby graficzne:** własne wektorowe pliki SVG (logo, ilustracja oraz flagi państw) znajdujące się w katalogu `img/`.
+- **Zasoby graficzne:** własne wektorowe pliki SVG (logo, ilustracja oraz flagi państw) w katalogu `public/img/`.
 
 ## Współpraca
 
-Zasady pracy w repozytorium i podział plików opisuje [CONTRIBUTING.md](CONTRIBUTING.md).
+Zasady pracy w repozytorium, podział plików oraz kontrakt API opisuje [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -27,6 +27,9 @@
       </nav>
 
       <div class="akcje-naglowka">
+        <div id="strefa-uzytkownika" class="strefa-uzytkownika">
+          <a href="logowanie.html" id="link-logowanie" class="przycisk-naglowek-konto">Zaloguj się</a>
+        </div>
         <button type="button" id="przelacznik-motywu" class="przycisk-motyw" aria-label="Przełącz motyw jasny / ciemny">
           Motyw ciemny
         </button>
@@ -97,7 +100,7 @@
       <!-- Sekcja 2: Architektura podstron i modułów -->
       <section class="sekcja-o-projekcie" aria-labelledby="naglowek-struktura">
         <header class="sekcja-naglowek-blok">
-          <h2 id="naglowek-struktura" class="sekcja-tytul">2. Architektura witryny (5 logicznych podstron)</h2>
+          <h2 id="naglowek-struktura" class="sekcja-tytul">2. Architektura witryny i kont użytkowników</h2>
           <p class="sekcja-podtytul">Każdy widok realizuje ściśle określone funkcjonalności biznesowe i analityczne</p>
         </header>
 
@@ -146,7 +149,19 @@
               </div>
             </div>
             <p class="modul-opis">
-              Zaawansowany konfigurator powiadomień zawierający 14 różnorodnych kontrolek, pogrupowanych w 3 sekcje <code>fieldset</code>. Posiada walidację HTML5 oraz 3 dodatkowe reguły JS wraz z dynamicznym podsumowaniem na stronie.
+              Konfigurator powiadomień dostępny do zatwierdzenia po zalogowaniu (11 kontrolek w 2 sekcjach <code>fieldset</code>). Korzysta z danych kontaktowych konta, posiada walidację HTML5 + 3 reguły JS oraz dynamiczne podsumowanie.
+            </p>
+          </article>
+
+          <article class="karta-modulu">
+            <div class="modul-naglowek">
+              <div>
+                <h3 class="modul-tytul">Logowanie i rejestracja (logowanie.html, rejestracja.html)</h3>
+                <span class="modul-plik">Pliki widoku: logowanie.html, rejestracja.html</span>
+              </div>
+            </div>
+            <p class="modul-opis">
+              System kont użytkowników oparty na backendzie Node/Express i bazie PostgreSQL (deploy na Render). Obsługuje rejestrację z danymi kontaktowymi (e-mail, telefon), wskaźnik siły hasła oraz bezpieczne logowanie przez <code>/api/login</code> i <code>/api/register</code>.
             </p>
           </article>
 
@@ -305,6 +320,7 @@
           <li><a href="analiza.html">Analiza i wykresy</a></li>
           <li><a href="formularz.html">Alert kursowy</a></li>
           <li><a href="o-projekcie.html">O projekcie i autorach</a></li>
+          <li><a href="logowanie.html">Logowanie / Konto</a></li>
         </ul>
       </div>
 

@@ -2606,3 +2606,224 @@ img {
     padding: var(--odstep-3);
   }
 }
+
+
+/* ==========================================================
+   System logowania, rejestracji i blokady alertu (auth UI)
+   ========================================================== */
+
+.akcje-naglowka {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-2);
+}
+
+.strefa-uzytkownika {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--odstep-2);
+}
+
+.przycisk-naglowek-konto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--odstep-2) var(--odstep-3);
+  background-color: var(--kolor-glowny);
+  color: #ffffff;
+  border: 1px solid var(--kolor-glowny);
+  border-radius: var(--promien);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.przycisk-naglowek-konto:hover {
+  background-color: #1e40af;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+}
+
+.przycisk-naglowek-konto:focus-visible {
+  outline: var(--obrys-fokus);
+}
+
+.uzytkownik-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background-color: rgba(29, 78, 216, 0.1);
+  color: var(--kolor-link);
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Banery statusu konta na stronie alertu kursowego */
+.baner-wymagane-logowanie,
+.baner-zalogowany {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--odstep-4);
+  padding: var(--odstep-4);
+  border-radius: var(--promien);
+  margin-bottom: var(--odstep-4);
+  flex-wrap: wrap;
+}
+
+.baner-wymagane-logowanie {
+  background-color: rgba(29, 78, 216, 0.06);
+  border: 1px solid rgba(29, 78, 216, 0.28);
+}
+
+.baner-zalogowany {
+  background-color: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.baner-auth-tekst {
+  flex: 1 1 280px;
+}
+
+.baner-auth-tekst strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--kolor-tekst);
+}
+
+.baner-zalogowany .baner-auth-tekst strong {
+  color: var(--kolor-wzrost-tekst);
+}
+
+.baner-auth-tekst p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.baner-auth-akcje {
+  display: flex;
+  gap: var(--odstep-2);
+  flex-wrap: wrap;
+}
+
+/* Styl nieaktywnego przycisku wysyłki przed zalogowaniem */
+.przycisk:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Komunikat informacyjny (np. wybudzanie serwera na Render) */
+.alert-komunikat-info {
+  background-color: rgba(29, 78, 216, 0.08);
+  border: 1px solid rgba(29, 78, 216, 0.28);
+  color: var(--kolor-link);
+}
+
+/* Pole hasła z przyciskiem Pokaż / Ukryj */
+.pole-haslo-kontener {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pole-haslo-kontener .pole-tekstowe {
+  width: 100%;
+  padding-right: 76px;
+}
+
+.przycisk-pokaz-haslo {
+  position: absolute;
+  right: 8px;
+  background-color: transparent;
+  border: 1px solid var(--kolor-obramowanie);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--kolor-tekst);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.przycisk-pokaz-haslo:hover {
+  border-color: var(--kolor-glowny);
+  color: var(--kolor-glowny);
+}
+
+.przycisk-pokaz-haslo:focus-visible {
+  outline: var(--obrys-fokus);
+}
+
+/* Wskaźnik siły hasła na stronie rejestracji */
+.pasek-sily-hasla {
+  width: 100%;
+  height: 6px;
+  background-color: var(--kolor-obramowanie);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.pasek-sily-wypelnienie {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.sila-slaba { background-color: var(--kolor-spadek); }
+.sila-srednia { background-color: #d97706; }
+.sila-dobra { background-color: var(--kolor-akcent); }
+.sila-silna { background-color: var(--kolor-wzrost); }
+
+.auth-stopka-link {
+  margin-top: var(--odstep-4);
+  padding-top: var(--odstep-3);
+  border-top: 1px solid var(--kolor-obramowanie);
+  font-size: 0.92rem;
+}
+
+.auth-notatka-render {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .akcje-naglowka {
+    gap: 6px;
+  }
+
+  .uzytkownik-badge {
+    max-width: 120px;
+    font-size: 0.8rem;
+  }
+
+  .baner-wymagane-logowanie,
+  .baner-zalogowany {
+    padding: var(--odstep-3);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .baner-auth-akcje {
+    flex-direction: column;
+  }
+
+  .baner-auth-akcje .przycisk {
+    width: 100%;
+  }
+}

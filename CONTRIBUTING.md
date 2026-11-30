@@ -1,23 +1,24 @@
 # CONTRIBUTING – KursyWalut
 
-Projekt: strona z historycznymi kursami walut (HTML5, CSS3, czysty JS, Chart.js).
+Projekt: strona z historycznymi kursami walut (HTML5, CSS3, czysty JS, Chart.js, Node/Express + PostgreSQL na Render).
 Ten plik zmieniamy tylko przez PR zatwierdzony przez obu autorów.
 
 ## 1. Podział pracy (kto jakie pliki zmienia)
 | Osoba | Pliki |
 |---|---|
-| A | `data/`, `js/data.js`, `js/table.js`, `js/analiza.js`, `js/kalkulator.js` |
-| B | `*.html`, `css/style.css`, `js/formularz.js`, `img/` |
-| Wspólne (przez PR) | `README.md`, `docs/`, `js/common.js`, ten plik |
+| A | backend (Node + Express + PostgreSQL), `data/`, `public/js/data.js`, `public/js/table.js`, `public/js/analiza.js`, `public/js/kalkulator.js` |
+| B | `public/*.html`, `public/css/style.css`, `public/js/formularz.js`, `public/js/auth.js`, `public/img/` |
+| Wspólne (przez PR) | `README.md`, `docs/`, `public/js/common.js`, ten plik |
 
+Pliki statyczne serwowane przez Express znajdują się w katalogu `public/`. Wszystkie ścieżki w linkach i tagach `script` pozostają względne.
 Nie edytujemy cudzych plików. Potrzebna zmiana → napisz do właściciela lub otwórz PR z prośbą o review.
 
 ## 2. Format danych
-Plik `js/data.js` definiuje tablicę `kursy`. Jeden rekord = jedna waluta w jednym dniu:
+Plik `public/js/data.js` definiuje tablicę `kursy`. Jeden rekord = jedna waluta w jednym dniu:
 
     { waluta: "EUR", data: "2026-10-19", sredni: 4.2315, kupno: 4.2020, sprzedaz: 4.2870 }
 
-- `waluta`: kod ISO 4217 wielkimi literami (USD, EUR, GBP, CHF, CZK, JPY)
+- `waluta`: kod ISO 4217 wielkimi literami (USD, EUR, GBP, CHF, JPY, AUD)
 - `data`: tekst `RRRR-MM-DD`
 - `sredni`: liczba (kurs średni NBP, tabela A, w PLN za 1 jednostkę; JPY przeliczone na 1)
 - `kupno`, `sprzedaz`: liczba albo `null`, jeśli NBP nie publikuje (tabela C)
@@ -36,13 +37,24 @@ Zmiana nazwy bez uzgodnienia jest niedozwolona. Nowe elementy dopisujemy do tabe
 | dane | `th[data-sort="data"]`, `th[data-sort="sredni"]` itd. | nagłówki do sortowania |
 | analiza | `wskaznik-min`, `wskaznik-max`, `wskaznik-srednia`, `wskaznik-zmiana`, `wykres-glowny` | dashboard |
 | analiza | `tytul-ranking`, `ranking-wzrosty`, `ranking-spadki` | ranking TOP 3 wzrostów i spadków |
-| wszystkie | `przelacznik-motywu` | motyw jasny/ciemny |
+| logowanie | `formularz-logowania`, `login-email`, `login-haslo`, `przycisk-zaloguj`, `login-komunikat` | logowanie użytkownika |
+| rejestracja | `formularz-rejestracji`, `rej-imie-nazwisko`, `rej-email`, `rej-telefon`, `rej-haslo`, `rej-haslo-powtorz`, `rej-zgoda`, `przycisk-zarejestruj`, `rej-komunikat` | rejestracja konta |
+| formularz | `alert-baner-gosc`, `alert-baner-zalogowany`, `formularz-alertu`, `przycisk-wyslij-alert`, `alert-podsumowanie` | alert kursowy (wymaga zalogowania) |
+| wszystkie | `przelacznik-motywu`, `strefa-uzytkownika` | motyw jasny/ciemny oraz strefa konta |
+
+## 3a. Kontrakt API (Frontend ↔ Express na Render)
+Wszystkie wywołania wysyłają `credentials: "same-origin"` i `Content-Type: application/json`:
+- `POST /api/register` — body: `{ imieNazwisko, email, telefon, haslo }` → `201/200` `{ uzytkownik: { imieNazwisko, email, telefon } }` lub błąd `{ blad: "..." }`
+- `POST /api/login` — body: `{ email, haslo }` → `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` lub `401` `{ blad: "..." }`
+- `POST /api/logout` — kończy sesję (`200`)
+- `GET /api/me` — zwraca `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` dla zalogowanego albo `401` dla gościa
+- `POST /api/alerty` *(opcjonalnie)* — zapisuje alert dla zalogowanego użytkownika (`{ waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, kanal, czestotliwosc, uwagi, zgodaMarketing }`)
 
 Klasy CSS: `kebab-case` (np. `karta-waluty`). Funkcje i zmienne JS: `camelCase`, konsekwentnie w jednym języku w całym projekcie.
 
 ## 4. Git
-- `main` jest zawsze działający i nie pushujemy do niego bezpośrednio.
-- Gałąź na krok: `feat/<krok>` (np. `feat/tabela`, `feat/css-baza`).
+- `main` jest zawsze działający i nie pushujemy do niego bezpośrednio (deploy na Render dzieje się automatycznie po każdym pushu na `main`).
+- Gałąź na krok: `feat/<krok>` (np. `feat/tabela`, `feat/logowanie-i-public`).
 - Jeden PR na zakończony krok, merge przez *squash*. Opis PR: co zrobiono i jak to sprawdzić.
 - Drugą osobę prosimy o krótki review przed scaleniem.
 - Przed rozpoczęciem pracy: `git pull` na `main` i nowa gałąź.
@@ -57,4 +69,3 @@ Klasy CSS: `kebab-case` (np. `karta-waluty`). Funkcje i zmienne JS: `camelCase`,
 
 ## 6. Definicja „gotowe”
 Krok jest zamknięty, gdy: działa w Chrome/Firefox na desktopie i w widoku mobilnym, konsola jest czysta, wszystkie linki i obrazki się ładują, a kod ma komentarze.
-
