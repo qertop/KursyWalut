@@ -408,6 +408,32 @@ function pobierzListyRankingu() {
 }
 
 /**
+ * Zwraca opis okresu do tytułu rankingu: etykietę aktywnego przycisku horyzontu (np. „1 rok”)
+ * oraz datę pierwszego notowania, gdy wybrany okres jest dłuższy niż dostępne dane.
+ * @param {number} dni - długość okresu w dniach
+ * @returns {string} np. "30 dni" albo "1 rok, dane od 01.10.2026"
+ */
+function opisOkresuRankingu(dni) {
+  const przycisk = document.querySelector(".przycisk-zakres.aktywny");
+  let opis = przycisk ? przycisk.textContent.trim() : dni + " dni";
+
+  let pierwszaData = null;
+  kursy.forEach(function (rekord) {
+    if (pierwszaData === null || rekord.data < pierwszaData) {
+      pierwszaData = rekord.data;
+    }
+  });
+  const ostatnia = ostatniaData();
+  if (pierwszaData && ostatnia) {
+    const dniDanych = (Date.parse(ostatnia) - Date.parse(pierwszaData)) / 86400000;
+    if (dni > dniDanych) {
+      opis += ", dane od " + dataKropkami(pierwszaData);
+    }
+  }
+  return opis;
+}
+
+/**
  * Odświeża ranking TOP 3 wzrostów i spadków kursu średniego dla wybranego horyzontu czasowego.
  */
 function odswiezRanking() {
@@ -415,7 +441,7 @@ function odswiezRanking() {
   if (!listy) {
     return;
   }
-  ustawTekst("#tytul-ranking", "Ranking dynamiki walut (" + stanAnalizy.zakresDni + " dni)");
+  ustawTekst("#tytul-ranking", "Ranking dynamiki walut (" + opisOkresuRankingu(stanAnalizy.zakresDni) + ")");
 
   const ranking = policzRanking(stanAnalizy.zakresDni);
   [ranking.wzrosty, ranking.spadki].forEach(function (pozycje, indeks) {
