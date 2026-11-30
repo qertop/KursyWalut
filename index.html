@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KursyWalut - Interaktywny serwis analizy i przeliczania kursów walut NBP. Notowania średnie, kupna i sprzedaży, kalkulator oraz wykresy.">
+  <meta name="description" content="KursyWalut – interaktywny serwis analizy i przeliczania kursów walut NBP. Notowania średnie, kupna i sprzedaży, kalkulator oraz wykresy.">
   <title>KursyWalut – Notowania NBP, Kalkulator i Analiza Rynku</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -48,26 +48,26 @@
   <main class="glowna-zawartosc">
     <div class="kontener">
 
-      <!-- Sekcja wprowadzająca (Hero) -->
-      <section class="sekcja-hero" aria-labelledby="tytul-hero">
-        <div class="hero-tresc">
-          <span class="nadtytul">Inżynieria i analiza danych finansowych</span>
-          <h1 id="tytul-hero" class="tytul-glowny">Interaktywna platforma analizy kursów walut NBP</h1>
-          <p class="hero-opis">
-            Śledź dzienne notowania, analizuj trendy historyczne najważniejszych walut światowych
-            oraz błyskawicznie przeliczaj kwoty według kursów średnich, kupna i sprzedaży.
-          </p>
-          <div class="hero-przyciski">
-            <a href="#sekcja-kalkulator" class="przycisk przycisk-glowny">Otwórz kalkulator walut</a>
-            <a href="dane.html" class="przycisk przycisk-drugorzedny">Przeglądaj pełną tabelę</a>
-          </div>
-        </div>
+      <!-- Okruszki chleba (spójne z podstronami) -->
+      <nav class="okruszki" aria-label="Ścieżka powrotu">
+        <ol class="okruszki-lista">
+          <li aria-current="page">Strona główna</li>
+        </ol>
+      </nav>
 
-        <figure class="hero-grafika">
-          <img src="img/hero-finanse.svg" alt="Wizualizacja wykresu wahań kursów walut oraz symboli EUR, USD i PLN" width="520" height="320">
-          <figcaption class="podpis-grafiki">Wizualizacja dynamiki rynku walutowego i relacji kursowych do złotego (PLN).</figcaption>
-        </figure>
-      </section>
+      <!-- Nagłówek strony (identyczny styl jak na wszystkich podstronach) -->
+      <header class="podstrona-naglowek">
+        <span class="nadtytul">Inżynieria i analiza danych finansowych</span>
+        <h1 id="tytul-hero" class="tytul-podstrony">Interaktywna platforma analizy kursów walut NBP</h1>
+        <p class="podstrona-opis">
+          Śledź dzienne notowania, analizuj trendy historyczne 6 głównych walut światowych oraz błyskawicznie przeliczaj kwoty według oficjalnych kursów średnich (Tabela A) oraz kupna i sprzedaży (Tabela C).
+        </p>
+        <div class="hero-przyciski naglowek-przyciski">
+          <a href="#sekcja-kalkulator" class="przycisk przycisk-glowny">Otwórz kalkulator walut</a>
+          <a href="dane.html" class="przycisk przycisk-drugorzedny">Przeglądaj pełną tabelę</a>
+          <a href="analiza.html" class="przycisk przycisk-drugorzedny">Panel analizy i wykresów</a>
+        </div>
+      </header>
 
       <!-- Sekcja popularnych walut (Szybki podgląd rynkowy) -->
       <section class="sekcja-popularne" aria-labelledby="tytul-popularne">
@@ -221,11 +221,16 @@
         <div class="uklad-roboczy-grid">
           <!-- Moduł kalkulatora -->
           <div class="panel-kalkulator">
+            <div class="panel-naglowek-wewnetrzny">
+              <h3 class="sekcja-tytul-maly">Przelicznik walutowy</h3>
+              <span class="etykieta-podreczna">Kursy NBP (Tabela A i C)</span>
+            </div>
+
             <form class="formularz-kalkulator" id="formularz-kalkulatora" onsubmit="return false;">
               <div class="grupa-pol">
                 <label for="kalk-kwota" class="etykieta-pola">Kwota do przeliczenia:</label>
                 <div class="pole-z-jednostka">
-                  <input type="number" id="kalk-kwota" class="pole-tekstowe" value="100" min="0.01" step="0.01" required placeholder="np. 100">
+                  <input type="number" id="kalk-kwota" class="pole-tekstowe pelna-szerokosc" value="100" min="0.01" step="0.01" required placeholder="np. 100">
                 </div>
               </div>
 
@@ -290,6 +295,11 @@
 
           <!-- Moduł mini-wykresu i podsumowania trendu -->
           <div class="panel-wykres">
+            <div class="panel-naglowek-wewnetrzny">
+              <h3 class="sekcja-tytul-maly">Podgląd trendu kursu</h3>
+              <span class="etykieta-podreczna">Ostatnie 10 notowań</span>
+            </div>
+
             <figure class="wykres-kontener-karta">
               <figcaption id="podpis-mini-wykresu" class="wykres-naglowek">
                 <strong>Trend kursu waluty:</strong> Ostatnie 10 notowań
@@ -319,7 +329,7 @@
           <ul class="lista-cech">
             <li><strong>Tabela A</strong> – kursy średnie walut obcych aktualizowane w każdy dzień roboczy między godziną 11:45 a 12:15.</li>
             <li><strong>Tabela C</strong> – kursy kupna i sprzedaży walut obcych publikowane w każdy dzień roboczy do godziny 8:15.</li>
-            <li><strong>Dokładność wyliczeń</strong> – kursy średnie wyliczane są z precyzją do 4 miejsc po przecinku (z wyjątkiem wybranych walut przeliczanych za 100 jednostek).</li>
+            <li><strong>Dokładność wyliczeń</strong> – wszystkie 6 walut w serwisie (EUR, USD, GBP, CHF, JPY, AUD) prezentowane są w przeliczeniu na 1 jednostkę waluty w PLN.</li>
           </ul>
         </div>
       </aside>

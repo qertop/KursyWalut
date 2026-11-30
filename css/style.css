@@ -2454,3 +2454,104 @@ img {
     padding: 8px 6px;
   }
 }
+
+
+/* ==========================================================
+   Spójna typografia i proporcje strony głównej z podstronami
+   ========================================================== */
+
+.naglowek-przyciski {
+  margin-top: var(--odstep-4);
+}
+
+.menu-link {
+  font-size: 0.95rem;
+}
+
+.przycisk-motyw {
+  font-size: 0.88rem;
+}
+
+.pasek-info {
+  font-size: 0.88rem;
+}
+
+.karta-kod {
+  font-size: 1.25rem;
+}
+
+.karta-pelna-nazwa {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+.etykieta-kursu {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.liczba-kursu {
+  font-size: 1.95rem;
+  line-height: 1.2;
+}
+
+.karta-szczegoly {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  padding-top: var(--odstep-3);
+}
+
+.odznaka-zmiany {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+}
+
+.uklad-roboczy-grid {
+  align-items: stretch;
+}
+
+.panel-wykres {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.canvas-opakowanie {
+  height: 320px;
+}
+
+.etykieta-pola {
+  font-size: 0.95rem;
+}
+
+.pole-tekstowe,
+.pole-wyboru {
+  font-size: 1rem;
+}
+
+.wynik-naglowek {
+  font-size: 0.85rem;
+}
+
+.kalk-wynik-liczba {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.wynik-zrodlo {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: block;
+}
+
+.wykres-naglowek {
+  font-size: 1rem;
+}
+
+.wykres-notatka {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
