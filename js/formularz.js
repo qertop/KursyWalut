@@ -5,19 +5,14 @@
  * obsługę zdarzeń (submit, input, change, click) oraz generowanie podsumowania.
  */
 
-// Aktualne kursy referencyjne NBP (zgodne z najnowszymi danymi z 13.11.2026)
+// Aktualne kursy referencyjne NBP (6 podstawowych walut, stan na 27.11.2026)
 const KURSY_REFERENCYJNE = {
-  EUR: 4.4070,
-  USD: 3.9852,
-  GBP: 5.2737,
-  CHF: 4.7618,
-  AUD: 2.7083,
-  JPY: 0.024927,
-  NOK: 0.4179,
-  SEK: 0.3989,
-  CZK: 0.1802,
-  HUF: 1.2080,
-  CAD: 2.8712
+  EUR: 4.4673,
+  USD: 4.0754,
+  GBP: 5.3497,
+  CHF: 4.8775,
+  JPY: 0.025549,
+  AUD: 2.7202
 };
 
 /**
@@ -175,7 +170,7 @@ function pokazPodsumowanieAlertu(form) {
   if (poleWaluta) poleWaluta.textContent = `${waluta} / PLN (${etykietyRodzaju[rodzajKursu] || rodzajKursu})`;
 
   const poleWarunek = document.getElementById("podsumowanie-warunek");
-  if (poleWarunek) poleWarunek.textContent = `${kierunekTekst} ${prog.toFixed(4)} PLN`;
+  if (poleWarunek) poleWarunek.textContent = `${kierunekTekst} ${prog.toFixed(prog < 0.1 ? 6 : 4)} PLN`;
 
   const poleTermin = document.getElementById("podsumowanie-termin");
   if (poleTermin) poleTermin.textContent = `Do dnia ${dataWaznosci} r. (dni robocze sesji NBP)`;
@@ -252,7 +247,7 @@ document.addEventListener("DOMContentLoaded", function() {
       const kod = selectWaluta.value;
       if (kod && KURSY_REFERENCYJNE[kod]) {
         // Domyślnie sugerujemy próg o 1% wyższy od aktualnego
-        const sugerowany = (KURSY_REFERENCYJNE[kod] * 1.01).toFixed(4);
+        const precyzja = KURSY_REFERENCYJNE[kod] < 0.1 ? 6 : 4; const sugerowany = (KURSY_REFERENCYJNE[kod] * 1.01).toFixed(precyzja);
         inputProg.placeholder = `np. ${sugerowany}`;
       }
     });

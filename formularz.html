@@ -39,7 +39,7 @@
     <div class="kontener pasek-info-kontener">
       <span class="status-kropka" aria-hidden="true"></span>
       <p class="status-tekst">
-        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>13 listopada 2026 r.</strong>
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
       </p>
     </div>
   </div>
@@ -133,17 +133,12 @@
                   <label for="alert-waluta" class="etykieta-pola">Monitorowana waluta <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
                   <select id="alert-waluta" name="waluta" class="pole-wyboru" required>
                     <option value="" disabled selected>-- Wybierz walutę --</option>
-                    <option value="EUR">EUR - Euro (kurs akt.: 4.4070 zł)</option>
-                    <option value="USD">USD - Dolar amerykański (kurs akt.: 3.9852 zł)</option>
-                    <option value="GBP">GBP - Funt szterling (kurs akt.: 5.2737 zł)</option>
-                    <option value="CHF">CHF - Frank szwajcarski (kurs akt.: 4.7618 zł)</option>
-                    <option value="AUD">AUD - Dolar australijski (kurs akt.: 2.7083 zł)</option>
-                    <option value="JPY">JPY - Jen japoński (kurs akt.: 0.0249 zł)</option>
-                    <option value="NOK">NOK - Korona norweska (kurs akt.: 0.4179 zł)</option>
-                    <option value="SEK">SEK - Korona szwedzka (kurs akt.: 0.3989 zł)</option>
-                    <option value="CZK">CZK - Korona czeska (kurs akt.: 0.1802 zł)</option>
-                    <option value="HUF">100 HUF - Forint węgierski (kurs akt.: 1.2080 zł)</option>
-                    <option value="CAD">CAD - Dolar kanadyjski (kurs akt.: 2.8712 zł)</option>
+                    <option value="EUR">EUR - Euro (kurs akt.: 4.4673 zł)</option>
+                    <option value="USD">USD - Dolar amerykański (kurs akt.: 4.0754 zł)</option>
+                    <option value="GBP">GBP - Funt szterling (kurs akt.: 5.3497 zł)</option>
+                    <option value="CHF">CHF - Frank szwajcarski (kurs akt.: 4.8775 zł)</option>
+                    <option value="JPY">JPY - Jen japoński (kurs akt.: 0.025549 zł)</option>
+                    <option value="AUD">AUD - Dolar australijski (kurs akt.: 2.7202 zł)</option>
                   </select>
                 </div>
 
@@ -168,8 +163,8 @@
               <div class="siatka-pol-trzy-kolumny">
                 <div class="grupa-pol">
                   <label for="alert-prog" class="etykieta-pola">Docelowy próg kursowy (PLN) <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                  <input type="number" id="alert-prog" name="prog" class="pole-tekstowe" required min="0.0001" max="100.0000" step="0.0001" placeholder="np. 4.4500">
-                  <span class="pole-podpowiedz">Dokładność do 4 miejsc po przecinku</span>
+                  <input type="number" id="alert-prog" name="prog" class="pole-tekstowe" required min="0.0001" max="100.0000" step="0.000001" placeholder="np. 4.5000">
+                  <span class="pole-podpowiedz">Dokładność do 4 miejsc (dla JPY do 6 miejsc) po przecinku</span>
                 </div>
 
                 <div class="grupa-pol">
@@ -180,7 +175,7 @@
 
                 <div class="grupa-pol">
                   <label for="alert-data-waznosci" class="etykieta-pola">Ważność alertu do <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                  <input type="date" id="alert-data-waznosci" name="dataWaznosci" class="pole-tekstowe" required min="2026-11-10" max="2027-11-10" value="2026-12-10">
+                  <input type="date" id="alert-data-waznosci" name="dataWaznosci" class="pole-tekstowe" required min="2026-11-30" max="2027-11-30" value="2026-12-30">
                   <span class="pole-podpowiedz">Maksymalnie 1 rok od dnia dzisiejszego</span>
                 </div>
               </div>

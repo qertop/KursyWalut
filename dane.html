@@ -39,7 +39,7 @@
     <div class="kontener pasek-info-kontener">
       <span class="status-kropka" aria-hidden="true"></span>
       <p class="status-tekst">
-        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>13 listopada 2026 r.</strong>
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
       </p>
     </div>
   </div>
@@ -79,7 +79,7 @@
             <div class="grupa-filtra grupa-filtra-szukaj">
               <label for="filtr-szukaj" class="etykieta-filtra">Szukaj po kodzie lub nazwie:</label>
               <div class="pole-ikona-kontener">
-                <input type="search" id="filtr-szukaj" class="pole-tekstowe" placeholder="np. EUR, Dolar, Korona..." aria-label="Wyszukaj walutę po kodzie lub nazwie">
+                <input type="search" id="filtr-szukaj" class="pole-tekstowe" placeholder="np. EUR, Dolar, Jen..." aria-label="Wyszukaj walutę po kodzie lub nazwie">
               </div>
             </div>
 
@@ -87,40 +87,26 @@
             <div class="grupa-filtra">
               <label for="filtr-waluta" class="etykieta-filtra">Wybierz walutę:</label>
               <select id="filtr-waluta" class="pole-wyboru" aria-label="Filtruj po walucie">
-                <option value="wszystkie" selected>Wszystkie waluty (20)</option>
+                <option value="wszystkie" selected>Wszystkie waluty (6)</option>
                 <option value="EUR">EUR - Euro</option>
                 <option value="USD">USD - Dolar amerykański</option>
                 <option value="GBP">GBP - Funt szterling</option>
                 <option value="CHF">CHF - Frank szwajcarski</option>
-                <option value="NOK">NOK - Korona norweska</option>
-                <option value="SEK">SEK - Korona szwedzka</option>
-                <option value="CZK">CZK - Korona czeska</option>
-                <option value="HUF">HUF - Forint węgierski</option>
                 <option value="JPY">JPY - Jen japoński</option>
-                <option value="DKK">DKK - Korona duńska</option>
-                <option value="CAD">CAD - Dolar kanadyjski</option>
                 <option value="AUD">AUD - Dolar australijski</option>
-                <option value="NZD">NZD - Dolar nowozelandzki</option>
-                <option value="RON">RON - Lej rumuński</option>
-                <option value="BGN">BGN - Lew bułgarski</option>
-                <option value="TRY">TRY - Lira turecka</option>
-                <option value="ILS">ILS - Nowy izraelski szekel</option>
-                <option value="ISK">ISK - Korona islandzka</option>
-                <option value="SGD">SGD - Dolar singapurski</option>
-                <option value="UAH">UAH - Hrywna ukraińska</option>
               </select>
             </div>
 
             <!-- Data od -->
             <div class="grupa-filtra">
               <label for="filtr-od" class="etykieta-filtra">Data notowania od:</label>
-              <input type="date" id="filtr-od" class="pole-tekstowe" value="2026-11-01" aria-label="Data początkowa zakresu">
+              <input type="date" id="filtr-od" class="pole-tekstowe" value="2026-11-23" aria-label="Data początkowa zakresu">
             </div>
 
             <!-- Data do -->
             <div class="grupa-filtra">
               <label for="filtr-do" class="etykieta-filtra">Data notowania do:</label>
-              <input type="date" id="filtr-do" class="pole-tekstowe" value="2026-11-09" aria-label="Data końcowa zakresu">
+              <input type="date" id="filtr-do" class="pole-tekstowe" value="2026-11-27" aria-label="Data końcowa zakresu">
             </div>
 
           </div>
@@ -131,8 +117,7 @@
               <span class="tagi-etykieta">Szybki wybór:</span>
               <button type="button" class="przycisk-tag aktywny">Wszystkie</button>
               <button type="button" class="przycisk-tag">Główne (EUR, USD, GBP, CHF)</button>
-              <button type="button" class="przycisk-tag">Skandynawia (NOK, SEK, DKK)</button>
-              <button type="button" class="przycisk-tag">Region CEE (CZK, HUF, RON)</button>
+              <button type="button" class="przycisk-tag">Azja i Pacyfik (JPY, AUD)</button>
             </div>
 
             <div class="przyciski-akcji-filtrow">
@@ -148,7 +133,7 @@
       <div class="pasek-stanu-tabeli">
         <div class="licznik-box">
           <span class="licznik-etykieta">Liczba pozycji w zestawieniu:</span>
-          <strong id="licznik-rekordow" class="licznik-liczba">20 rekordów</strong>
+          <strong id="licznik-rekordow" class="licznik-liczba">6 rekordów</strong>
         </div>
         <div class="instrukcja-sortowania">
           <span class="instrukcja-tekst">Wskazówka: Kliknij nagłówek kolumny, aby posortować dane rosnąco lub malejąco.</span>
@@ -221,13 +206,13 @@
                 </div>
               </td>
               <td class="waluta-nazwa">Euro</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">4.3873</td>
-              <td class="komorka-liczba">4.3434</td>
-              <td class="komorka-liczba">4.4312</td>
-              <td class="komorka-liczba komorka-spread">0.0878</td>
+              <td class="komorka-data">2026-11-27</td>
+              <td class="komorka-liczba kurs-glowny">4.4673</td>
+              <td class="komorka-liczba">4.4338</td>
+              <td class="komorka-liczba">4.5234</td>
+              <td class="komorka-liczba komorka-spread">0.0896</td>
               <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.12%</span>
+                <span class="odznaka-zmiany odznaka-spadek">-0.29%</span>
               </td>
             </tr>
 
@@ -240,13 +225,13 @@
                 </div>
               </td>
               <td class="waluta-nazwa">Dolar amerykański</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">3.9199</td>
-              <td class="komorka-liczba">3.8807</td>
-              <td class="komorka-liczba">3.9591</td>
-              <td class="komorka-liczba komorka-spread">0.0784</td>
+              <td class="komorka-data">2026-11-27</td>
+              <td class="komorka-liczba kurs-glowny">4.0754</td>
+              <td class="komorka-liczba">4.0381</td>
+              <td class="komorka-liczba">4.1197</td>
+              <td class="komorka-liczba komorka-spread">0.0816</td>
               <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.25%</span>
+                <span class="odznaka-zmiany odznaka-spadek">-0.20%</span>
               </td>
             </tr>
 
@@ -259,13 +244,13 @@
                 </div>
               </td>
               <td class="waluta-nazwa">Funt szterling</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">5.2593</td>
-              <td class="komorka-liczba">5.2067</td>
-              <td class="komorka-liczba">5.3119</td>
-              <td class="komorka-liczba komorka-spread">0.1052</td>
+              <td class="komorka-data">2026-11-27</td>
+              <td class="komorka-liczba kurs-glowny">5.3497</td>
+              <td class="komorka-liczba">5.2941</td>
+              <td class="komorka-liczba">5.4011</td>
+              <td class="komorka-liczba komorka-spread">0.1070</td>
               <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.18%</span>
+                <span class="odznaka-zmiany odznaka-spadek">-0.07%</span>
               </td>
             </tr>
 
@@ -278,150 +263,36 @@
                 </div>
               </td>
               <td class="waluta-nazwa">Frank szwajcarski</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">4.7925</td>
-              <td class="komorka-liczba">4.7446</td>
-              <td class="komorka-liczba">4.8404</td>
-              <td class="komorka-liczba komorka-spread">0.0958</td>
+              <td class="komorka-data">2026-11-27</td>
+              <td class="komorka-liczba kurs-glowny">4.8775</td>
+              <td class="komorka-liczba">4.8444</td>
+              <td class="komorka-liczba">4.9422</td>
+              <td class="komorka-liczba komorka-spread">0.0978</td>
               <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.31%</span>
+                <span class="odznaka-zmiany odznaka-spadek">-0.43%</span>
               </td>
             </tr>
 
-            <!-- Rekord 5: Korona norweska -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/nok.svg" alt="Flaga Norwegii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">NOK</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Korona norweska</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.4179</td>
-              <td class="komorka-liczba">0.4137</td>
-              <td class="komorka-liczba">0.4221</td>
-              <td class="komorka-liczba komorka-spread">0.0084</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.45%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 6: Korona szwedzka -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/sek.svg" alt="Flaga Szwecji" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">SEK</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Korona szwedzka</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.3989</td>
-              <td class="komorka-liczba">0.3949</td>
-              <td class="komorka-liczba">0.4029</td>
-              <td class="komorka-liczba komorka-spread">0.0080</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.20%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 7: Korona czeska -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/czk.svg" alt="Flaga Czech" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">CZK</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Korona czeska</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.1802</td>
-              <td class="komorka-liczba">0.1784</td>
-              <td class="komorka-liczba">0.1820</td>
-              <td class="komorka-liczba komorka-spread">0.0036</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.08%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 8: Forint węgierski -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/huf.svg" alt="Flaga Węgier" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">100 HUF</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Forint węgierski</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">1.2080</td>
-              <td class="komorka-liczba">1.1959</td>
-              <td class="komorka-liczba">1.2201</td>
-              <td class="komorka-liczba komorka-spread">0.0242</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.32%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 9: Jen japoński -->
+            <!-- Rekord 5: Jen japoński -->
             <tr>
               <td>
                 <div class="waluta-identyfikator">
                   <img src="img/flagi/jpy.svg" alt="Flaga Japonii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">100 JPY</span>
+                  <span class="waluta-kod">JPY</span>
                 </div>
               </td>
               <td class="waluta-nazwa">Jen japoński</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.5840</td>
-              <td class="komorka-liczba">2.5582</td>
-              <td class="komorka-liczba">2.6098</td>
-              <td class="komorka-liczba komorka-spread">0.0516</td>
+              <td class="komorka-data">2026-11-27</td>
+              <td class="komorka-liczba kurs-glowny">0.025549</td>
+              <td class="komorka-liczba">0.025364</td>
+              <td class="komorka-liczba">0.025876</td>
+              <td class="komorka-liczba komorka-spread">0.000512</td>
               <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.15%</span>
+                <span class="odznaka-zmiany odznaka-spadek">-0.38%</span>
               </td>
             </tr>
 
-            <!-- Rekord 10: Korona duńska -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/dkk.svg" alt="Flaga Danii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">DKK</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Korona duńska</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.5882</td>
-              <td class="komorka-liczba">0.5823</td>
-              <td class="komorka-liczba">0.5941</td>
-              <td class="komorka-liczba komorka-spread">0.0118</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.10%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 11: Dolar kanadyjski -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/cad.svg" alt="Flaga Kanady" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">CAD</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Dolar kanadyjski</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.8712</td>
-              <td class="komorka-liczba">2.8425</td>
-              <td class="komorka-liczba">2.8999</td>
-              <td class="komorka-liczba komorka-spread">0.0574</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.05%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 12: Dolar australijski -->
+            <!-- Rekord 6: Dolar australijski -->
             <tr>
               <td>
                 <div class="waluta-identyfikator">
@@ -430,165 +301,13 @@
                 </div>
               </td>
               <td class="waluta-nazwa">Dolar australijski</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.5930</td>
-              <td class="komorka-liczba">2.5671</td>
-              <td class="komorka-liczba">2.6189</td>
-              <td class="komorka-liczba komorka-spread">0.0518</td>
+              <td class="komorka-data">2026-11-27</td>
+              <td class="komorka-liczba kurs-glowny">2.7202</td>
+              <td class="komorka-liczba">2.6815</td>
+              <td class="komorka-liczba">2.7357</td>
+              <td class="komorka-liczba komorka-spread">0.0542</td>
               <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.22%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 13: Dolar nowozelandzki -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/aud.svg" alt="Flaga Nowej Zelandii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">NZD</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Dolar nowozelandzki</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.3745</td>
-              <td class="komorka-liczba">2.3508</td>
-              <td class="komorka-liczba">2.3982</td>
-              <td class="komorka-liczba komorka-spread">0.0474</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.14%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 14: Lej rumuński -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/ron.svg" alt="Flaga Rumunii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">RON</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Lej rumuński</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.8814</td>
-              <td class="komorka-liczba">0.8726</td>
-              <td class="komorka-liczba">0.8902</td>
-              <td class="komorka-liczba komorka-spread">0.0176</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.02%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 15: Lew bułgarski -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/bgn.svg" alt="Flaga Bułgarii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">BGN</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Lew bułgarski</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.2432</td>
-              <td class="komorka-liczba">2.2208</td>
-              <td class="komorka-liczba">2.2656</td>
-              <td class="komorka-liczba komorka-spread">0.0448</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.11%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 16: Lira turecka -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/try.svg" alt="Flaga Turcji" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">TRY</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Lira turecka</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.1142</td>
-              <td class="komorka-liczba">0.1131</td>
-              <td class="komorka-liczba">0.1153</td>
-              <td class="komorka-liczba komorka-spread">0.0022</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.65%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 17: Nowy izraelski szekel -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/ils.svg" alt="Flaga Izraela" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">ILS</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Nowy izraelski szekel</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">1.0562</td>
-              <td class="komorka-liczba">1.0456</td>
-              <td class="komorka-liczba">1.0668</td>
-              <td class="komorka-liczba komorka-spread">0.0212</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.19%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 18: Korona islandzka -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/isk.svg" alt="Flaga Islandii" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">100 ISK</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Korona islandzka</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.8910</td>
-              <td class="komorka-liczba">2.8621</td>
-              <td class="komorka-liczba">2.9199</td>
-              <td class="komorka-liczba komorka-spread">0.0578</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.12%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 19: Dolar singapurski -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/sgd.svg" alt="Flaga Singapuru" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">SGD</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Dolar singapurski</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">2.9920</td>
-              <td class="komorka-liczba">2.9621</td>
-              <td class="komorka-liczba">3.0219</td>
-              <td class="komorka-liczba komorka-spread">0.0598</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-wzrost">+0.07%</span>
-              </td>
-            </tr>
-
-            <!-- Rekord 20: Hrywna ukraińska -->
-            <tr>
-              <td>
-                <div class="waluta-identyfikator">
-                  <img src="img/flagi/uah.svg" alt="Flaga Ukrainy" class="flaga-ikona" width="24" height="18">
-                  <span class="waluta-kod">UAH</span>
-                </div>
-              </td>
-              <td class="waluta-nazwa">Hrywna ukraińska</td>
-              <td class="komorka-data">2026-11-09</td>
-              <td class="komorka-liczba kurs-glowny">0.0945</td>
-              <td class="komorka-liczba">0.0936</td>
-              <td class="komorka-liczba">0.0954</td>
-              <td class="komorka-liczba komorka-spread">0.0018</td>
-              <td class="komorka-srodek">
-                <span class="odznaka-zmiany odznaka-spadek">-0.10%</span>
+                <span class="odznaka-zmiany odznaka-wzrost">+0.44%</span>
               </td>
             </tr>
           </tbody>
@@ -615,7 +334,7 @@
             <li><strong>Kurs średni NBP:</strong> Wyliczany zgodnie z uchwałą Zarządu NBP na podstawie kursów rynkowych w systemach międzybankowych.</li>
             <li><strong>Kurs kupna i sprzedaży:</strong> Ceny transakcyjne z Tabeli C stosowane przy rozliczeniach gotówkowych i bezgotówkowych.</li>
             <li><strong>Spread walutowy:</strong> Różnica pomiędzy kursem sprzedaży a kursem kupna, stanowiąca koszt wymiany waluty w instytucjach finansowych.</li>
-            <li><strong>Podstawa kwotowania:</strong> Większość walut podawana jest w relacji 1:1, natomiast waluty o niskiej wartości jednostkowej (np. JPY, HUF, ISK) kwotowane są w przeliczeniu na 100 jednostek.</li>
+            <li><strong>Podstawa kwotowania:</strong> Wszystkie 6 walut w serwisie (EUR, USD, GBP, CHF, JPY, AUD) prezentowane są w przeliczeniu na 1 jednostkę waluty w PLN (dla JPY z dokładnością do 6 miejsc po przecinku).</li>
           </ul>
         </div>
       </aside>

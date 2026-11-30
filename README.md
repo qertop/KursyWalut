@@ -12,7 +12,7 @@ Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *I
 ## Funkcje aplikacji
 
 - **Kalkulator walut** (`index.html`) – przeliczanie kwot między wybranymi walutami (w tym PLN) po kursie średnim NBP (Tabela A) lub w trybie wymiany kantorowej (kurs kupna/sprzedaży z Tabeli C) z wybranego dnia oraz dynamiczny mini-wykres trendu.
-- **Tabela kursów** (`dane.html`) – dynamicznie generowana tabela ze 186 notowaniami historycznymi NBP (6 walut × 31 dni sesyjnych), filtrowanie po walucie, zakresie dat i wyszukiwarce tekstowej, szybkie kategorie, sortowanie po wszystkich 8 kolumnach oraz paginacja.
+- **Tabela kursów** (`dane.html`) – dynamicznie generowana tabela ze 246 notowaniami historycznymi NBP (6 walut × 41 dni sesyjnych), filtrowanie po walucie, zakresie dat i wyszukiwarce tekstowej, szybkie kategorie, sortowanie po wszystkich 8 kolumnach oraz paginacja.
 - **Panel analizy i wykresów** (`analiza.html`) – 5 dynamicznie wyliczanych wskaźników statystycznych (Min, Max, Średnia, Zmiana, Rozstęp), wykres Chart.js (liniowy, obszarowy, słupkowy) dla 4 horyzontów czasowych, ranking TOP 3 wzrostów i spadków oraz porównywarka dwóch walut.
 - **Formularz alertu kursowego** (`formularz.html`) – 14 kontrolek pogrupowanych w 3 sekcje `fieldset`, walidacja HTML5 + 3 dodatkowe reguły w JavaScript (weryfikacja telefonu dla SMS, walidacja dni roboczych NBP, kontrola realizmu progu) oraz podsumowanie generowane na stronie.
 - **Tryb jasny / ciemny** – przełącznik dostępny na każdej podstronie, zapamiętywany w `localStorage` i automatycznie dostosowujący kolory wykresów Chart.js.
@@ -40,7 +40,7 @@ Projekt działa lokalnie w dowolnej nowoczesnej przeglądarce internetowej (Chro
 ## Technologie i źródła
 
 - **Technologie:** HTML5 · CSS3 (Flexbox, Grid, Custom Properties, RWD) · czysty JavaScript (ES6+) · [Chart.js](https://www.chartjs.org/)
-- **Źródło danych:** [Oficjalne API NBP](https://api.nbp.pl/) – Tabela A (kursy średnie) oraz Tabela C (kursy kupna i sprzedaży), okres `2026-10-01` – `2026-11-13`.
+- **Źródło danych:** [Oficjalne API NBP](https://api.nbp.pl/) – Tabela A (kursy średnie) oraz Tabela C (kursy kupna i sprzedaży), okres `2026-10-01` – `2026-11-27`.
 - **Zasoby graficzne:** własne wektorowe pliki SVG (logo, ilustracja oraz flagi państw) znajdujące się w katalogu `img/`.
 
 ## Współpraca
