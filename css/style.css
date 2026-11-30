@@ -80,11 +80,13 @@ html {
 body {
   background-color: var(--kolor-tlo);
   color: var(--kolor-tekst);
-  font: var(--tekst-tresc);
-  line-height: 1.5;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -110,11 +112,11 @@ img {
 
 .kontener {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1600px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--odstep-4);
-  padding-right: var(--odstep-4);
+  padding-left: clamp(16px, 2.5vw, 48px);
+  padding-right: clamp(16px, 2.5vw, 48px);
 }
 
 .glowna-zawartosc {
@@ -265,10 +267,10 @@ img {
 
 .sekcja-hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: var(--odstep-5);
-  padding: var(--odstep-5) 0 var(--odstep-6) 0;
+  padding: var(--odstep-2) 0 var(--odstep-5) 0;
 }
 
 .nadtytul {
@@ -282,19 +284,22 @@ img {
 }
 
 .tytul-glowny {
-  font: var(--tekst-naglowek);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  line-height: 1.22;
   color: var(--kolor-tekst);
   margin-bottom: var(--odstep-3);
   letter-spacing: -0.02em;
 }
 
 .hero-opis {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.6;
   color: var(--kolor-tekst);
-  opacity: 0.9;
+  opacity: 0.85;
   margin-bottom: var(--odstep-4);
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .hero-przyciski {
@@ -310,6 +315,11 @@ img {
   border: 1px solid var(--kolor-obramowanie);
   box-shadow: var(--cien);
   text-align: center;
+}
+
+.hero-grafika img {
+  width: 100%;
+  height: auto;
 }
 
 .podpis-grafiki {
@@ -874,13 +884,15 @@ img {
 /* Nagłówek podstrony */
 .podstrona-naglowek {
   margin-bottom: var(--odstep-5);
-  max-width: 800px;
+  max-width: 960px;
 }
 
 .tytul-podstrony {
-  font: var(--tekst-naglowek);
-  font-size: 2.25rem;
-  line-height: 1.25;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   color: var(--kolor-tekst);
   margin-bottom: var(--odstep-2);
 }
@@ -2324,5 +2336,121 @@ img {
 
   .siatka-modulow-projektu {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   Spójne dopracowanie wersji mobilnych dla wszystkich podstron
+   ========================================================== */
+
+@media (max-width: 992px) {
+  .naglowek-kontener {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+
+  .nawigacja-glowna {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-lista {
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .menu-link {
+    white-space: nowrap;
+  }
+
+  .sekcja-hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: var(--odstep-4);
+  }
+
+  .hero-opis {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+  }
+
+  .hero-przyciski {
+    justify-content: flex-start;
+  }
+
+  .hero-grafika {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .glowna-zawartosc {
+    padding-top: var(--odstep-4);
+    padding-bottom: var(--odstep-5);
+  }
+
+  .pasek-info-kontener {
+    align-items: flex-start;
+  }
+
+  .status-kropka {
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .hero-przyciski .przycisk {
+    width: 100%;
+  }
+
+  .panel-kalkulator,
+  .panel-wykres,
+  .panel-filtrow-kontener,
+  .karta-wykresu-duza,
+  .panel-karta-zaawansowana,
+  .panel-formularza-glowny,
+  .karta-informacyjna-pelna,
+  .karta-podsumowania-alertu {
+    padding: var(--odstep-3);
+  }
+
+  .grupa-formularza {
+    padding: var(--odstep-3);
+  }
+
+  .kalk-wynik-liczba {
+    font-size: 1.65rem;
+    word-break: break-word;
+  }
+
+  .karta-szczegoly {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wiersz-wyboru-par {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .separator-vs {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .grupa-przyciskow-zakresu {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .przycisk-zakres {
+    padding: 8px 6px;
   }
 }
