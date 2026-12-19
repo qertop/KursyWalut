@@ -59,23 +59,26 @@
   --kolor-spadek-tekst: #fda4a4;
 }
 
-
 /* ==========================================================
    Reset i style globalne
    ========================================================== */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 /* Atrybut hidden ma zawsze ukrywać element, nawet gdy klasa ustawia display: flex/grid */
+
 [hidden] {
   display: none !important;
 }
 
 /* Elementy siatek mogą się zwężać poniżej szerokości treści (bez poziomego przewijania na telefonach) */
+
 .panel-kalkulator,
 .panel-wykres,
 .panel-karta-zaawansowana,
@@ -205,6 +208,7 @@ img {
   font-weight: 500;
   border-radius: var(--promien);
   transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.95rem;
 }
 
 .menu-link:hover {
@@ -218,9 +222,17 @@ img {
   color: #ffffff;
 }
 
-.akcje-naglowka {
+.akcje-naglowka,
+.pasek-info-kontener,
+.karta-waluta-info,
+.waluta-identyfikator,
+.ranking-waluta,
+.ranking-wynik,
+.wiersz-wyboru-par,
+.modul-naglowek {
   display: flex;
   align-items: center;
+  gap: var(--odstep-2);
 }
 
 .przycisk-motyw {
@@ -235,6 +247,7 @@ img {
   align-items: center;
   gap: var(--odstep-1);
   transition: all 0.2s ease;
+  font-size: 0.88rem;
 }
 
 .przycisk-motyw:hover {
@@ -255,12 +268,7 @@ img {
   border-bottom: 1px solid var(--kolor-obramowanie);
   font: var(--tekst-etykieta);
   padding: var(--odstep-2) 0;
-}
-
-.pasek-info-kontener {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
+  font-size: 0.88rem;
 }
 
 .status-kropka {
@@ -287,14 +295,6 @@ img {
    Sekcja Hero
    ========================================================== */
 
-.sekcja-hero {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: var(--odstep-5);
-  padding: var(--odstep-2) 0 var(--odstep-5) 0;
-}
-
 .nadtytul {
   font: var(--tekst-etykieta);
   text-transform: uppercase;
@@ -303,25 +303,6 @@ img {
   font-weight: 700;
   display: block;
   margin-bottom: var(--odstep-2);
-}
-
-.tytul-glowny {
-  font-family: var(--font);
-  font-weight: 700;
-  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
-  line-height: 1.22;
-  color: var(--kolor-tekst);
-  margin-bottom: var(--odstep-3);
-  letter-spacing: -0.02em;
-}
-
-.hero-opis {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--kolor-tekst);
-  opacity: 0.85;
-  margin-bottom: var(--odstep-4);
-  max-width: 680px;
 }
 
 .hero-przyciski {
@@ -460,32 +441,28 @@ img {
   margin-bottom: var(--odstep-3);
 }
 
-.karta-waluta-info {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
-
 .flaga-ikona {
   border-radius: 3px;
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
 }
 
 .karta-kod {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .karta-pelna-nazwa {
   font: var(--tekst-etykieta);
-  opacity: 0.7;
+  opacity: 0.78;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .odznaka-zmiany {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
@@ -506,27 +483,32 @@ img {
 .etykieta-kursu {
   display: block;
   font: var(--tekst-etykieta);
-  opacity: 0.7;
-  margin-bottom: 2px;
+  opacity: 0.75;
+  margin-bottom: 4px;
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
 .liczba-kursu {
   font: var(--tekst-liczba);
-  font-size: 1.75rem;
+  font-size: 1.95rem;
   font-weight: 700;
   color: var(--kolor-tekst);
   display: block;
   white-space: nowrap;
+  line-height: 1.2;
 }
 
 .karta-szczegoly {
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--kolor-obramowanie);
-  padding-top: var(--odstep-2);
+  padding-top: var(--odstep-3);
   font: var(--tekst-etykieta);
   opacity: 0.85;
   gap: var(--odstep-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 /* ==========================================================
@@ -542,11 +524,13 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--odstep-4);
-  align-items: start;
+  align-items: stretch;
 }
 
 .panel-kalkulator,
-.panel-wykres {
+.panel-wykres,
+.karta-wykresu-duza,
+.karta-pomocy {
   background-color: var(--kolor-powierzchnia);
   border: 1px solid var(--kolor-obramowanie);
   border-radius: var(--promien);
@@ -554,13 +538,19 @@ img {
   box-shadow: var(--cien);
 }
 
-.formularz-kalkulator {
+.panel-wykres {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.formularz-kalkulator, .formularz-porownania {
   display: flex;
   flex-direction: column;
   gap: var(--odstep-3);
 }
 
-.grupa-pol {
+.grupa-pol, .grupa-filtra {
   display: flex;
   flex-direction: column;
   gap: var(--odstep-1);
@@ -568,12 +558,11 @@ img {
 
 .etykieta-pola {
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--kolor-tekst);
 }
 
-.pole-tekstowe,
-.pole-wyboru {
+.pole-tekstowe, .pole-wyboru {
   height: var(--wysokosc-pola);
   padding: 0 var(--odstep-3);
   background-color: var(--kolor-powierzchnia);
@@ -581,17 +570,18 @@ img {
   border: 1px solid var(--kolor-obramowanie);
   border-radius: var(--promien);
   font-family: var(--font);
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pole-tekstowe:focus,
-.pole-wyboru:focus {
+.pole-tekstowe:focus, .pole-wyboru:focus {
   border-color: var(--kolor-glowny);
   outline: var(--obrys-fokus);
 }
 
-.wiersz-dwukolumnowy {
+.wiersz-dwukolumnowy,
+.dwie-kolumny-rankingu,
+.siatka-pol-dwa-wiersze {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--odstep-3);
@@ -611,20 +601,26 @@ img {
   text-transform: uppercase;
   color: var(--kolor-glowny);
   font-weight: 700;
+  font-size: 0.85rem;
 }
 
 .kalk-wynik-liczba {
   font: var(--tekst-liczba);
   color: var(--kolor-glowny);
   margin: var(--odstep-1) 0;
+  font-size: 2.1rem;
+  font-weight: 700;
 }
 
 .wynik-zrodlo {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   opacity: 0.75;
+  line-height: 1.5;
+  display: block;
 }
 
 /* Moduł mini-wykresu */
+
 .wykres-kontener-karta {
   margin: 0;
   display: flex;
@@ -633,24 +629,25 @@ img {
 }
 
 .wykres-naglowek {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--kolor-tekst);
 }
 
 .canvas-opakowanie {
   position: relative;
   width: 100%;
-  height: 280px;
+  height: 320px;
 }
 
 .wykres-notatka {
   margin-top: var(--odstep-3);
   padding-top: var(--odstep-3);
   border-top: 1px solid var(--kolor-obramowanie);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   display: flex;
   flex-direction: column;
   gap: var(--odstep-2);
+  line-height: 1.6;
 }
 
 .link-ze-strzalka {
@@ -765,98 +762,11 @@ img {
 }
 
 /* ==========================================================
-   Responsywność (Zgodnie z wymaganiem: min. 2 reguły @media)
-   ========================================================== */
-
-@media (max-width: 992px) {
-  .sekcja-hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-opis {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-przyciski {
-    justify-content: center;
-  }
-
-  .hero-grafika {
-    max-width: 480px;
-    margin: 0 auto;
-  }
-
-  .siatka-kart-walut {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .uklad-roboczy-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stopka-kontener {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .naglowek-kontener {
-    flex-wrap: wrap;
-    height: auto;
-    padding-top: var(--odstep-2);
-    padding-bottom: var(--odstep-2);
-  }
-
-  .nawigacja-glowna {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-  }
-
-  .menu-lista {
-    width: 100%;
-    justify-content: flex-start;
-    padding-bottom: var(--odstep-1);
-  }
-
-  .menu-link {
-    white-space: nowrap;
-    padding: var(--odstep-1) var(--odstep-2);
-    font-size: 0.85rem;
-  }
-
-  .tytul-glowny {
-    font-size: 2rem;
-    line-height: 1.2;
-  }
-
-  .siatka-kart-walut {
-    grid-template-columns: 1fr;
-  }
-
-  .wiersz-dwukolumnowy {
-    grid-template-columns: 1fr;
-  }
-
-  .stopka-kontener {
-    grid-template-columns: 1fr;
-  }
-
-  .stopka-dol-kontener {
-    flex-direction: column;
-    gap: var(--odstep-2);
-    text-align: center;
-  }
-}
-
-
-/* ==========================================================
    Style podstrony z tabelą danych (dane.html)
    ========================================================== */
 
 /* Klasa pomocnicza dla czytników ekranowych */
+
 .ukryty-tekst {
   position: absolute;
   width: 1px;
@@ -870,6 +780,7 @@ img {
 }
 
 /* Okruszki chleba (breadcrumbs) */
+
 .okruszki {
   margin-bottom: var(--odstep-3);
   font: var(--tekst-etykieta);
@@ -904,6 +815,7 @@ img {
 }
 
 /* Nagłówek podstrony */
+
 .podstrona-naglowek {
   margin-bottom: var(--odstep-5);
   max-width: 960px;
@@ -926,6 +838,7 @@ img {
 }
 
 /* Panel filtrów i wyszukiwarki */
+
 .panel-filtrow-kontener {
   background-color: var(--kolor-powierzchnia);
   border: 1px solid var(--kolor-obramowanie);
@@ -963,12 +876,6 @@ img {
   gap: var(--odstep-3);
   align-items: end;
   margin-bottom: var(--odstep-4);
-}
-
-.grupa-filtra {
-  display: flex;
-  flex-direction: column;
-  gap: var(--odstep-1);
 }
 
 .etykieta-filtra {
@@ -1025,6 +932,7 @@ img {
 }
 
 /* Pasek stanu tabeli */
+
 .pasek-stanu-tabeli {
   display: flex;
   justify-content: space-between;
@@ -1051,6 +959,7 @@ img {
 }
 
 /* Opakowanie tabeli i tabela główna */
+
 .opakowanie-tabeli {
   background-color: var(--kolor-powierzchnia);
   border: 1px solid var(--kolor-obramowanie);
@@ -1136,12 +1045,6 @@ img {
   vertical-align: middle;
 }
 
-.waluta-identyfikator {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
-
 .waluta-kod {
   font-weight: 700;
   font-size: 1rem;
@@ -1191,6 +1094,7 @@ img {
 }
 
 /* Paginacja tabeli */
+
 .tabela-paginacja {
   display: flex;
   justify-content: space-between;
@@ -1242,54 +1146,11 @@ img {
 }
 
 /* ==========================================================
-   Dopasowanie responsywne dla modułu tabeli
-   ========================================================== */
-
-@media (max-width: 992px) {
-  .siatka-filtrow {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .tytul-podstrony {
-    font-size: 1.85rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .siatka-filtrow {
-    grid-template-columns: 1fr;
-  }
-
-  .belka-akcji-filtrow {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .przyciski-akcji-filtrow {
-    width: 100%;
-  }
-
-  .przyciski-akcji-filtrow .przycisk {
-    width: 100%;
-  }
-
-  .pasek-stanu-tabeli {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .tabela-paginacja {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-
-/* ==========================================================
    Style podstrony analitycznej i dashboardu (analiza.html)
    ========================================================== */
 
 /* Pasek kontrolny analizy */
+
 .siatka-kontroli-analizy {
   display: grid;
   grid-template-columns: 2fr 1.5fr 2fr 1.5fr;
@@ -1339,6 +1200,7 @@ img {
 }
 
 /* Sekcja wskaźników KPI */
+
 .sekcja-wskazniki {
   margin-bottom: var(--odstep-5);
 }
@@ -1450,16 +1312,9 @@ img {
 }
 
 /* Sekcja głównego wykresu */
+
 .sekcja-wykres-glowny {
   margin-bottom: var(--odstep-5);
-}
-
-.karta-wykresu-duza {
-  background-color: var(--kolor-powierzchnia);
-  border: 1px solid var(--kolor-obramowanie);
-  border-radius: var(--promien);
-  padding: var(--odstep-4);
-  box-shadow: var(--cien);
 }
 
 .karta-wykresu-naglowek {
@@ -1533,6 +1388,7 @@ img {
 }
 
 /* Siatka modułów zaawansowanych: Ranking + Porównywarka */
+
 .siatka-zaawansowana {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1573,11 +1429,6 @@ img {
 }
 
 /* Moduł rankingu dynamiki */
-.dwie-kolumny-rankingu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--odstep-3);
-}
 
 .naglowek-kolumny-rankingu {
   font-size: 0.88rem;
@@ -1615,12 +1466,6 @@ img {
   transform: translateX(2px);
 }
 
-.ranking-waluta {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
-
 .kod-rankingu {
   font-weight: 700;
   font-size: 0.92rem;
@@ -1632,29 +1477,12 @@ img {
   display: none;
 }
 
-.ranking-wynik {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
-
 .kurs-rankingu {
   font-size: 0.88rem;
   font-variant-numeric: tabular-nums;
 }
 
 /* Moduł porównywarki dwóch walut */
-.formularz-porownania {
-  display: flex;
-  flex-direction: column;
-  gap: var(--odstep-3);
-}
-
-.wiersz-wyboru-par {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
 
 .pole-pary {
   flex: 1;
@@ -1681,8 +1509,7 @@ img {
   font-size: 0.88rem;
 }
 
-.tabela-porownania th,
-.tabela-porownania td {
+.tabela-porownania th, .tabela-porownania td {
   padding: 9px var(--odstep-2);
   border-bottom: 1px solid var(--kolor-obramowanie);
 }
@@ -1692,61 +1519,6 @@ img {
   font-weight: 600;
   text-align: left;
 }
-
-/* ==========================================================
-   Responsywność dla modułu analitycznego
-   ========================================================== */
-
-@media (max-width: 1100px) {
-  .siatka-kart-wskaznikow {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 992px) {
-  .siatka-kontroli-analizy {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .siatka-zaawansowana {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .siatka-kart-wskaznikow {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .dwie-kolumny-rankingu {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .siatka-kontroli-analizy {
-    grid-template-columns: 1fr;
-  }
-
-  .siatka-kart-wskaznikow {
-    grid-template-columns: 1fr;
-  }
-
-  .canvas-opakowanie-glowny {
-    height: 280px;
-  }
-
-  .karta-wykresu-naglowek {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .belka-typu-wykresu {
-    width: 100%;
-    overflow-x: auto;
-  }
-}
-
 
 /* ==========================================================
    Style podstrony formularza zgłoszeniowego (formularz.html)
@@ -1785,6 +1557,7 @@ img {
 }
 
 /* Komunikaty walidacji */
+
 .alert-komunikat {
   padding: var(--odstep-3);
   border-radius: var(--promien);
@@ -1806,6 +1579,7 @@ img {
 }
 
 /* Formularz, Fieldset i Legend */
+
 .formularz-alertu {
   display: flex;
   flex-direction: column;
@@ -1832,12 +1606,6 @@ img {
 
 [data-theme="dark"] .legenda-formularza {
   color: var(--kolor-link);
-}
-
-.siatka-pol-dwa-wiersze {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--odstep-3);
 }
 
 .siatka-pol-trzy-kolumny {
@@ -1871,6 +1639,7 @@ img {
 }
 
 /* Kontrolki Radio i Checkbox */
+
 .opcje-wyboru-radio {
   display: flex;
   gap: var(--odstep-1) var(--odstep-3);
@@ -1879,8 +1648,7 @@ img {
   flex-wrap: wrap;
 }
 
-.opcja-radio-kontener,
-.opcja-checkbox-kontener {
+.opcja-radio-kontener, .opcja-checkbox-kontener {
   display: inline-flex;
   align-items: center;
   gap: var(--odstep-2);
@@ -1912,6 +1680,7 @@ img {
 }
 
 /* Belka akcji formularza */
+
 .belka-akcji-formularza {
   display: flex;
   gap: var(--odstep-3);
@@ -1920,6 +1689,7 @@ img {
 }
 
 /* Karta podsumowania (po wysłaniu) */
+
 .karta-podsumowania-alertu {
   background-color: rgba(22, 163, 74, 0.04);
   border: 2px solid var(--kolor-wzrost);
@@ -2010,18 +1780,11 @@ img {
 }
 
 /* Panel boczny pomocy (FAQ) */
+
 .panel-boczny-pomoc {
   display: flex;
   flex-direction: column;
   gap: var(--odstep-4);
-}
-
-.karta-pomocy {
-  background-color: var(--kolor-powierzchnia);
-  border: 1px solid var(--kolor-obramowanie);
-  border-radius: var(--promien);
-  padding: var(--odstep-4);
-  box-shadow: var(--cien);
 }
 
 .pomoc-tytul {
@@ -2083,49 +1846,6 @@ img {
 }
 
 /* ==========================================================
-   Responsywność dla formularza
-   ========================================================== */
-
-@media (max-width: 992px) {
-  .uklad-formularza-siatka {
-    grid-template-columns: 1fr;
-  }
-
-  .siatka-pol-trzy-kolumny {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .siatka-pol-dwa-wiersze {
-    grid-template-columns: 1fr;
-  }
-
-  .siatka-pol-trzy-kolumny {
-    grid-template-columns: 1fr;
-  }
-
-  .siatka-danych-podsumowania {
-    grid-template-columns: 1fr;
-  }
-
-  .belka-akcji-formularza {
-    flex-direction: column;
-  }
-
-  .belka-akcji-formularza .przycisk {
-    width: 100%;
-  }
-
-  .opcje-wyboru-radio {
-    height: auto;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-
-/* ==========================================================
    Style podstrony "O projekcie" (o-projekcie.html)
    ========================================================== */
 
@@ -2176,6 +1896,7 @@ img {
 }
 
 /* Siatka modułów projektu */
+
 .siatka-modulow-projektu {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2200,17 +1921,6 @@ img {
   border-color: var(--kolor-glowny);
 }
 
-.modul-naglowek {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
-
-.modul-ikona {
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
 .modul-tytul {
   font-size: 1.05rem;
   font-weight: 700;
@@ -2223,13 +1933,16 @@ img {
   display: block;
 }
 
-.modul-opis {
+.modul-opis,
+.technologia-boks p,
+.auth-notatka-render {
   font-size: 0.88rem;
   line-height: 1.55;
   opacity: 0.85;
 }
 
 /* Siatka technologii */
+
 .siatka-technologii {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2261,323 +1974,22 @@ img {
   color: #ffffff;
 }
 
-.badge-html { background-color: #e34f26; }
-.badge-css { background-color: #1572b6; }
-.badge-js { background-color: #f7df1e; color: #1a1a1a; }
-.badge-chart { background-color: #ff6384; }
-
-.technologia-boks p {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  opacity: 0.85;
+.badge-html {
+  background-color: #e34f26;
 }
 
-/* Siatka ról zespołu */
-.siatka-rol-zespolu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--odstep-4);
+.badge-css {
+  background-color: #1572b6;
 }
 
-.karta-roli {
-  background-color: var(--kolor-tlo);
-  border: 1px solid var(--kolor-obramowanie);
-  border-radius: var(--promien);
-  padding: var(--odstep-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--odstep-3);
+.badge-js {
+  background-color: #f7df1e;
+  color: #1a1a1a;
 }
 
-.rola-naglowek {
-  display: flex;
-  flex-direction: column;
-  gap: var(--odstep-1);
+.badge-chart {
+  background-color: #ff6384;
 }
-
-.odznaka-roli {
-  font: var(--tekst-etykieta);
-  font-weight: 700;
-  display: inline-block;
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-
-.odznaka-rola-a {
-  background-color: rgba(14, 165, 164, 0.15);
-  color: var(--kolor-akcent-tekst);
-}
-
-.odznaka-rola-b {
-  background-color: rgba(29, 78, 216, 0.15);
-  color: var(--kolor-link);
-}
-
-.rola-tytul {
-  font-size: 1.15rem;
-  color: var(--kolor-tekst);
-}
-
-.lista-roli {
-  margin-left: var(--odstep-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--odstep-2);
-  font-size: 0.88rem;
-  line-height: 1.5;
-  opacity: 0.9;
-}
-
-/* ==========================================================
-   Responsywność dla podstrony "O projekcie"
-   ========================================================== */
-
-@media (max-width: 992px) {
-  .siatka-metryki-projektu {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .siatka-modulow-projektu {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .siatka-technologii {
-    grid-template-columns: 1fr;
-  }
-
-  .siatka-rol-zespolu {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .siatka-metryki-projektu {
-    grid-template-columns: 1fr;
-  }
-
-  .siatka-modulow-projektu {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================
-   Spójne dopracowanie wersji mobilnych dla wszystkich podstron
-   ========================================================== */
-
-@media (max-width: 992px) {
-  .naglowek-kontener {
-    flex-wrap: wrap;
-    height: auto;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    gap: 12px;
-  }
-
-  .nawigacja-glowna {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .menu-lista {
-    width: 100%;
-    justify-content: flex-start;
-    padding-bottom: 4px;
-  }
-
-  .menu-link {
-    white-space: nowrap;
-  }
-
-  .sekcja-hero {
-    grid-template-columns: 1fr;
-    text-align: left;
-    gap: var(--odstep-4);
-  }
-
-  .hero-opis {
-    margin-left: 0;
-    margin-right: 0;
-    max-width: 100%;
-  }
-
-  .hero-przyciski {
-    justify-content: flex-start;
-  }
-
-  .hero-grafika {
-    max-width: 100%;
-    width: 100%;
-  }
-}
-
-@media (max-width: 640px) {
-  .glowna-zawartosc {
-    padding-top: var(--odstep-4);
-    padding-bottom: var(--odstep-5);
-  }
-
-  .pasek-info-kontener {
-    align-items: flex-start;
-  }
-
-  .status-kropka {
-    margin-top: 5px;
-    flex-shrink: 0;
-  }
-
-  .hero-przyciski .przycisk {
-    width: 100%;
-  }
-
-  .panel-kalkulator,
-  .panel-wykres,
-  .panel-filtrow-kontener,
-  .karta-wykresu-duza,
-  .panel-karta-zaawansowana,
-  .panel-formularza-glowny,
-  .karta-informacyjna-pelna,
-  .karta-podsumowania-alertu {
-    padding: var(--odstep-3);
-  }
-
-  .grupa-formularza {
-    padding: var(--odstep-3);
-  }
-
-  .kalk-wynik-liczba {
-    font-size: 1.65rem;
-    word-break: break-word;
-  }
-
-  .karta-szczegoly {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .wiersz-wyboru-par {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .separator-vs {
-    margin-top: 0;
-    text-align: center;
-  }
-
-  .grupa-przyciskow-zakresu {
-    height: auto;
-    flex-wrap: wrap;
-  }
-
-  .przycisk-zakres {
-    padding: 8px 6px;
-  }
-}
-
-
-/* ==========================================================
-   Spójna typografia i proporcje strony głównej z podstronami
-   ========================================================== */
-
-.naglowek-przyciski {
-  margin-top: var(--odstep-4);
-}
-
-.menu-link {
-  font-size: 0.95rem;
-}
-
-.przycisk-motyw {
-  font-size: 0.88rem;
-}
-
-.pasek-info {
-  font-size: 0.88rem;
-}
-
-.karta-kod {
-  font-size: 1.25rem;
-}
-
-.karta-pelna-nazwa {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  opacity: 0.78;
-}
-
-.etykieta-kursu {
-  font-size: 0.88rem;
-  line-height: 1.4;
-  opacity: 0.75;
-  margin-bottom: 4px;
-}
-
-.liczba-kursu {
-  font-size: 1.95rem;
-  line-height: 1.2;
-}
-
-.karta-szczegoly {
-  font-size: 0.9rem;
-  line-height: 1.45;
-  padding-top: var(--odstep-3);
-}
-
-.odznaka-zmiany {
-  font-size: 0.85rem;
-  padding: 4px 10px;
-}
-
-.uklad-roboczy-grid {
-  align-items: stretch;
-}
-
-.panel-wykres {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.canvas-opakowanie {
-  height: 320px;
-}
-
-.etykieta-pola {
-  font-size: 0.95rem;
-}
-
-.pole-tekstowe,
-.pole-wyboru {
-  font-size: 1rem;
-}
-
-.wynik-naglowek {
-  font-size: 0.85rem;
-}
-
-.kalk-wynik-liczba {
-  font-size: 2.1rem;
-  font-weight: 700;
-}
-
-.wynik-zrodlo {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  display: block;
-}
-
-.wykres-naglowek {
-  font-size: 1rem;
-}
-
-.wykres-notatka {
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
 
 /* ==========================================================
    Baner otwierający na stronie głównej z grafiką wykresu
@@ -2616,29 +2028,13 @@ img {
   font-size: 0.85rem;
 }
 
-@media (max-width: 992px) {
-  .baner-glowny-siatka {
-    grid-template-columns: 1fr;
-    gap: var(--odstep-4);
-  }
+.naglowek-przyciski {
+  margin-top: var(--odstep-4);
 }
-
-@media (max-width: 640px) {
-  .baner-glowny {
-    padding: var(--odstep-3);
-  }
-}
-
 
 /* ==========================================================
    System logowania, rejestracji i blokady alertu (auth UI)
    ========================================================== */
-
-.akcje-naglowka {
-  display: flex;
-  align-items: center;
-  gap: var(--odstep-2);
-}
 
 .strefa-uzytkownika {
   display: inline-flex;
@@ -2690,8 +2086,8 @@ img {
 }
 
 /* Banery statusu konta na stronie alertu kursowego */
-.baner-wymagane-logowanie,
-.baner-zalogowany {
+
+.baner-wymagane-logowanie, .baner-zalogowany {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2740,6 +2136,7 @@ img {
 }
 
 /* Styl nieaktywnego przycisku wysyłki przed zalogowaniem */
+
 .przycisk:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -2748,6 +2145,7 @@ img {
 }
 
 /* Komunikat informacyjny (np. wybudzanie serwera na Render) */
+
 .alert-komunikat-info {
   background-color: rgba(29, 78, 216, 0.08);
   border: 1px solid rgba(29, 78, 216, 0.28);
@@ -2755,6 +2153,7 @@ img {
 }
 
 /* Pole hasła z przyciskiem Pokaż / Ukryj */
+
 .pole-haslo-kontener {
   position: relative;
   display: flex;
@@ -2790,6 +2189,7 @@ img {
 }
 
 /* Wskaźnik siły hasła na stronie rejestracji */
+
 .pasek-sily-hasla {
   width: 100%;
   height: 6px;
@@ -2806,10 +2206,21 @@ img {
   transition: width 0.25s ease, background-color 0.25s ease;
 }
 
-.sila-slaba { background-color: var(--kolor-spadek); }
-.sila-srednia { background-color: #d97706; }
-.sila-dobra { background-color: var(--kolor-akcent); }
-.sila-silna { background-color: var(--kolor-wzrost); }
+.sila-slaba {
+  background-color: var(--kolor-spadek);
+}
+
+.sila-srednia {
+  background-color: #d97706;
+}
+
+.sila-dobra {
+  background-color: var(--kolor-akcent);
+}
+
+.sila-silna {
+  background-color: var(--kolor-wzrost);
+}
 
 .auth-stopka-link {
   margin-top: var(--odstep-4);
@@ -2818,13 +2229,305 @@ img {
   font-size: 0.92rem;
 }
 
-.auth-notatka-render {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  opacity: 0.85;
+/* ==========================================================
+   Responsywność (RWD): wszystkie reguły @media w jednym miejscu
+   ========================================================== */
+
+@media (max-width: 1100px) {
+  .siatka-kart-wskaznikow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-przyciski {
+    justify-content: flex-start;
+  }
+
+  .hero-grafika {
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .siatka-kart-walut {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .uklad-roboczy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stopka-kontener {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .siatka-filtrow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tytul-podstrony {
+    font-size: 1.85rem;
+  }
+
+  .siatka-kontroli-analizy {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .siatka-zaawansowana {
+    grid-template-columns: 1fr;
+  }
+
+  .uklad-formularza-siatka {
+    grid-template-columns: 1fr;
+  }
+
+  .siatka-pol-trzy-kolumny {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .siatka-metryki-projektu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .siatka-modulow-projektu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .siatka-technologii {
+    grid-template-columns: 1fr;
+  }
+
+  .naglowek-kontener {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+
+  .nawigacja-glowna {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-lista {
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .menu-link {
+    white-space: nowrap;
+  }
+
+  .baner-glowny-siatka {
+    grid-template-columns: 1fr;
+    gap: var(--odstep-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .siatka-kart-wskaznikow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dwie-kolumny-rankingu {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
+  .naglowek-kontener {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .nawigacja-glowna {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .menu-lista {
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: var(--odstep-1);
+  }
+
+  .menu-link {
+    white-space: nowrap;
+    padding: var(--odstep-1) var(--odstep-2);
+  }
+
+  .siatka-kart-walut {
+    grid-template-columns: 1fr;
+  }
+
+  .wiersz-dwukolumnowy {
+    grid-template-columns: 1fr;
+  }
+
+  .stopka-kontener {
+    grid-template-columns: 1fr;
+  }
+
+  .stopka-dol-kontener {
+    flex-direction: column;
+    gap: var(--odstep-2);
+    text-align: center;
+  }
+
+  .siatka-filtrow {
+    grid-template-columns: 1fr;
+  }
+
+  .belka-akcji-filtrow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .przyciski-akcji-filtrow {
+    width: 100%;
+  }
+
+  .przyciski-akcji-filtrow .przycisk {
+    width: 100%;
+  }
+
+  .pasek-stanu-tabeli {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tabela-paginacja {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .siatka-kontroli-analizy {
+    grid-template-columns: 1fr;
+  }
+
+  .siatka-kart-wskaznikow {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-opakowanie-glowny {
+    height: 280px;
+  }
+
+  .karta-wykresu-naglowek {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .belka-typu-wykresu {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .siatka-pol-dwa-wiersze {
+    grid-template-columns: 1fr;
+  }
+
+  .siatka-pol-trzy-kolumny {
+    grid-template-columns: 1fr;
+  }
+
+  .siatka-danych-podsumowania {
+    grid-template-columns: 1fr;
+  }
+
+  .belka-akcji-formularza {
+    flex-direction: column;
+  }
+
+  .belka-akcji-formularza .przycisk {
+    width: 100%;
+  }
+
+  .opcje-wyboru-radio {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .siatka-metryki-projektu {
+    grid-template-columns: 1fr;
+  }
+
+  .siatka-modulow-projektu {
+    grid-template-columns: 1fr;
+  }
+
+  .glowna-zawartosc {
+    padding-top: var(--odstep-4);
+    padding-bottom: var(--odstep-5);
+  }
+
+  .pasek-info-kontener {
+    align-items: flex-start;
+  }
+
+  .status-kropka {
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .hero-przyciski .przycisk {
+    width: 100%;
+  }
+
+  .panel-kalkulator,
+  .panel-wykres,
+  .panel-filtrow-kontener,
+  .karta-wykresu-duza,
+  .panel-karta-zaawansowana,
+  .panel-formularza-glowny,
+  .karta-informacyjna-pelna,
+  .karta-podsumowania-alertu {
+    padding: var(--odstep-3);
+  }
+
+  .grupa-formularza {
+    padding: var(--odstep-3);
+  }
+
+  .kalk-wynik-liczba {
+    word-break: break-word;
+  }
+
+  .karta-szczegoly {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wiersz-wyboru-par {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .separator-vs {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .grupa-przyciskow-zakresu {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .przycisk-zakres {
+    padding: 8px 6px;
+  }
+
+  .baner-glowny {
+    padding: var(--odstep-3);
+  }
+
   .akcje-naglowka {
     gap: 6px;
   }
@@ -2834,14 +2537,14 @@ img {
     font-size: 0.8rem;
   }
 
-  .baner-wymagane-logowanie,
-  .baner-zalogowany {
+  .baner-wymagane-logowanie, .baner-zalogowany {
     padding: var(--odstep-3);
     flex-direction: column;
     align-items: stretch;
   }
 
   /* W układzie kolumnowym flex-basis działałby jak wysokość, więc wyłączamy go */
+
   .baner-auth-tekst {
     flex-basis: auto;
   }

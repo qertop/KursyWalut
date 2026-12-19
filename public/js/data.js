@@ -413,6 +413,23 @@ function listaWalut() {
 }
 
 /**
+ * Wypełnia listę wyboru (select) opcjami walut w formacie "KOD - nazwa".
+ * Wspólna dla kalkulatora, tabeli i analizy.
+ * @param {HTMLSelectElement} lista - element select do wypełnienia
+ * @param {Array<string>} kody - kody walut w kolejności wyświetlania
+ * @param {string} [domyslna] - kod waluty zaznaczonej na starcie
+ */
+function wypelnijListeWalutOpcjami(lista, kody, domyslna) {
+  kody.forEach(function (kod) {
+    const opcja = document.createElement("option");
+    opcja.value = kod;
+    opcja.textContent = kod + " - " + nazwyWalut[kod];
+    opcja.selected = kod === domyslna;
+    lista.appendChild(opcja);
+  });
+}
+
+/**
  * Zwraca najnowszą datę notowania w danych.
  * @returns {string|null} data "RRRR-MM-DD" albo null, gdy brak danych
  */
