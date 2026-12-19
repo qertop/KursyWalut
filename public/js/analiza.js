@@ -1,8 +1,8 @@
-/**
- * KursyWalut - podstrona analiza.html: wskaźniki statystyczne, główny wykres
- * szeregu czasowego (Chart.js), ranking TOP 3 wzrostów i spadków oraz porównywarka dwóch walut.
- * Wymaga wcześniejszego załadowania js/data.js (kursy, nazwyWalut, listaWalut, pobierzKursyWaluty).
- */
+/*
+  KursyWalut - podstrona analiza.html: wskaźniki statystyczne, główny wykres
+  szeregu czasowego (Chart.js), ranking TOP 3 wzrostów i spadków oraz porównywarka dwóch walut.
+  Wymaga wcześniejszego załadowania js/data.js (kursy, nazwyWalut, listaWalut, pobierzKursyWaluty).
+*/
 
 // Opisy rodzajów notowania używane w tytułach i podpisach
 const OPISY_RODZAJU_ANALIZY = {
@@ -21,12 +21,12 @@ const stanAnalizy = {
 // Bieżąca instancja głównego wykresu Chart.js
 let wykresGlowny = null;
 
-/**
- * Formatuje kwotę w PLN: waluty o małym kursie (np. JPY) z 6 miejscami po przecinku, pozostałe z 4.
- * @param {number} wartosc - kwota w PLN
- * @param {number} skala - kurs średni waluty, decyduje o liczbie miejsc po przecinku
- * @returns {string} np. "4.4070 zł" albo "—", gdy brak wartości
- */
+/*
+  Formatuje kwotę w PLN: waluty o małym kursie (np. JPY) z 6 miejscami po przecinku, pozostałe z 4.
+  @param {number} wartosc - kwota w PLN
+  @param {number} skala - kurs średni waluty, decyduje o liczbie miejsc po przecinku
+  @returns {string} np. "4.4070 zł" albo "—", gdy brak wartości
+*/
 function formatujZl(wartosc, skala) {
   if (typeof wartosc !== "number" || isNaN(wartosc)) {
     return "—";
@@ -34,31 +34,31 @@ function formatujZl(wartosc, skala) {
   return wartosc.toFixed(skala < 0.1 ? 6 : 4) + " zł";
 }
 
-/**
- * Formatuje zmianę procentową ze znakiem, np. "+1.25%".
- * @param {number} procent - zmiana w procentach
- * @returns {string} sformatowany tekst
- */
+/*
+  Formatuje zmianę procentową ze znakiem, np. "+1.25%".
+  @param {number} procent - zmiana w procentach
+  @returns {string} sformatowany tekst
+*/
 function formatujProcent(procent) {
   return (procent >= 0 ? "+" : "") + procent.toFixed(2) + "%";
 }
 
-/**
- * Zamienia datę "RRRR-MM-DD" na zapis "DD.MM.RRRR".
- * @param {string} data - data "RRRR-MM-DD"
- * @returns {string} np. "13.11.2026"
- */
+/*
+  Zamienia datę "RRRR-MM-DD" na zapis "DD.MM.RRRR".
+  @param {string} data - data "RRRR-MM-DD"
+  @returns {string} np. "13.11.2026"
+*/
 function dataKropkami(data) {
   const czesci = data.split("-");
   return czesci[2] + "." + czesci[1] + "." + czesci[0];
 }
 
-/**
- * Zwraca wartość wybranego rodzaju notowania z rekordu. Spread liczy jako sprzedaż - kupno.
- * @param {Object} rekord - rekord z data.js
- * @param {string} rodzaj - "sredni", "kupno", "sprzedaz" albo "spread"
- * @returns {number|null} wartość albo null, gdy brak danych
- */
+/*
+  Zwraca wartość wybranego rodzaju notowania z rekordu. Spread liczy jako sprzedaż - kupno.
+  @param {Object} rekord - rekord z data.js
+  @param {string} rodzaj - "sredni", "kupno", "sprzedaz" albo "spread"
+  @returns {number|null} wartość albo null, gdy brak danych
+*/
 function wartoscRekordu(rekord, rodzaj) {
   if (rodzaj === "spread") {
     if (typeof rekord.kupno !== "number" || typeof rekord.sprzedaz !== "number") {
@@ -69,12 +69,12 @@ function wartoscRekordu(rekord, rodzaj) {
   return typeof rekord[rodzaj] === "number" ? rekord[rodzaj] : null;
 }
 
-/**
- * Zwraca notowania waluty z ostatnich N dni kalendarzowych (licząc od ostatniego notowania).
- * @param {string} waluta - kod waluty, np. "EUR"
- * @param {number} dni - długość okresu w dniach
- * @returns {Array<Object>} rekordy posortowane rosnąco po dacie
- */
+/*
+  Zwraca notowania waluty z ostatnich N dni kalendarzowych (licząc od ostatniego notowania).
+  @param {string} waluta - kod waluty, np. "EUR"
+  @param {number} dni - długość okresu w dniach
+  @returns {Array<Object>} rekordy posortowane rosnąco po dacie
+*/
 function notowaniaZOkresu(waluta, dni) {
   const notowania = pobierzKursyWaluty(waluta);
   if (notowania.length === 0) {
@@ -87,12 +87,12 @@ function notowaniaZOkresu(waluta, dni) {
   return notowania.filter(function (rekord) { return rekord.data > granica; });
 }
 
-/**
- * Liczy statystyki szeregu wartości: min, max (z datami), średnią, zmianę i rozstęp.
- * @param {Array<Object>} notowania - rekordy z data.js
- * @param {string} rodzaj - rodzaj notowania (patrz wartoscRekordu)
- * @returns {Object|null} statystyki albo null, gdy brak wartości
- */
+/*
+  Liczy statystyki szeregu wartości: min, max (z datami), średnią, zmianę i rozstęp.
+  @param {Array<Object>} notowania - rekordy z data.js
+  @param {string} rodzaj - rodzaj notowania (patrz wartoscRekordu)
+  @returns {Object|null} statystyki albo null, gdy brak wartości
+*/
 function policzStatystyki(notowania, rodzaj) {
   const punkty = notowania
     .map(function (rekord) { return { data: rekord.data, wartosc: wartoscRekordu(rekord, rodzaj) }; })
@@ -125,11 +125,11 @@ function policzStatystyki(notowania, rodzaj) {
   };
 }
 
-/**
- * Wypełnia listę wyboru kodami walut z data.js.
- * @param {string} id - id elementu select
- * @param {string} domyslna - kod waluty zaznaczonej na starcie
- */
+/*
+  Wypełnia listę wyboru kodami walut z data.js.
+  @param {string} id - id elementu select
+  @param {string} domyslna - kod waluty zaznaczonej na starcie
+*/
 function wypelnijListeAnalizy(id, domyslna) {
   const lista = document.getElementById(id);
   if (!lista) {
@@ -139,11 +139,11 @@ function wypelnijListeAnalizy(id, domyslna) {
   wypelnijListeWalutOpcjami(lista, listaWalut(), domyslna);
 }
 
-/**
- * Wpisuje tekst do elementu wskazanego selektorem (jeśli istnieje).
- * @param {string} selektor - selektor CSS
- * @param {string} tekst - nowa treść
- */
+/*
+  Wpisuje tekst do elementu wskazanego selektorem (jeśli istnieje).
+  @param {string} selektor - selektor CSS
+  @param {string} tekst - nowa treść
+*/
 function ustawTekst(selektor, tekst) {
   const element = document.querySelector(selektor);
   if (element) {
@@ -151,11 +151,11 @@ function ustawTekst(selektor, tekst) {
   }
 }
 
-/**
- * Ustawia na odznace zmiany tekst i kolor (wzrost/spadek).
- * @param {HTMLElement|null} odznaka - element .odznaka-zmiany
- * @param {number} procent - zmiana w procentach
- */
+/*
+  Ustawia na odznace zmiany tekst i kolor (wzrost/spadek).
+  @param {HTMLElement|null} odznaka - element .odznaka-zmiany
+  @param {number} procent - zmiana w procentach
+*/
 function ustawOdznake(odznaka, procent) {
   if (!odznaka) {
     return;
@@ -165,13 +165,13 @@ function ustawOdznake(odznaka, procent) {
   odznaka.classList.toggle("odznaka-spadek", procent < 0);
 }
 
-/**
- * Aktualizuje karty wskaźników (min, max, średnia, zmiana, rozstęp) dla wybranej waluty.
- * @param {string} waluta - kod waluty
- * @param {string} rodzaj - rodzaj notowania
- * @param {Object|null} stat - wynik policzStatystyki()
- * @param {number} skala - kurs średni waluty (do liczby miejsc po przecinku)
- */
+/*
+  Aktualizuje karty wskaźników (min, max, średnia, zmiana, rozstęp) dla wybranej waluty.
+  @param {string} waluta - kod waluty
+  @param {string} rodzaj - rodzaj notowania
+  @param {Object|null} stat - wynik policzStatystyki()
+  @param {number} skala - kurs średni waluty (do liczby miejsc po przecinku)
+*/
 function odswiezWskazniki(waluta, rodzaj, stat, skala) {
   ustawTekst("#naglowek-wskaznikow", "Kluczowe wskaźniki statystyczne (" + waluta + " / PLN)");
   const podtytul = document.querySelector(".sekcja-wskazniki .sekcja-podtytul");
@@ -224,14 +224,14 @@ function odswiezWskazniki(waluta, rodzaj, stat, skala) {
   }
 }
 
-/**
- * Rysuje główny wykres szeregu czasowego wybranej waluty.
- * Typy: "line" (liniowy), "area" (obszarowy) i "bar" (słupkowy).
- * @param {string} waluta - kod waluty
- * @param {string} rodzaj - rodzaj notowania
- * @param {Array<Object>} notowania - rekordy z wybranego okresu
- * @param {number} skala - kurs średni waluty (do liczby miejsc po przecinku)
- */
+/*
+  Rysuje główny wykres szeregu czasowego wybranej waluty.
+  Typy: "line" (liniowy), "area" (obszarowy) i "bar" (słupkowy).
+  @param {string} waluta - kod waluty
+  @param {string} rodzaj - rodzaj notowania
+  @param {Array<Object>} notowania - rekordy z wybranego okresu
+  @param {number} skala - kurs średni waluty (do liczby miejsc po przecinku)
+*/
 function narysujWykresGlowny(waluta, rodzaj, notowania, skala) {
   ustawTekst("#tytul-karty-wykresu", "Wykres szeregu czasowego: " + waluta + " / PLN");
   const podtytul = document.querySelector(".wykres-glowny-podtytul");
@@ -298,9 +298,9 @@ function narysujWykresGlowny(waluta, rodzaj, notowania, skala) {
   });
 }
 
-/**
- * Odczytuje ustawienia analizy i odświeża wskaźniki oraz główny wykres.
- */
+/*
+  Odczytuje ustawienia analizy i odświeża wskaźniki oraz główny wykres.
+*/
 function odswiezAnalize() {
   const waluta = document.getElementById("analiza-waluta").value;
   const rodzaj = document.getElementById("analiza-rodzaj").value;
@@ -315,12 +315,12 @@ function odswiezAnalize() {
 // Liczba walut pokazywana w każdej kolumnie rankingu
 const ROZMIAR_RANKINGU = 3;
 
-/**
- * Liczy zmianę kursu średniego każdej waluty w wybranym okresie i wybiera
- * TOP 3 największych wzrostów (zmiana > 0) oraz TOP 3 największych spadków (zmiana < 0).
- * @param {number} dni - długość okresu w dniach
- * @returns {Object} { wzrosty: Array, spadki: Array }, element = { waluta, kurs, procent }
- */
+/*
+  Liczy zmianę kursu średniego każdej waluty w wybranym okresie i wybiera
+  TOP 3 największych wzrostów (zmiana > 0) oraz TOP 3 największych spadków (zmiana < 0).
+  @param {number} dni - długość okresu w dniach
+  @returns {Object} { wzrosty: Array, spadki: Array }, element = { waluta, kurs, procent }
+*/
 function policzRanking(dni) {
   const wyniki = [];
   listaWalut().forEach(function (waluta) {
@@ -339,11 +339,11 @@ function policzRanking(dni) {
   };
 }
 
-/**
- * Tworzy element listy rankingu: flaga, kod i nazwa waluty, bieżący kurs oraz odznaka zmiany.
- * @param {Object} pozycja - element z policzRanking(): { waluta, kurs, procent }
- * @returns {HTMLLIElement} gotowy element listy
- */
+/*
+  Tworzy element listy rankingu: flaga, kod i nazwa waluty, bieżący kurs oraz odznaka zmiany.
+  @param {Object} pozycja - element z policzRanking(): { waluta, kurs, procent }
+  @returns {HTMLLIElement} gotowy element listy
+*/
 function utworzElementRankingu(pozycja) {
   const li = document.createElement("li");
   li.className = "element-rankingu";
@@ -379,11 +379,11 @@ function utworzElementRankingu(pozycja) {
   return li;
 }
 
-/**
- * Tworzy element listy rankingu z samym komunikatem (np. „Brak danych”).
- * @param {string} tekst - treść komunikatu
- * @returns {HTMLLIElement} gotowy element listy
- */
+/*
+  Tworzy element listy rankingu z samym komunikatem (np. „Brak danych”).
+  @param {string} tekst - treść komunikatu
+  @returns {HTMLLIElement} gotowy element listy
+*/
 function utworzKomunikatRankingu(tekst) {
   const li = document.createElement("li");
   li.className = "element-rankingu";
@@ -391,22 +391,22 @@ function utworzKomunikatRankingu(tekst) {
   return li;
 }
 
-/**
- * Zwraca dwie listy rankingu z analiza.html (#ranking-wzrosty, #ranking-spadki).
- * @returns {Array<HTMLElement>|null} listy albo null, gdy strona ich nie ma
- */
+/*
+  Zwraca dwie listy rankingu z analiza.html (#ranking-wzrosty, #ranking-spadki).
+  @returns {Array<HTMLElement>|null} listy albo null, gdy strona ich nie ma
+*/
 function pobierzListyRankingu() {
   const wzrosty = document.getElementById("ranking-wzrosty");
   const spadki = document.getElementById("ranking-spadki");
   return wzrosty && spadki ? [wzrosty, spadki] : null;
 }
 
-/**
- * Zwraca opis okresu do tytułu rankingu: etykietę aktywnego przycisku horyzontu (np. „1 rok”)
- * oraz datę pierwszego notowania, gdy wybrany okres jest dłuższy niż dostępne dane.
- * @param {number} dni - długość okresu w dniach
- * @returns {string} np. "30 dni" albo "1 rok, dane od 01.10.2026"
- */
+/*
+  Zwraca opis okresu do tytułu rankingu: etykietę aktywnego przycisku horyzontu (np. „1 rok”)
+  oraz datę pierwszego notowania, gdy wybrany okres jest dłuższy niż dostępne dane.
+  @param {number} dni - długość okresu w dniach
+  @returns {string} np. "30 dni" albo "1 rok, dane od 01.10.2026"
+*/
 function opisOkresuRankingu(dni) {
   const przycisk = document.querySelector(".przycisk-zakres.aktywny");
   let opis = przycisk ? przycisk.textContent.trim() : dni + " dni";
@@ -427,9 +427,9 @@ function opisOkresuRankingu(dni) {
   return opis;
 }
 
-/**
- * Odświeża ranking TOP 3 wzrostów i spadków kursu średniego dla wybranego horyzontu czasowego.
- */
+/*
+  Odświeża ranking TOP 3 wzrostów i spadków kursu średniego dla wybranego horyzontu czasowego.
+*/
 function odswiezRanking() {
   const listy = pobierzListyRankingu();
   if (!listy) {
@@ -452,13 +452,13 @@ function odswiezRanking() {
   });
 }
 
-/**
- * Tworzy komórkę tabeli porównania z tekstem (opcjonalnie pogrubionym albo jako odznaka zmiany).
- * @param {string} tekst - zawartość
- * @param {string} rodzajKomorki - "zwykla", "pogrubiona" albo "odznaka"
- * @param {number} procent - zmiana w procentach (tylko dla odznaki)
- * @returns {HTMLTableCellElement} gotowa komórka
- */
+/*
+  Tworzy komórkę tabeli porównania z tekstem (opcjonalnie pogrubionym albo jako odznaka zmiany).
+  @param {string} tekst - zawartość
+  @param {string} rodzajKomorki - "zwykla", "pogrubiona" albo "odznaka"
+  @param {number} procent - zmiana w procentach (tylko dla odznaki)
+  @returns {HTMLTableCellElement} gotowa komórka
+*/
 function utworzKomorkePorownania(tekst, rodzajKomorki, procent) {
   const td = document.createElement("td");
   td.className = "komorka-liczba";
@@ -477,11 +477,11 @@ function utworzKomorkePorownania(tekst, rodzajKomorki, procent) {
   return td;
 }
 
-/**
- * Liczy parametry jednej waluty do porównywarki w wybranym okresie.
- * @param {string} waluta - kod waluty
- * @returns {Object|null} parametry albo null, gdy brak danych
- */
+/*
+  Liczy parametry jednej waluty do porównywarki w wybranym okresie.
+  @param {string} waluta - kod waluty
+  @returns {Object|null} parametry albo null, gdy brak danych
+*/
 function parametryPorownania(waluta) {
   const notowania = notowaniaZOkresu(waluta, stanAnalizy.zakresDni);
   const stat = policzStatystyki(notowania, "sredni");
@@ -501,9 +501,9 @@ function parametryPorownania(waluta) {
   };
 }
 
-/**
- * Odświeża tabelę porównania dwóch walut wybranych w porównywarce.
- */
+/*
+  Odświeża tabelę porównania dwóch walut wybranych w porównywarce.
+*/
 function odswiezPorownanie() {
   const tabela = document.querySelector(".tabela-porownania");
   if (!tabela) {
@@ -552,11 +552,11 @@ function odswiezPorownanie() {
   });
 }
 
-/**
- * Zaznacza aktywny przycisk w grupie (klasa „aktywny” i aria-pressed).
- * @param {string} selektor - selektor przycisków grupy
- * @param {HTMLElement} aktywny - przycisk do zaznaczenia
- */
+/*
+  Zaznacza aktywny przycisk w grupie (klasa „aktywny” i aria-pressed).
+  @param {string} selektor - selektor przycisków grupy
+  @param {HTMLElement} aktywny - przycisk do zaznaczenia
+*/
 function zaznaczPrzycisk(selektor, aktywny) {
   document.querySelectorAll(selektor).forEach(function (przycisk) {
     przycisk.classList.toggle("aktywny", przycisk === aktywny);
@@ -564,10 +564,10 @@ function zaznaczPrzycisk(selektor, aktywny) {
   });
 }
 
-/**
- * Podpina zdarzenia: wybór waluty i rodzaju, horyzont czasowy (także ranking), typ wykresu,
- * przycisk aktualizacji, porównywarkę oraz zmianę motywu (nowe kolory wykresu).
- */
+/*
+  Podpina zdarzenia: wybór waluty i rodzaju, horyzont czasowy (także ranking), typ wykresu,
+  przycisk aktualizacji, porównywarkę oraz zmianę motywu (nowe kolory wykresu).
+*/
 function podepnijZdarzeniaAnalizy() {
   ["analiza-waluta", "analiza-rodzaj"].forEach(function (id) {
     document.getElementById(id).addEventListener("change", odswiezAnalize);
@@ -602,9 +602,9 @@ function podepnijZdarzeniaAnalizy() {
   }
 }
 
-/**
- * Pokazuje „brak danych” zamiast przykładowych liczb, gdy nie udało się wczytać js/data.js.
- */
+/*
+  Pokazuje „brak danych” zamiast przykładowych liczb, gdy nie udało się wczytać js/data.js.
+*/
 function pokazBrakDanychAnalizy() {
   ["#wskaznik-min", "#wskaznik-max", "#wskaznik-srednia", "#wskaznik-zmiana", "#wskaznik-rozstep"].forEach(function (id) {
     ustawTekst(id, "brak danych");

@@ -1,9 +1,9 @@
-/**
- * KursyWalut - tabela kursów na podstronie dane.html.
- * Wyświetla rekordy z js/data.js, obsługuje filtry, wyszukiwarkę,
- * szybki wybór, sortowanie po kliknięciu nagłówka i paginację.
- * Wymaga wcześniejszego załadowania js/data.js (kursy, nazwyWalut, listaWalut, ostatniaData).
- */
+/*
+  KursyWalut - tabela kursów na podstronie dane.html.
+  Wyświetla rekordy z js/data.js, obsługuje filtry, wyszukiwarkę,
+  szybki wybór, sortowanie po kliknięciu nagłówka i paginację.
+  Wymaga wcześniejszego załadowania js/data.js (kursy, nazwyWalut, listaWalut, ostatniaData).
+*/
 
 // Liczba wierszy na jednej stronie tabeli
 const WIERSZY_NA_STRONE = 20;
@@ -19,13 +19,13 @@ const stanTabeli = {
   szybkiWybor: null
 };
 
-/**
- * Formatuje kurs do wyświetlenia w tabeli.
- * Waluty o małym kursie (np. JPY) dostają 6 miejsc po przecinku, pozostałe 4.
- * @param {number|null} wartosc - kwota w PLN (kurs albo spread)
- * @param {number} kursSredni - kurs średni waluty, decyduje o liczbie miejsc po przecinku
- * @returns {string} sformatowany tekst albo "—", gdy brak wartości
- */
+/*
+  Formatuje kurs do wyświetlenia w tabeli.
+  Waluty o małym kursie (np. JPY) dostają 6 miejsc po przecinku, pozostałe 4.
+  @param {number|null} wartosc - kwota w PLN (kurs albo spread)
+  @param {number} kursSredni - kurs średni waluty, decyduje o liczbie miejsc po przecinku
+  @returns {string} sformatowany tekst albo "—", gdy brak wartości
+*/
 function formatujKurs(wartosc, kursSredni) {
   if (typeof wartosc !== "number") {
     return "—";
@@ -33,11 +33,11 @@ function formatujKurs(wartosc, kursSredni) {
   return kursSredni < 0.1 ? wartosc.toFixed(6) : wartosc.toFixed(4);
 }
 
-/**
- * Zwraca poprawną polską formę słowa „rekord” dla podanej liczby.
- * @param {number} liczba - liczba rekordów
- * @returns {string} np. "1 rekord", "3 rekordy", "25 rekordów"
- */
+/*
+  Zwraca poprawną polską formę słowa „rekord” dla podanej liczby.
+  @param {number} liczba - liczba rekordów
+  @returns {string} np. "1 rekord", "3 rekordy", "25 rekordów"
+*/
 function odmienRekordy(liczba) {
   const reszta10 = liczba % 10;
   const reszta100 = liczba % 100;
@@ -50,11 +50,11 @@ function odmienRekordy(liczba) {
   return liczba + " rekordów";
 }
 
-/**
- * Buduje listę wierszy tabeli: rekordy z data.js uzupełnione o nazwę waluty,
- * spread oraz zmianę procentową kursu średniego względem poprzedniego notowania.
- * @returns {Array<Object>} wiersze gotowe do filtrowania i sortowania
- */
+/*
+  Buduje listę wierszy tabeli: rekordy z data.js uzupełnione o nazwę waluty,
+  spread oraz zmianę procentową kursu średniego względem poprzedniego notowania.
+  @returns {Array<Object>} wiersze gotowe do filtrowania i sortowania
+*/
 function przygotujWiersze() {
   const wiersze = [];
   listaWalut().forEach(function (waluta) {
@@ -80,11 +80,11 @@ function przygotujWiersze() {
 // Wszystkie wiersze liczone raz po załadowaniu strony
 let wszystkieWiersze = [];
 
-/**
- * Zwraca datę przesuniętą o podaną liczbę notowań wstecz od ostatniej daty w danych.
- * @param {number} liczbaDni - ile ostatnich dni notowań uwzględnić
- * @returns {string} data "RRRR-MM-DD"
- */
+/*
+  Zwraca datę przesuniętą o podaną liczbę notowań wstecz od ostatniej daty w danych.
+  @param {number} liczbaDni - ile ostatnich dni notowań uwzględnić
+  @returns {string} data "RRRR-MM-DD"
+*/
 function dataPoczatkowaOstatnichDni(liczbaDni) {
   const daty = [];
   kursy.forEach(function (rekord) {
@@ -96,9 +96,9 @@ function dataPoczatkowaOstatnichDni(liczbaDni) {
   return daty[Math.max(0, daty.length - liczbaDni)];
 }
 
-/**
- * Wypełnia listę wyboru waluty kodami występującymi w danych.
- */
+/*
+  Wypełnia listę wyboru waluty kodami występującymi w danych.
+*/
 function wypelnijListeWalut() {
   const lista = document.getElementById("filtr-waluta");
   const waluty = listaWalut();
@@ -111,10 +111,10 @@ function wypelnijListeWalut() {
   wypelnijListeWalutOpcjami(lista, waluty);
 }
 
-/**
- * Ustawia domyślne wartości filtrów: wszystkie waluty, ostatnie dni notowań,
- * pusta wyszukiwarka. Ogranicza pola dat do zakresu dostępnych danych.
- */
+/*
+  Ustawia domyślne wartości filtrów: wszystkie waluty, ostatnie dni notowań,
+  pusta wyszukiwarka. Ogranicza pola dat do zakresu dostępnych danych.
+*/
 function ustawDomyslneFiltry() {
   const od = document.getElementById("filtr-od");
   const doDaty = document.getElementById("filtr-do");
@@ -133,20 +133,20 @@ function ustawDomyslneFiltry() {
   oznaczSzybkiWybor(document.querySelector(".przycisk-tag"));
 }
 
-/**
- * Odczytuje kody walut z tekstu przycisku szybkiego wyboru, np. "Główne (EUR, USD)".
- * @param {HTMLElement} przycisk - przycisk z paska szybkiego wyboru
- * @returns {Array<string>|null} lista kodów albo null dla przycisku „Wszystkie”
- */
+/*
+  Odczytuje kody walut z tekstu przycisku szybkiego wyboru, np. "Główne (EUR, USD)".
+  @param {HTMLElement} przycisk - przycisk z paska szybkiego wyboru
+  @returns {Array<string>|null} lista kodów albo null dla przycisku „Wszystkie”
+*/
 function kodyZPrzycisku(przycisk) {
   const kody = przycisk.textContent.match(/\b[A-Z]{3}\b/g);
   return kody ? kody : null;
 }
 
-/**
- * Zaznacza wybrany przycisk szybkiego wyboru jako aktywny.
- * @param {HTMLElement|null} aktywny - przycisk do zaznaczenia
- */
+/*
+  Zaznacza wybrany przycisk szybkiego wyboru jako aktywny.
+  @param {HTMLElement|null} aktywny - przycisk do zaznaczenia
+*/
 function oznaczSzybkiWybor(aktywny) {
   document.querySelectorAll(".przycisk-tag").forEach(function (przycisk) {
     przycisk.classList.toggle("aktywny", przycisk === aktywny);
@@ -154,10 +154,10 @@ function oznaczSzybkiWybor(aktywny) {
   });
 }
 
-/**
- * Przygotowuje przyciski szybkiego wyboru: ukrywa te, dla których nie ma danych,
- * i podpina obsługę kliknięcia.
- */
+/*
+  Przygotowuje przyciski szybkiego wyboru: ukrywa te, dla których nie ma danych,
+  i podpina obsługę kliknięcia.
+*/
 function przygotujSzybkiWybor() {
   const dostepne = listaWalut();
   document.querySelectorAll(".przycisk-tag").forEach(function (przycisk) {
@@ -176,10 +176,10 @@ function przygotujSzybkiWybor() {
   });
 }
 
-/**
- * Zwraca wiersze spełniające aktualne filtry (waluta, zakres dat, fraza, szybki wybór).
- * @returns {Array<Object>} przefiltrowane wiersze
- */
+/*
+  Zwraca wiersze spełniające aktualne filtry (waluta, zakres dat, fraza, szybki wybór).
+  @returns {Array<Object>} przefiltrowane wiersze
+*/
 function filtrujWiersze() {
   const waluta = document.getElementById("filtr-waluta").value;
   const od = document.getElementById("filtr-od").value;
@@ -206,12 +206,12 @@ function filtrujWiersze() {
   });
 }
 
-/**
- * Sortuje wiersze według kolumny i kierunku zapisanych w stanie tabeli.
- * Puste wartości (null) zawsze trafiają na koniec, niezależnie od kierunku sortowania.
- * @param {Array<Object>} wiersze - wiersze do posortowania (tablica jest zmieniana)
- * @returns {Array<Object>} posortowane wiersze
- */
+/*
+  Sortuje wiersze według kolumny i kierunku zapisanych w stanie tabeli.
+  Puste wartości (null) zawsze trafiają na koniec, niezależnie od kierunku sortowania.
+  @param {Array<Object>} wiersze - wiersze do posortowania (tablica jest zmieniana)
+  @returns {Array<Object>} posortowane wiersze
+*/
 function sortujWiersze(wiersze) {
   const kolumna = stanTabeli.kolumna;
   const mnoznik = stanTabeli.kierunek === "rosnaco" ? 1 : -1;
@@ -229,12 +229,12 @@ function sortujWiersze(wiersze) {
   });
 }
 
-/**
- * Tworzy komórkę tabeli z tekstem.
- * @param {string} tekst - zawartość komórki
- * @param {string} klasy - klasy CSS komórki
- * @returns {HTMLTableCellElement} gotowa komórka
- */
+/*
+  Tworzy komórkę tabeli z tekstem.
+  @param {string} tekst - zawartość komórki
+  @param {string} klasy - klasy CSS komórki
+  @returns {HTMLTableCellElement} gotowa komórka
+*/
 function utworzKomorke(tekst, klasy) {
   const td = document.createElement("td");
   if (klasy) {
@@ -244,11 +244,11 @@ function utworzKomorke(tekst, klasy) {
   return td;
 }
 
-/**
- * Tworzy wiersz tabeli <tr> dla jednego notowania.
- * @param {Object} wiersz - dane wiersza z przygotujWiersze()
- * @returns {HTMLTableRowElement} gotowy wiersz
- */
+/*
+  Tworzy wiersz tabeli <tr> dla jednego notowania.
+  @param {Object} wiersz - dane wiersza z przygotujWiersze()
+  @returns {HTMLTableRowElement} gotowy wiersz
+*/
 function utworzWiersz(wiersz) {
   const tr = document.createElement("tr");
 
@@ -292,9 +292,9 @@ function utworzWiersz(wiersz) {
   return tr;
 }
 
-/**
- * Aktualizuje strzałki i atrybuty aria-sort w nagłówkach kolumn.
- */
+/*
+  Aktualizuje strzałki i atrybuty aria-sort w nagłówkach kolumn.
+*/
 function oznaczSortowanie() {
   document.querySelectorAll("#tabela-kursow th[data-sort]").forEach(function (th) {
     const ikona = th.querySelector(".ikona-sort");
@@ -309,14 +309,14 @@ function oznaczSortowanie() {
   });
 }
 
-/**
- * Tworzy przycisk paginacji.
- * @param {string} tekst - napis na przycisku
- * @param {number} strona - numer strony, na którą przycisk przenosi
- * @param {boolean} wylaczony - czy przycisk ma być nieaktywny
- * @param {boolean} aktywny - czy to bieżąca strona
- * @returns {HTMLButtonElement} gotowy przycisk
- */
+/*
+  Tworzy przycisk paginacji.
+  @param {string} tekst - napis na przycisku
+  @param {number} strona - numer strony, na którą przycisk przenosi
+  @param {boolean} wylaczony - czy przycisk ma być nieaktywny
+  @param {boolean} aktywny - czy to bieżąca strona
+  @returns {HTMLButtonElement} gotowy przycisk
+*/
 function utworzPrzyciskStrony(tekst, strona, wylaczony, aktywny) {
   const przycisk = document.createElement("button");
   przycisk.type = "button";
@@ -333,12 +333,12 @@ function utworzPrzyciskStrony(tekst, strona, wylaczony, aktywny) {
   return przycisk;
 }
 
-/**
- * Odświeża opis i przyciski paginacji pod tabelą.
- * @param {number} liczbaWierszy - liczba wierszy po filtrowaniu
- * @param {number} liczbaStron - łączna liczba stron
- * @param {number} pokazane - liczba wierszy na bieżącej stronie
- */
+/*
+  Odświeża opis i przyciski paginacji pod tabelą.
+  @param {number} liczbaWierszy - liczba wierszy po filtrowaniu
+  @param {number} liczbaStron - łączna liczba stron
+  @param {number} pokazane - liczba wierszy na bieżącej stronie
+*/
 function odswiezPaginacje(liczbaWierszy, liczbaStron, pokazane) {
   const opis = document.querySelector(".paginacja-opis");
   const przyciski = document.querySelector(".paginacja-przyciski");
@@ -358,9 +358,9 @@ function odswiezPaginacje(liczbaWierszy, liczbaStron, pokazane) {
   }
 }
 
-/**
- * Filtruje, sortuje i wyświetla bieżącą stronę tabeli razem z licznikiem i paginacją.
- */
+/*
+  Filtruje, sortuje i wyświetla bieżącą stronę tabeli razem z licznikiem i paginacją.
+*/
 function odswiezTabele() {
   const cialo = document.getElementById("tabela-kursow-cialo");
   const wiersze = sortujWiersze(filtrujWiersze());
@@ -387,11 +387,11 @@ function odswiezTabele() {
   odswiezPaginacje(wiersze.length, liczbaStron, strona.length);
 }
 
-/**
- * Obsługuje kliknięcie nagłówka kolumny: ta sama kolumna zmienia kierunek,
- * nowa kolumna sortuje rosnąco (daty i zmiany od najnowszych/największych).
- * @param {string} kolumna - nazwa kolumny z atrybutu data-sort
- */
+/*
+  Obsługuje kliknięcie nagłówka kolumny: ta sama kolumna zmienia kierunek,
+  nowa kolumna sortuje rosnąco (daty i zmiany od najnowszych/największych).
+  @param {string} kolumna - nazwa kolumny z atrybutu data-sort
+*/
 function zmienSortowanie(kolumna) {
   if (stanTabeli.kolumna === kolumna) {
     stanTabeli.kierunek = stanTabeli.kierunek === "rosnaco" ? "malejaco" : "rosnaco";
@@ -403,9 +403,9 @@ function zmienSortowanie(kolumna) {
   odswiezTabele();
 }
 
-/**
- * Podpina zdarzenia filtrów, przycisku resetu i nagłówków tabeli.
- */
+/*
+  Podpina zdarzenia filtrów, przycisku resetu i nagłówków tabeli.
+*/
 function podepnijZdarzenia() {
   ["filtr-waluta", "filtr-od", "filtr-do", "filtr-szukaj"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", function () {
@@ -442,10 +442,10 @@ function podepnijZdarzenia() {
   });
 }
 
-/**
- * Zastępuje przykładowe wiersze ze statycznego HTML komunikatem „Brak danych”,
- * gdy nie udało się wczytać js/data.js, i wyłącza filtry.
- */
+/*
+  Zastępuje przykładowe wiersze ze statycznego HTML komunikatem „Brak danych”,
+  gdy nie udało się wczytać js/data.js, i wyłącza filtry.
+*/
 function pokazBrakDanychTabeli() {
   const cialo = document.getElementById("tabela-kursow-cialo");
   const tr = document.createElement("tr");

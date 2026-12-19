@@ -1,10 +1,10 @@
-/**
- * KursyWalut - logika strony głównej (index.html): karty popularnych walut,
- * pasek z datą ostatniej aktualizacji, kalkulator walut i mini-wykres.
- * Karty i pasek są budowane z danych w js/data.js. Kalkulator przelicza kwotę między dwiema walutami (w tym PLN) po kursie NBP z wybranego dnia
- * i rysuje trend ostatnich notowań waluty obcej (Chart.js).
- * Wymaga wcześniejszego załadowania js/data.js (kursy, nazwyWalut, listaWalut, ostatniaData, pobierzKursyWaluty).
- */
+/*
+  KursyWalut - logika strony głównej (index.html): karty popularnych walut,
+  pasek z datą ostatniej aktualizacji, kalkulator walut i mini-wykres.
+  Karty i pasek są budowane z danych w js/data.js. Kalkulator przelicza kwotę między dwiema walutami (w tym PLN) po kursie NBP z wybranego dnia
+  i rysuje trend ostatnich notowań waluty obcej (Chart.js).
+  Wymaga wcześniejszego załadowania js/data.js (kursy, nazwyWalut, listaWalut, ostatniaData, pobierzKursyWaluty).
+*/
 
 // Liczba notowań pokazywanych na mini-wykresie
 const NOTOWAN_NA_WYKRESIE = 10;
@@ -36,12 +36,12 @@ const MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca",
 // Bieżąca instancja wykresu Chart.js (do zniszczenia przed narysowaniem nowego)
 let miniWykres = null;
 
-/**
- * Szuka notowania waluty z podanego dnia albo z ostatniego wcześniejszego dnia publikacji.
- * @param {string} waluta - kod ISO 4217, np. "EUR"
- * @param {string} data - data "RRRR-MM-DD"
- * @returns {Object|null} rekord z data.js albo null, gdy brak notowań do tej daty
- */
+/*
+  Szuka notowania waluty z podanego dnia albo z ostatniego wcześniejszego dnia publikacji.
+  @param {string} waluta - kod ISO 4217, np. "EUR"
+  @param {string} data - data "RRRR-MM-DD"
+  @returns {Object|null} rekord z data.js albo null, gdy brak notowań do tej daty
+*/
 function znajdzNotowanie(waluta, data) {
   const notowania = pobierzKursyWaluty(waluta);
   let znalezione = null;
@@ -55,39 +55,39 @@ function znajdzNotowanie(waluta, data) {
   return znalezione;
 }
 
-/**
- * Formatuje kurs: waluty o małym kursie (np. JPY) z 6 miejscami po przecinku, pozostałe z 4.
- * @param {number} kurs - kurs w PLN za 1 jednostkę
- * @returns {string} sformatowany kurs
- */
+/*
+  Formatuje kurs: waluty o małym kursie (np. JPY) z 6 miejscami po przecinku, pozostałe z 4.
+  @param {number} kurs - kurs w PLN za 1 jednostkę
+  @returns {string} sformatowany kurs
+*/
 function formatujPrzelicznik(kurs) {
   return kurs < 0.1 ? kurs.toFixed(6) : kurs.toFixed(4);
 }
 
-/**
- * Formatuje kwotę pieniężną z dwoma miejscami po przecinku i spacjami między tysiącami.
- * @param {number} kwota - kwota do sformatowania
- * @returns {string} np. "1 234.56"
- */
+/*
+  Formatuje kwotę pieniężną z dwoma miejscami po przecinku i spacjami między tysiącami.
+  @param {number} kwota - kwota do sformatowania
+  @returns {string} np. "1 234.56"
+*/
 function formatujKwote(kwota) {
   const [calosc, ulamek] = kwota.toFixed(2).split(".");
   return calosc.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "." + ulamek;
 }
 
-/**
- * Wypełnia listę wyboru walut kodami z data.js oraz PLN.
- * @param {string} id - id elementu select
- * @param {string} domyslna - kod waluty zaznaczonej na starcie
- */
+/*
+  Wypełnia listę wyboru walut kodami z data.js oraz PLN.
+  @param {string} id - id elementu select
+  @param {string} domyslna - kod waluty zaznaczonej na starcie
+*/
 function wypelnijListeKalkulatora(id, domyslna) {
   const lista = document.getElementById(id);
   lista.textContent = "";
   wypelnijListeWalutOpcjami(lista, listaWalut().concat(["PLN"]), domyslna);
 }
 
-/**
- * Ustawia pole daty na ostatnie notowanie i ogranicza je do zakresu dostępnych danych.
- */
+/*
+  Ustawia pole daty na ostatnie notowanie i ogranicza je do zakresu dostępnych danych.
+*/
 function ustawPoleDaty() {
   const pole = document.getElementById("kalk-data");
   const daty = kursy.map(function (rekord) { return rekord.data; }).sort();
@@ -96,11 +96,11 @@ function ustawPoleDaty() {
   pole.value = ostatniaData();
 }
 
-/**
- * Wyświetla wynik albo komunikat w polu wyniku kalkulatora.
- * @param {string} wynik - tekst głównego wyniku
- * @param {string} opis - tekst pod wynikiem (przelicznik, źródło lub błąd)
- */
+/*
+  Wyświetla wynik albo komunikat w polu wyniku kalkulatora.
+  @param {string} wynik - tekst głównego wyniku
+  @param {string} opis - tekst pod wynikiem (przelicznik, źródło lub błąd)
+*/
 function pokazWynik(wynik, opis) {
   document.getElementById("kalk-wynik").textContent = wynik;
   const zrodlo = document.querySelector(".wynik-zrodlo");
@@ -109,10 +109,10 @@ function pokazWynik(wynik, opis) {
   }
 }
 
-/**
- * Ustawia listę rodzajów kursu: kurs średni albo wymiana jak w kantorze
- * (bank kupuje walutę źródłową po kursie kupna i sprzedaje docelową po kursie sprzedaży).
- */
+/*
+  Ustawia listę rodzajów kursu: kurs średni albo wymiana jak w kantorze
+  (bank kupuje walutę źródłową po kursie kupna i sprzedaje docelową po kursie sprzedaży).
+*/
 function ustawRodzajeKursu() {
   const lista = document.getElementById("kalk-rodzaj");
   const rodzaje = [
@@ -128,13 +128,13 @@ function ustawRodzajeKursu() {
   });
 }
 
-/**
- * Odczytuje dane z formularza, przelicza kwotę i pokazuje wynik.
- * Kwota jest przeliczana przez PLN: kwota × kurs(z) / kurs(na).
- * Przy kursie średnim obie waluty liczone są po kursie średnim.
- * Przy wymianie („kantor”) walutę źródłową bank od nas kupuje (kurs kupna),
- * a docelową nam sprzedaje (kurs sprzedaży). PLN zawsze ma kurs 1.
- */
+/*
+  Odczytuje dane z formularza, przelicza kwotę i pokazuje wynik.
+  Kwota jest przeliczana przez PLN: kwota × kurs(z) / kurs(na).
+  Przy kursie średnim obie waluty liczone są po kursie średnim.
+  Przy wymianie („kantor”) walutę źródłową bank od nas kupuje (kurs kupna),
+  a docelową nam sprzedaje (kurs sprzedaży). PLN zawsze ma kurs 1.
+*/
 function przelicz() {
   const kwota = parseFloat(document.getElementById("kalk-kwota").value);
   const z = document.getElementById("kalk-z").value;
@@ -203,13 +203,13 @@ function przelicz() {
   }
 }
 
-/**
- * Rysuje mini-wykres ostatnich notowań waluty obcej do wybranej daty włącznie.
- * Jeśli biblioteka Chart.js się nie załadowała, wykres jest pomijany.
- * @param {string} waluta - kod waluty obcej (dla PLN→PLN wykres nie jest rysowany)
- * @param {string} data - ostatnia data na wykresie "RRRR-MM-DD"
- * @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
- */
+/*
+  Rysuje mini-wykres ostatnich notowań waluty obcej do wybranej daty włącznie.
+  Jeśli biblioteka Chart.js się nie załadowała, wykres jest pomijany.
+  @param {string} waluta - kod waluty obcej (dla PLN→PLN wykres nie jest rysowany)
+  @param {string} data - ostatnia data na wykresie "RRRR-MM-DD"
+  @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
+*/
 function narysujWykres(waluta, data, rodzaj) {
   const podpis = document.getElementById("podpis-mini-wykresu");
   const plotno = document.getElementById("mini-wykres");
@@ -283,23 +283,23 @@ function narysujWykres(waluta, data, rodzaj) {
   });
 }
 
-/**
- * Zamienia datę "RRRR-MM-DD" na zapis słowny, np. "13 listopada 2026 r.".
- * @param {string} data - data "RRRR-MM-DD"
- * @returns {string} data słownie
- */
+/*
+  Zamienia datę "RRRR-MM-DD" na zapis słowny, np. "13 listopada 2026 r.".
+  @param {string} data - data "RRRR-MM-DD"
+  @returns {string} data słownie
+*/
 function dataSlownie(data) {
   const czesci = data.split("-").map(Number);
   return czesci[2] + " " + MIESIACE[czesci[1] - 1] + " " + czesci[0] + " r.";
 }
 
-/**
- * Tworzy element o podanym tagu, klasie i tekście.
- * @param {string} tag - nazwa znacznika, np. "span"
- * @param {string} klasa - klasy CSS
- * @param {string} tekst - zawartość tekstowa (może być pusta)
- * @returns {HTMLElement} gotowy element
- */
+/*
+  Tworzy element o podanym tagu, klasie i tekście.
+  @param {string} tag - nazwa znacznika, np. "span"
+  @param {string} klasa - klasy CSS
+  @param {string} tekst - zawartość tekstowa (może być pusta)
+  @returns {HTMLElement} gotowy element
+*/
 function utworzElement(tag, klasa, tekst) {
   const element = document.createElement(tag);
   if (klasa) {
@@ -311,12 +311,12 @@ function utworzElement(tag, klasa, tekst) {
   return element;
 }
 
-/**
- * Tworzy wiersz „Kupno: X zł” / „Sprzedaż: X zł” z pogrubioną kwotą.
- * @param {string} etykieta - np. "Kupno"
- * @param {number|null} kurs - kurs w PLN
- * @returns {HTMLElement} element span
- */
+/*
+  Tworzy wiersz „Kupno: X zł” / „Sprzedaż: X zł” z pogrubioną kwotą.
+  @param {string} etykieta - np. "Kupno"
+  @param {number|null} kurs - kurs w PLN
+  @returns {HTMLElement} element span
+*/
 function utworzSzczegol(etykieta, kurs) {
   const wiersz = utworzElement("span", "szczegol-wiersz", etykieta + ": ");
   const wartosc = utworzElement("strong", "", typeof kurs === "number" ? formatujPrzelicznik(kurs) + " zł" : "—");
@@ -324,12 +324,12 @@ function utworzSzczegol(etykieta, kurs) {
   return wiersz;
 }
 
-/**
- * Tworzy kartę jednej waluty z ostatnim notowaniem i zmianą względem poprzedniego.
- * Struktura i klasy są takie same jak w statycznym HTML, więc wygląd się nie zmienia.
- * @param {string} kod - kod waluty, np. "EUR"
- * @returns {HTMLElement|null} element article albo null, gdy brak danych
- */
+/*
+  Tworzy kartę jednej waluty z ostatnim notowaniem i zmianą względem poprzedniego.
+  Struktura i klasy są takie same jak w statycznym HTML, więc wygląd się nie zmienia.
+  @param {string} kod - kod waluty, np. "EUR"
+  @returns {HTMLElement|null} element article albo null, gdy brak danych
+*/
 function utworzKarteWaluty(kod) {
   const notowania = pobierzKursyWaluty(kod);
   if (notowania.length === 0) {
@@ -380,9 +380,9 @@ function utworzKarteWaluty(kod) {
   return karta;
 }
 
-/**
- * Zastępuje statyczne karty „Popularne waluty” kartami zbudowanymi z data.js.
- */
+/*
+  Zastępuje statyczne karty „Popularne waluty” kartami zbudowanymi z data.js.
+*/
 function zbudujKartyWalut() {
   const siatka = document.querySelector(".siatka-kart-walut");
   if (!siatka) {
@@ -406,9 +406,9 @@ function zbudujKartyWalut() {
   });
 }
 
-/**
- * Wpisuje do paska informacyjnego datę ostatniego notowania z data.js.
- */
+/*
+  Wpisuje do paska informacyjnego datę ostatniego notowania z data.js.
+*/
 function ustawPasekAktualizacji() {
   const pasek = document.querySelector(".status-tekst");
   const data = ostatniaData();
@@ -419,19 +419,19 @@ function ustawPasekAktualizacji() {
   pasek.appendChild(utworzElement("strong", "", dataSlownie(data)));
 }
 
-/**
- * Sprawdza, czy dane kursów z js/data.js zostały wczytane i nie są puste.
- * @returns {boolean} true, gdy są dane do wyświetlenia
- */
+/*
+  Sprawdza, czy dane kursów z js/data.js zostały wczytane i nie są puste.
+  @returns {boolean} true, gdy są dane do wyświetlenia
+*/
 function saDane() {
   return typeof kursy !== "undefined" && Array.isArray(kursy) && kursy.length > 0;
 }
 
-/**
- * Zastępuje przykładowe liczby ze statycznego HTML komunikatem „Brak danych”,
- * gdy nie udało się wczytać js/data.js. Dzięki temu strona nie pokazuje
- * nieaktualnych kursów jako prawdziwych.
- */
+/*
+  Zastępuje przykładowe liczby ze statycznego HTML komunikatem „Brak danych”,
+  gdy nie udało się wczytać js/data.js. Dzięki temu strona nie pokazuje
+  nieaktualnych kursów jako prawdziwych.
+*/
 function pokazBrakDanych() {
   const siatka = document.querySelector(".siatka-kart-walut");
   if (siatka) {
