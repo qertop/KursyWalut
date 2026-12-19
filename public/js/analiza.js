@@ -136,13 +136,7 @@ function wypelnijListeAnalizy(id, domyslna) {
     return;
   }
   lista.textContent = "";
-  listaWalut().forEach(function (kod) {
-    const opcja = document.createElement("option");
-    opcja.value = kod;
-    opcja.textContent = kod + " - " + nazwyWalut[kod];
-    opcja.selected = kod === domyslna;
-    lista.appendChild(opcja);
-  });
+  wypelnijListeWalutOpcjami(lista, listaWalut(), domyslna);
 }
 
 /**
