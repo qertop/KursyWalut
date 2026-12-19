@@ -1,18 +1,18 @@
-/**
- * KursyWalut - Obsługa formularzy logowania (logowanie.html) oraz rejestracji (rejestracja.html).
- * Wysyła dane przez fetch do endpointów backendu Express/Render:
- *   - POST /api/login    { email, haslo }
- *   - POST /api/register { imieNazwisko, email, haslo }
- * Komunikaty renderowane są wyłącznie przez textContent (ochrona przed XSS).
- */
+/*
+  KursyWalut - Obsługa formularzy logowania (logowanie.html) oraz rejestracji (rejestracja.html).
+  Wysyła dane przez fetch do endpointów backendu Express/Render:
+    - POST /api/login    { email, haslo }
+    - POST /api/register { imieNazwisko, email, haslo }
+  Komunikaty renderowane są wyłącznie przez textContent (ochrona przed XSS).
+*/
 
 // Dozwolone względne adresy powrotu po zalogowaniu (ochrona przed Open Redirect)
 const DOZWOLONE_POWROTY = ["index.html", "dane.html", "analiza.html", "formularz.html", "o-projekcie.html"];
 
-/**
- * Odczytuje bezpieczny względny adres przekierowania z parametru URL ?powrot=...
- * @returns {string} nazwa bezpiecznej podstrony (domyślnie "formularz.html")
- */
+/*
+  Odczytuje bezpieczny względny adres przekierowania z parametru URL ?powrot=...
+  @returns {string} nazwa bezpiecznej podstrony (domyślnie "formularz.html")
+*/
 function pobierzBezpiecznyPowrot() {
   const parametry = new URLSearchParams(window.location.search);
   const cel = parametry.get("powrot");
@@ -22,12 +22,12 @@ function pobierzBezpiecznyPowrot() {
   return "formularz.html";
 }
 
-/**
- * Wyświetla komunikat (błąd, sukces lub informacja o łączeniu) w wybranym kontenerze.
- * @param {string} idKontenera - id elementu komunikatu
- * @param {string} tresc - tekst komunikatu
- * @param {string} typ - "blad", "sukces" albo "info"
- */
+/*
+  Wyświetla komunikat (błąd, sukces lub informacja o łączeniu) w wybranym kontenerze.
+  @param {string} idKontenera - id elementu komunikatu
+  @param {string} tresc - tekst komunikatu
+  @param {string} typ - "blad", "sukces" albo "info"
+*/
 function pokazKomunikatAuth(idKontenera, tresc, typ) {
   const kontener = document.getElementById(idKontenera);
   if (!kontener) {
@@ -39,10 +39,10 @@ function pokazKomunikatAuth(idKontenera, tresc, typ) {
   kontener.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-/**
- * Ukrywa kontener komunikatu.
- * @param {string} idKontenera - id elementu komunikatu
- */
+/*
+  Ukrywa kontener komunikatu.
+  @param {string} idKontenera - id elementu komunikatu
+*/
 function ukryjKomunikatAuth(idKontenera) {
   const kontener = document.getElementById(idKontenera);
   if (!kontener) {
@@ -52,11 +52,11 @@ function ukryjKomunikatAuth(idKontenera) {
   kontener.textContent = "";
 }
 
-/**
- * Ocenia siłę hasła w skali 0–4 (długość, małe/wielkie litery, cyfry, znaki specjalne).
- * @param {string} haslo - hasło wpisane przez użytkownika
- * @returns {Object} { punkty, etykieta, klasa }
- */
+/*
+  Ocenia siłę hasła w skali 0–4 (długość, małe/wielkie litery, cyfry, znaki specjalne).
+  @param {string} haslo - hasło wpisane przez użytkownika
+  @returns {Object} { punkty, etykieta, klasa }
+*/
 function ocenSileHasla(haslo) {
   let punkty = 0;
   if (haslo.length >= 8) { punkty += 1; }
@@ -74,9 +74,9 @@ function ocenSileHasla(haslo) {
   return { punkty: punkty, etykieta: opisy[punkty].etykieta, klasa: opisy[punkty].klasa };
 }
 
-/**
- * Aktualizuje wizualny pasek siły hasła podczas wpisywania w formularzu rejestracji.
- */
+/*
+  Aktualizuje wizualny pasek siły hasła podczas wpisywania w formularzu rejestracji.
+*/
 function odswiezSileHasla() {
   const pole = document.getElementById("rej-haslo");
   const wypelnienie = document.getElementById("pasek-sily-hasla-wypelnienie");
@@ -97,11 +97,11 @@ function odswiezSileHasla() {
   tekst.textContent = "Siła hasła: " + ocena.etykieta;
 }
 
-/**
- * Bezpiecznie odczytuje treść JSON z odpowiedzi serwera (nawet gdy serwer zwróci pusty tekst lub HTML).
- * @param {Response} odpowiedz - obiekt Response z fetch
- * @returns {Promise<Object>} sparsowany obiekt albo pusty obiekt
- */
+/*
+  Bezpiecznie odczytuje treść JSON z odpowiedzi serwera (nawet gdy serwer zwróci pusty tekst lub HTML).
+  @param {Response} odpowiedz - obiekt Response z fetch
+  @returns {Promise<Object>} sparsowany obiekt albo pusty obiekt
+*/
 async function bezpiecznyJson(odpowiedz) {
   try {
     return await odpowiedz.json();
@@ -110,10 +110,10 @@ async function bezpiecznyJson(odpowiedz) {
   }
 }
 
-/**
- * Obsługuje wysłanie formularza logowania (POST /api/login).
- * @param {Event} zdarzenie - zdarzenie submit
- */
+/*
+  Obsługuje wysłanie formularza logowania (POST /api/login).
+  @param {Event} zdarzenie - zdarzenie submit
+*/
 async function obsluzLogowanie(zdarzenie) {
   zdarzenie.preventDefault();
   const form = zdarzenie.currentTarget;
@@ -169,10 +169,10 @@ async function obsluzLogowanie(zdarzenie) {
   }
 }
 
-/**
- * Obsługuje wysłanie formularza rejestracji (POST /api/register).
- * @param {Event} zdarzenie - zdarzenie submit
- */
+/*
+  Obsługuje wysłanie formularza rejestracji (POST /api/register).
+  @param {Event} zdarzenie - zdarzenie submit
+*/
 async function obsluzRejestracje(zdarzenie) {
   zdarzenie.preventDefault();
   const form = zdarzenie.currentTarget;
@@ -263,9 +263,9 @@ async function obsluzRejestracje(zdarzenie) {
   }
 }
 
-/**
- * Podpina przyciski „Pokaż / Ukryj” przy polach hasła.
- */
+/*
+  Podpina przyciski „Pokaż / Ukryj” przy polach hasła.
+*/
 function podepnijPrzelacznikiHasla() {
   document.querySelectorAll(".przycisk-pokaz-haslo").forEach(function (przycisk) {
     przycisk.addEventListener("click", function () {

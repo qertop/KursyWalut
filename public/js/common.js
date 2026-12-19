@@ -1,17 +1,17 @@
-/**
- * KursyWalut - Wspólna logika dla wszystkich podstron
- * Obsługa motywu (jasny / ciemny) w localStorage oraz zarządzanie
- * widocznym stanem sesji użytkownika (/api/me, /api/logout) w nagłówku.
- */
+/*
+  KursyWalut - Wspólna logika dla wszystkich podstron
+  Obsługa motywu (jasny / ciemny) w localStorage oraz zarządzanie
+  widocznym stanem sesji użytkownika (/api/me, /api/logout) w nagłówku.
+*/
 
 // Klucze pamięci podręcznej przeglądarki
 const KLUCZ_MOTYWU = "kursywalut_motyw";
 const KLUCZ_SESJI = "kursywalut_uzytkownik";
 
-/**
- * Pobiera zapisany motyw z localStorage lub sprawdza preferencje systemowe.
- * @returns {string} "dark" lub "light"
- */
+/*
+  Pobiera zapisany motyw z localStorage lub sprawdza preferencje systemowe.
+  @returns {string} "dark" lub "light"
+*/
 function pobierzPoczatkowyMotyw() {
   const zapisany = localStorage.getItem(KLUCZ_MOTYWU);
   if (zapisany === "dark" || zapisany === "light") {
@@ -21,10 +21,10 @@ function pobierzPoczatkowyMotyw() {
   return preferujeCiemny ? "dark" : "light";
 }
 
-/**
- * Ustawia wybrany motyw na elemencie <html> i aktualizuje etykietę przycisku.
- * @param {string} motyw - "dark" lub "light"
- */
+/*
+  Ustawia wybrany motyw na elemencie <html> i aktualizuje etykietę przycisku.
+  @param {string} motyw - "dark" lub "light"
+*/
 function ustawMotyw(motyw) {
   if (motyw === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
@@ -46,20 +46,20 @@ function ustawMotyw(motyw) {
   localStorage.setItem(KLUCZ_MOTYWU, motyw);
 }
 
-/**
- * Przełącza bieżący motyw na przeciwny.
- */
+/*
+  Przełącza bieżący motyw na przeciwny.
+*/
 function przelaczMotyw() {
   const aktualny = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   const nowy = aktualny === "dark" ? "light" : "dark";
   ustawMotyw(nowy);
 }
 
-/**
- * Normalizuje obiekt użytkownika zwracany przez backend (obsługuje polskie i angielskie nazwy pól).
- * @param {Object|null} dane - obiekt użytkownika z API lub sessionStorage
- * @returns {Object|null} ujednolicony obiekt { imieNazwisko, email } albo null
- */
+/*
+  Normalizuje obiekt użytkownika zwracany przez backend (obsługuje polskie i angielskie nazwy pól).
+  @param {Object|null} dane - obiekt użytkownika z API lub sessionStorage
+  @returns {Object|null} ujednolicony obiekt { imieNazwisko, email } albo null
+*/
 function normalizujUzytkownika(dane) {
   if (!dane || typeof dane !== "object") {
     return null;
@@ -74,10 +74,10 @@ function normalizujUzytkownika(dane) {
   };
 }
 
-/**
- * Odczytuje zapisane w sessionStorage dane zalogowanego użytkownika (tylko do celów UI).
- * @returns {Object|null} obiekt użytkownika albo null
- */
+/*
+  Odczytuje zapisane w sessionStorage dane zalogowanego użytkownika (tylko do celów UI).
+  @returns {Object|null} obiekt użytkownika albo null
+*/
 function pobierzZalogowanegoUzytkownika() {
   try {
     const surowy = sessionStorage.getItem(KLUCZ_SESJI);
@@ -90,10 +90,10 @@ function pobierzZalogowanegoUzytkownika() {
   }
 }
 
-/**
- * Zapisuje dane zalogowanego użytkownika w sessionStorage i informuje stronę o zmianie sesji.
- * @param {Object|null} uzytkownik - dane użytkownika albo null przy wylogowaniu
- */
+/*
+  Zapisuje dane zalogowanego użytkownika w sessionStorage i informuje stronę o zmianie sesji.
+  @param {Object|null} uzytkownik - dane użytkownika albo null przy wylogowaniu
+*/
 function ustawStanSesji(uzytkownik) {
   const znormalizowany = normalizujUzytkownika(uzytkownik);
   if (znormalizowany) {
@@ -105,9 +105,9 @@ function ustawStanSesji(uzytkownik) {
   document.dispatchEvent(new CustomEvent("kursywalut:zmianaSesji", { detail: znormalizowany }));
 }
 
-/**
- * Wylogowuje użytkownika przez endpoint POST /api/logout i czyści lokalny stan sesji.
- */
+/*
+  Wylogowuje użytkownika przez endpoint POST /api/logout i czyści lokalny stan sesji.
+*/
 async function wylogujUzytkownika() {
   if (window.location.protocol !== "file:") {
     try {
@@ -122,11 +122,11 @@ async function wylogujUzytkownika() {
   ustawStanSesji(null);
 }
 
-/**
- * Aktualizuje strefę konta w nagłówku strony (przycisk Zaloguj się albo dane konta + Wyloguj).
- * Używa wyłącznie createElement i textContent (ochrona przed XSS).
- * @param {Object|null} uzytkownik - zalogowany użytkownik albo null
- */
+/*
+  Aktualizuje strefę konta w nagłówku strony (przycisk Zaloguj się albo dane konta + Wyloguj).
+  Używa wyłącznie createElement i textContent (ochrona przed XSS).
+  @param {Object|null} uzytkownik - zalogowany użytkownik albo null
+*/
 function aktualizujNaglowekKonta(uzytkownik) {
   const strefa = document.getElementById("strefa-uzytkownika");
   if (!strefa) {
@@ -160,11 +160,11 @@ function aktualizujNaglowekKonta(uzytkownik) {
   }
 }
 
-/**
- * Weryfikuje bieżącą sesję na serwerze (GET /api/me).
- * Gdy strona jest otwarta przez file:// bez serwera Express, zwraca stan lokalny.
- * @returns {Promise<Object|null>} zalogowany użytkownik albo null
- */
+/*
+  Weryfikuje bieżącą sesję na serwerze (GET /api/me).
+  Gdy strona jest otwarta przez file:// bez serwera Express, zwraca stan lokalny.
+  @returns {Promise<Object|null>} zalogowany użytkownik albo null
+*/
 async function sprawdzSesje() {
   if (window.location.protocol === "file:") {
     const lokalny = pobierzZalogowanegoUzytkownika();

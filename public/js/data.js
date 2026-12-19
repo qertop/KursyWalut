@@ -1,12 +1,12 @@
-/**
- * KursyWalut - dane kursów walut i funkcje pomocnicze do ich odczytu.
- *
- * Źródło: API NBP (https://api.nbp.pl/), okres 2026-10-01 – 2026-12-18.
- *   - kurs średni: tabela A
- *   - kupno i sprzedaż: tabela C
- * Wszystkie kursy w PLN za 1 jednostkę waluty (także JPY).
- * Format rekordu opisuje CONTRIBUTING.md, sekcja 2.
- */
+/*
+  KursyWalut - dane kursów walut i funkcje pomocnicze do ich odczytu.
+
+  Źródło: API NBP (https://api.nbp.pl/), okres 2026-10-01 – 2026-12-18.
+    - kurs średni: tabela A
+    - kupno i sprzedaż: tabela C
+  Wszystkie kursy w PLN za 1 jednostkę waluty (także JPY).
+  Format rekordu opisuje CONTRIBUTING.md, sekcja 2.
+*/
 
 // Nazwy walut wyświetlane na stronie (kolumna „Nazwa waluty”, wyszukiwarka)
 const nazwyWalut = {
@@ -359,25 +359,25 @@ const kursy = [
   { waluta: "CHF", data: "2026-12-18", sredni: 4.7825, kupno: 4.7423, sprzedaz: 4.8381 }
 ];
 
-/**
- * Zwraca wszystkie notowania jednej waluty posortowane rosnąco po dacie.
- * @param {string} waluta - kod ISO 4217, np. "EUR"
- * @returns {Array<Object>} nowa tablica rekordów (pusta, gdy brak waluty)
- */
+/*
+  Zwraca wszystkie notowania jednej waluty posortowane rosnąco po dacie.
+  @param {string} waluta - kod ISO 4217, np. "EUR"
+  @returns {Array<Object>} nowa tablica rekordów (pusta, gdy brak waluty)
+*/
 function pobierzKursyWaluty(waluta) {
   return kursy
     .filter(function (rekord) { return rekord.waluta === waluta; })
     .sort(function (a, b) { return a.data.localeCompare(b.data); });
 }
 
-/**
- * Zwraca kurs waluty z podanego dnia. Jeśli tego dnia NBP nie publikował
- * kursów (weekend, święto), zwraca kurs z ostatniego wcześniejszego dnia.
- * @param {string} waluta - kod ISO 4217, np. "EUR"; dla "PLN" zawsze 1
- * @param {string} data - data w formacie "RRRR-MM-DD"
- * @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
- * @returns {number|null} kurs w PLN za 1 jednostkę albo null, gdy brak danych
- */
+/*
+  Zwraca kurs waluty z podanego dnia. Jeśli tego dnia NBP nie publikował
+  kursów (weekend, święto), zwraca kurs z ostatniego wcześniejszego dnia.
+  @param {string} waluta - kod ISO 4217, np. "EUR"; dla "PLN" zawsze 1
+  @param {string} data - data w formacie "RRRR-MM-DD"
+  @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
+  @returns {number|null} kurs w PLN za 1 jednostkę albo null, gdy brak danych
+*/
 function znajdzKurs(waluta, data, rodzaj) {
   if (waluta === "PLN") {
     return 1;
@@ -398,10 +398,10 @@ function znajdzKurs(waluta, data, rodzaj) {
   return znaleziony[rodzaj];
 }
 
-/**
- * Zwraca listę kodów walut, które występują w danych.
- * @returns {Array<string>} posortowane alfabetycznie kody, np. ["AUD", "CHF", ...]
- */
+/*
+  Zwraca listę kodów walut, które występują w danych.
+  @returns {Array<string>} posortowane alfabetycznie kody, np. ["AUD", "CHF", ...]
+*/
 function listaWalut() {
   const kody = [];
   kursy.forEach(function (rekord) {
@@ -412,13 +412,13 @@ function listaWalut() {
   return kody.sort();
 }
 
-/**
- * Wypełnia listę wyboru (select) opcjami walut w formacie "KOD - nazwa".
- * Wspólna dla kalkulatora, tabeli i analizy.
- * @param {HTMLSelectElement} lista - element select do wypełnienia
- * @param {Array<string>} kody - kody walut w kolejności wyświetlania
- * @param {string} [domyslna] - kod waluty zaznaczonej na starcie
- */
+/*
+  Wypełnia listę wyboru (select) opcjami walut w formacie "KOD - nazwa".
+  Wspólna dla kalkulatora, tabeli i analizy.
+  @param {HTMLSelectElement} lista - element select do wypełnienia
+  @param {Array<string>} kody - kody walut w kolejności wyświetlania
+  @param {string} [domyslna] - kod waluty zaznaczonej na starcie
+*/
 function wypelnijListeWalutOpcjami(lista, kody, domyslna) {
   kody.forEach(function (kod) {
     const opcja = document.createElement("option");
@@ -429,10 +429,10 @@ function wypelnijListeWalutOpcjami(lista, kody, domyslna) {
   });
 }
 
-/**
- * Zwraca najnowszą datę notowania w danych.
- * @returns {string|null} data "RRRR-MM-DD" albo null, gdy brak danych
- */
+/*
+  Zwraca najnowszą datę notowania w danych.
+  @returns {string|null} data "RRRR-MM-DD" albo null, gdy brak danych
+*/
 function ostatniaData() {
   let najnowsza = null;
   kursy.forEach(function (rekord) {

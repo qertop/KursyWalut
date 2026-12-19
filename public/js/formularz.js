@@ -1,22 +1,22 @@
-/**
- * KursyWalut - Obsługa formularza zlecenia alertu kursowego (formularz.html).
- * Plik przypisany do Osoby B zgodnie z CONTRIBUTING.md.
- *
- * Wymaga zalogowania (stan sesji pobierany z window.KursyAuth w js/common.js).
- * Realizuje walidację HTML5 + 3 dodatkowe warunki w JavaScript:
- *   1. Wymagane aktywne konto (zalogowanie) do zatwierdzenia alertu.
- *   2. Data ważności musi być w przyszłości i przypadać w dzień roboczy NBP (pon–pt).
- *   3. Logiczna weryfikacja progu kursowego względem ostatniego kursu NBP z js/data.js
- *      (warunek „powyżej” wymaga progu wyższego od kursu, „poniżej” – niższego).
- * Powiadomienia wysyłane są wyłącznie e-mailem na adres z konta.
- */
+/*
+  KursyWalut - Obsługa formularza zlecenia alertu kursowego (formularz.html).
+  Plik przypisany do Osoby B zgodnie z CONTRIBUTING.md.
 
-/**
- * Zwraca ostatni dostępny kurs waluty danego rodzaju z js/data.js.
- * @param {string} waluta - kod waluty, np. "EUR"
- * @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
- * @returns {number|null} kurs w PLN albo null, gdy brak danych
- */
+  Wymaga zalogowania (stan sesji pobierany z window.KursyAuth w js/common.js).
+  Realizuje walidację HTML5 + 3 dodatkowe warunki w JavaScript:
+    1. Wymagane aktywne konto (zalogowanie) do zatwierdzenia alertu.
+    2. Data ważności musi być w przyszłości i przypadać w dzień roboczy NBP (pon–pt).
+    3. Logiczna weryfikacja progu kursowego względem ostatniego kursu NBP z js/data.js
+       (warunek „powyżej” wymaga progu wyższego od kursu, „poniżej” – niższego).
+  Powiadomienia wysyłane są wyłącznie e-mailem na adres z konta.
+*/
+
+/*
+  Zwraca ostatni dostępny kurs waluty danego rodzaju z js/data.js.
+  @param {string} waluta - kod waluty, np. "EUR"
+  @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
+  @returns {number|null} kurs w PLN albo null, gdy brak danych
+*/
 function kursReferencyjny(waluta, rodzaj) {
   if (typeof znajdzKurs !== "function" || typeof ostatniaData !== "function") {
     return null;
@@ -24,21 +24,21 @@ function kursReferencyjny(waluta, rodzaj) {
   return znajdzKurs(waluta, ostatniaData(), rodzaj);
 }
 
-/**
- * Zamienia obiekt Date na tekst "RRRR-MM-DD" w czasie lokalnym przeglądarki.
- * @param {Date} data - data do sformatowania
- * @returns {string} np. "2026-12-19"
- */
+/*
+  Zamienia obiekt Date na tekst "RRRR-MM-DD" w czasie lokalnym przeglądarki.
+  @param {Date} data - data do sformatowania
+  @returns {string} np. "2026-12-19"
+*/
 function dataNaTekst(data) {
   const mm = String(data.getMonth() + 1).padStart(2, "0");
   const dd = String(data.getDate()).padStart(2, "0");
   return data.getFullYear() + "-" + mm + "-" + dd;
 }
 
-/**
- * Wpisuje do listy walut aktualny kurs średni z js/data.js (np. „EUR - Euro (kurs akt.: 4.4470 zł)”),
- * żeby etykiety nie wymagały ręcznej zmiany po aktualizacji danych.
- */
+/*
+  Wpisuje do listy walut aktualny kurs średni z js/data.js (np. „EUR - Euro (kurs akt.: 4.4470 zł)”),
+  żeby etykiety nie wymagały ręcznej zmiany po aktualizacji danych.
+*/
 function odswiezEtykietyWalut() {
   document.querySelectorAll("#alert-waluta option[value]").forEach(function (opcja) {
     const kurs = kursReferencyjny(opcja.value, "sredni");
@@ -48,10 +48,10 @@ function odswiezEtykietyWalut() {
   });
 }
 
-/**
- * Ustawia zakres pola „Ważność alertu do”: od dziś do roku naprzód,
- * a domyślnie pierwszy dzień roboczy za 30 dni.
- */
+/*
+  Ustawia zakres pola „Ważność alertu do”: od dziś do roku naprzód,
+  a domyślnie pierwszy dzień roboczy za 30 dni.
+*/
 function ustawZakresDatyWaznosci() {
   const pole = document.getElementById("alert-data-waznosci");
   if (!pole) {
@@ -69,12 +69,12 @@ function ustawZakresDatyWaznosci() {
   pole.defaultValue = pole.value;
 }
 
-/**
- * Sprawdza, czy podana data przypada w dzień roboczy (poniedziałek–piątek).
- * NBP publikuje oficjalne notowania wyłącznie w dni robocze.
- * @param {string} dataTekst - data w formacie RRRR-MM-DD
- * @returns {boolean} true, jeśli data przypada w dzień roboczy
- */
+/*
+  Sprawdza, czy podana data przypada w dzień roboczy (poniedziałek–piątek).
+  NBP publikuje oficjalne notowania wyłącznie w dni robocze.
+  @param {string} dataTekst - data w formacie RRRR-MM-DD
+  @returns {boolean} true, jeśli data przypada w dzień roboczy
+*/
 function czyDzienRoboczy(dataTekst) {
   if (!dataTekst) {
     return false;
@@ -84,20 +84,20 @@ function czyDzienRoboczy(dataTekst) {
   return dzienTygodnia !== 0 && dzienTygodnia !== 6;
 }
 
-/**
- * Formatuje kurs z odpowiednią liczbą miejsc po przecinku (6 dla JPY, 4 dla pozostałych).
- * @param {number} wartosc - wartość kursu w PLN
- * @returns {string} sformatowana liczba
- */
+/*
+  Formatuje kurs z odpowiednią liczbą miejsc po przecinku (6 dla JPY, 4 dla pozostałych).
+  @param {number} wartosc - wartość kursu w PLN
+  @returns {string} sformatowana liczba
+*/
 function formatujProgKursu(wartosc) {
   return wartosc.toFixed(wartosc < 0.1 ? 6 : 4);
 }
 
-/**
- * Wyświetla komunikat błędu lub informacji w dedykowanym kontenerze alertu.
- * @param {string} tresc - treść komunikatu
- * @param {string} typ - "blad" lub "info"
- */
+/*
+  Wyświetla komunikat błędu lub informacji w dedykowanym kontenerze alertu.
+  @param {string} tresc - treść komunikatu
+  @param {string} typ - "blad" lub "info"
+*/
 function pokazKomunikatFormularza(tresc, typ) {
   const kontener = document.getElementById("alert-komunikat");
   if (!kontener) {
@@ -109,9 +109,9 @@ function pokazKomunikatFormularza(tresc, typ) {
   kontener.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-/**
- * Ukrywa kontener komunikatów.
- */
+/*
+  Ukrywa kontener komunikatów.
+*/
 function ukryjBlad() {
   const kontener = document.getElementById("alert-komunikat");
   if (!kontener) {
@@ -129,19 +129,19 @@ const KONTO_LOKALNE = {
   lokalne: true
 };
 
-/**
- * Sprawdza, czy strona została otwarta bezpośrednio z pliku, bez serwera.
- * @returns {boolean} true dla adresu file://
- */
+/*
+  Sprawdza, czy strona została otwarta bezpośrednio z pliku, bez serwera.
+  @returns {boolean} true dla adresu file://
+*/
 function czyTrybLokalny() {
   return window.location.protocol === "file:";
 }
 
-/**
- * Zwraca bieżącego zalogowanego użytkownika (z window.KursyAuth),
- * w trybie lokalnym konto zastępcze, a w pozostałych przypadkach null.
- * @returns {Object|null} { imieNazwisko, email } albo null
- */
+/*
+  Zwraca bieżącego zalogowanego użytkownika (z window.KursyAuth),
+  w trybie lokalnym konto zastępcze, a w pozostałych przypadkach null.
+  @returns {Object|null} { imieNazwisko, email } albo null
+*/
 function pobierzAktywneKonto() {
   let uzytkownik = null;
   if (window.KursyAuth && typeof window.KursyAuth.pobierzUzytkownika === "function") {
@@ -153,10 +153,10 @@ function pobierzAktywneKonto() {
   return uzytkownik;
 }
 
-/**
- * Dostosowuje banery informacyjne oraz blokadę przycisku wysyłki do stanu logowania.
- * @param {Object|null} uzytkownik - zalogowany użytkownik albo null
- */
+/*
+  Dostosowuje banery informacyjne oraz blokadę przycisku wysyłki do stanu logowania.
+  @param {Object|null} uzytkownik - zalogowany użytkownik albo null
+*/
 function zaktualizujWidokDostepu(uzytkownik) {
   const banerGosc = document.getElementById("alert-baner-gosc");
   const banerZalogowany = document.getElementById("alert-baner-zalogowany");
@@ -200,12 +200,12 @@ function zaktualizujWidokDostepu(uzytkownik) {
   }
 }
 
-/**
- * Waliduje formularz pod kątem reguł biznesowych JavaScript oraz aktywnej sesji konta.
- * @param {HTMLFormElement} form - obiekt formularza
- * @param {Object|null} uzytkownik - dane zalogowanego użytkownika
- * @returns {boolean} true, jeśli walidacja przeszła pomyślnie
- */
+/*
+  Waliduje formularz pod kątem reguł biznesowych JavaScript oraz aktywnej sesji konta.
+  @param {HTMLFormElement} form - obiekt formularza
+  @param {Object|null} uzytkownik - dane zalogowanego użytkownika
+  @returns {boolean} true, jeśli walidacja przeszła pomyślnie
+*/
 function walidujFormularzJS(form, uzytkownik) {
   ukryjBlad();
 
@@ -266,11 +266,11 @@ function walidujFormularzJS(form, uzytkownik) {
   return true;
 }
 
-/**
- * Zbiera dane z formularza alertu do wysłania na serwer i prezentacji podsumowania.
- * @param {HTMLFormElement} form - obiekt formularza
- * @returns {Object} dane zlecenia alertu
- */
+/*
+  Zbiera dane z formularza alertu do wysłania na serwer i prezentacji podsumowania.
+  @param {HTMLFormElement} form - obiekt formularza
+  @returns {Object} dane zlecenia alertu
+*/
 function zbierzDaneAlertu(form) {
   return {
     waluta: document.getElementById("alert-waluta")?.value || "",
@@ -285,13 +285,13 @@ function zbierzDaneAlertu(form) {
   };
 }
 
-/**
- * Generuje i prezentuje podsumowanie zlecenia alertu na stronie.
- * Wypełnia pola wyłącznie za pomocą textContent (ochrona przed XSS).
- * @param {HTMLFormElement} form - obiekt formularza
- * @param {Object} uzytkownik - dane zalogowanego użytkownika
- * @param {Object} daneAlertu - dane z zbierzDaneAlertu()
- */
+/*
+  Generuje i prezentuje podsumowanie zlecenia alertu na stronie.
+  Wypełnia pola wyłącznie za pomocą textContent (ochrona przed XSS).
+  @param {HTMLFormElement} form - obiekt formularza
+  @param {Object} uzytkownik - dane zalogowanego użytkownika
+  @param {Object} daneAlertu - dane z zbierzDaneAlertu()
+*/
 function pokazPodsumowanieAlertu(form, uzytkownik, daneAlertu) {
   const etykietyRodzaju = {
     sredni: "kurs średni NBP (Tabela A)",
@@ -342,9 +342,9 @@ function pokazPodsumowanieAlertu(form, uzytkownik, daneAlertu) {
   form.style.display = "none";
 }
 
-/**
- * Resetuje widok formularza, umożliwiając dodanie kolejnego alertu.
- */
+/*
+  Resetuje widok formularza, umożliwiając dodanie kolejnego alertu.
+*/
 function resetujDoNowegoAlertu() {
   const form = document.getElementById("formularz-alertu");
   const kartaPodsumowania = document.getElementById("alert-podsumowanie");
@@ -360,10 +360,10 @@ function resetujDoNowegoAlertu() {
   }
 }
 
-/**
- * Obsługuje wysłanie formularza alertu (walidacja + opcjonalny zapis na POST /api/alerty).
- * @param {Event} zdarzenie - zdarzenie submit
- */
+/*
+  Obsługuje wysłanie formularza alertu (walidacja + opcjonalny zapis na POST /api/alerty).
+  @param {Event} zdarzenie - zdarzenie submit
+*/
 async function obsluzWyslanieAlertu(zdarzenie) {
   zdarzenie.preventDefault();
   const form = zdarzenie.currentTarget;

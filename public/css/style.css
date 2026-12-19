@@ -1,8 +1,8 @@
-/* ==========================================================
-   Zmienne z systemu wizualnego (docs/system-wizualny.png)
-   Motyw jasny jest domyślny. Motyw ciemny włącza atrybut
-   data-theme="dark" na elemencie <html>.
-   ========================================================== */
+/*
+  Zmienne z systemu wizualnego (docs/system-wizualny.png)
+  Motyw jasny jest domyślny. Motyw ciemny włącza atrybut
+  data-theme="dark" na elemencie <html>.
+*/
 
 :root {
   /* Kolory marki (takie same w obu motywach) */
@@ -59,9 +59,7 @@
   --kolor-spadek-tekst: #fda4a4;
 }
 
-/* ==========================================================
-   Reset i style globalne
-   ========================================================== */
+/* Reset i style globalne */
 
 *,
 *::before,
@@ -131,9 +129,7 @@ img {
   display: block;
 }
 
-/* ==========================================================
-   Układ ogólny i kontenery
-   ========================================================== */
+/* Układ ogólny i kontenery */
 
 .kontener {
   width: 100%;
@@ -150,9 +146,7 @@ img {
   padding-bottom: var(--odstep-6);
 }
 
-/* ==========================================================
-   Nagłówek witryny i menu nawigacyjne
-   ========================================================== */
+/* Nagłówek witryny i menu nawigacyjne */
 
 .naglowek-glowny {
   background-color: var(--kolor-powierzchnia);
@@ -259,9 +253,7 @@ img {
   outline: var(--obrys-fokus);
 }
 
-/* ==========================================================
-   Pasek informacyjny (notowania NBP)
-   ========================================================== */
+/* Pasek informacyjny (notowania NBP) */
 
 .pasek-info {
   background-color: var(--kolor-powierzchnia);
@@ -291,9 +283,7 @@ img {
   color: var(--kolor-tekst);
 }
 
-/* ==========================================================
-   Sekcja Hero
-   ========================================================== */
+/* Sekcja Hero */
 
 .nadtytul {
   font: var(--tekst-etykieta);
@@ -332,9 +322,7 @@ img {
   margin-top: var(--odstep-2);
 }
 
-/* ==========================================================
-   Przyciski
-   ========================================================== */
+/* Przyciski */
 
 .przycisk {
   display: inline-flex;
@@ -387,9 +375,7 @@ img {
   width: 100%;
 }
 
-/* ==========================================================
-   Popularne waluty (Karty)
-   ========================================================== */
+/* Popularne waluty (Karty) */
 
 .sekcja-naglowek-blok {
   margin-bottom: var(--odstep-4);
@@ -511,9 +497,7 @@ img {
   line-height: 1.45;
 }
 
-/* ==========================================================
-   Układ roboczy: Kalkulator + Wykres
-   ========================================================== */
+/* Układ roboczy: Kalkulator + Wykres */
 
 .sekcja-robocza {
   margin-top: var(--odstep-5);
@@ -655,9 +639,7 @@ img {
   color: var(--kolor-link);
 }
 
-/* ==========================================================
-   Panel informacyjny (Aside)
-   ========================================================== */
+/* Panel informacyjny (Aside) */
 
 .panel-informacyjny {
   background-color: var(--kolor-powierzchnia);
@@ -684,9 +666,7 @@ img {
   gap: var(--odstep-1);
 }
 
-/* ==========================================================
-   Stopka witryny
-   ========================================================== */
+/* Stopka witryny */
 
 .stopka-glowna {
   background-color: var(--kolor-powierzchnia);
@@ -761,9 +741,7 @@ img {
   align-items: center;
 }
 
-/* ==========================================================
-   Style podstrony z tabelą danych (dane.html)
-   ========================================================== */
+/* Style podstrony z tabelą danych (dane.html) */
 
 /* Klasa pomocnicza dla czytników ekranowych */
 
@@ -1145,9 +1123,7 @@ img {
   cursor: not-allowed;
 }
 
-/* ==========================================================
-   Style podstrony analitycznej i dashboardu (analiza.html)
-   ========================================================== */
+/* Style podstrony analitycznej i dashboardu (analiza.html) */
 
 /* Pasek kontrolny analizy */
 
@@ -1520,9 +1496,7 @@ img {
   text-align: left;
 }
 
-/* ==========================================================
-   Style podstrony formularza zgłoszeniowego (formularz.html)
-   ========================================================== */
+/* Style podstrony formularza zgłoszeniowego (formularz.html) */
 
 .uklad-formularza-siatka {
   display: grid;
@@ -1845,9 +1819,7 @@ img {
   opacity: 0.8;
 }
 
-/* ==========================================================
-   Style podstrony "O projekcie" (o-projekcie.html)
-   ========================================================== */
+/* Style podstrony "O projekcie" (o-projekcie.html) */
 
 .sekcja-o-projekcie {
   margin-bottom: var(--odstep-5);
@@ -1991,9 +1963,7 @@ img {
   background-color: #ff6384;
 }
 
-/* ==========================================================
-   Baner otwierający na stronie głównej z grafiką wykresu
-   ========================================================== */
+/* Baner otwierający na stronie głównej z grafiką wykresu */
 
 .baner-glowny {
   background-color: var(--kolor-powierzchnia);
@@ -2032,9 +2002,7 @@ img {
   margin-top: var(--odstep-4);
 }
 
-/* ==========================================================
-   System logowania, rejestracji i blokady alertu (auth UI)
-   ========================================================== */
+/* System logowania, rejestracji i blokady alertu (auth UI) */
 
 .strefa-uzytkownika {
   display: inline-flex;
@@ -2229,9 +2197,7 @@ img {
   font-size: 0.92rem;
 }
 
-/* ==========================================================
-   Responsywność (RWD): wszystkie reguły @media w jednym miejscu
-   ========================================================== */
+/* Responsywność (RWD): wszystkie reguły @media w jednym miejscu */
 
 @media (max-width: 1100px) {
   .siatka-kart-wskaznikow {

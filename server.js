@@ -1,16 +1,16 @@
-/**
- * KursyWalut - serwer Express (hosting: Render Web Service + Render PostgreSQL).
- * Serwuje statyczny frontend z katalogu public/ oraz API kont i alertów
- * zgodnie z kontraktem opisanym w CONTRIBUTING.md (sekcja 3a):
- *   POST /api/register, POST /api/login, POST /api/logout, GET /api/me, POST /api/alerty
- *
- * Wymagane zmienne środowiskowe:
- *   DATABASE_URL   - adres bazy PostgreSQL (na Render: Internal Database URL)
- *   SESSION_SECRET - losowy sekret do podpisywania ciasteczka sesji
- *   PORT           - port HTTP (Render ustawia go automatycznie)
- *   CRON_TOKEN     - sekret, którym GitHub Actions uruchamia sprawdzanie alertów
- *   BREVO_API_KEY, MAIL_NADAWCA - wysyłka e-maili (patrz powiadomienia.js)
- */
+/*
+  KursyWalut - serwer Express (hosting: Render Web Service + Render PostgreSQL).
+  Serwuje statyczny frontend z katalogu public/ oraz API kont i alertów
+  zgodnie z kontraktem opisanym w CONTRIBUTING.md (sekcja 3a):
+    POST /api/register, POST /api/login, POST /api/logout, GET /api/me, POST /api/alerty
+
+  Wymagane zmienne środowiskowe:
+    DATABASE_URL   - adres bazy PostgreSQL (na Render: Internal Database URL)
+    SESSION_SECRET - losowy sekret do podpisywania ciasteczka sesji
+    PORT           - port HTTP (Render ustawia go automatycznie)
+    CRON_TOKEN     - sekret, którym GitHub Actions uruchamia sprawdzanie alertów
+    BREVO_API_KEY, MAIL_NADAWCA - wysyłka e-maili (patrz powiadomienia.js)
+*/
 
 const path = require("path");
 const fs = require("fs");
@@ -60,45 +60,45 @@ app.use(session({
   }
 }));
 
-/* ---------- Walidacja danych (te same reguły co w public/js/auth.js) ---------- */
+/* Walidacja danych (te same reguły co w public/js/auth.js) */
 
 const WZOR_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * Sprawdza siłę hasła: minimum 8 znaków, wielka litera i cyfra.
- * @param {string} haslo - hasło z formularza
- * @returns {boolean} true, jeśli hasło spełnia wymagania
- */
+/*
+  Sprawdza siłę hasła: minimum 8 znaków, wielka litera i cyfra.
+  @param {string} haslo - hasło z formularza
+  @returns {boolean} true, jeśli hasło spełnia wymagania
+*/
 function czySilneHaslo(haslo) {
   return typeof haslo === "string" && haslo.length >= 8 && haslo.length <= 72 &&
     /[A-ZĄĆĘŁŃÓŚŹŻ]/.test(haslo) && /[0-9]/.test(haslo);
 }
 
-/**
- * Normalizuje adres e-mail (przycięcie spacji, małe litery).
- * @param {*} email - wartość z body żądania
- * @returns {string} znormalizowany e-mail
- */
+/*
+  Normalizuje adres e-mail (przycięcie spacji, małe litery).
+  @param {*} email - wartość z body żądania
+  @returns {string} znormalizowany e-mail
+*/
 function normalizujEmail(email) {
   return String(email || "").trim().toLowerCase();
 }
 
-/**
- * Zamienia wiersz z tabeli uzytkownicy na obiekt zwracany przez API.
- * @param {Object} wiersz - rekord z bazy
- * @returns {Object} { imieNazwisko, email }
- */
+/*
+  Zamienia wiersz z tabeli uzytkownicy na obiekt zwracany przez API.
+  @param {Object} wiersz - rekord z bazy
+  @returns {Object} { imieNazwisko, email }
+*/
 function doJsonUzytkownika(wiersz) {
   return { imieNazwisko: wiersz.imie_nazwisko, email: wiersz.email };
 }
 
-/**
- * Zapisuje użytkownika w sesji, generując wcześniej nowy identyfikator sesji
- * (ochrona przed atakiem session fixation).
- * @param {Object} req - żądanie Express
- * @param {Object} wiersz - rekord użytkownika z bazy
- * @returns {Promise<void>}
- */
+/*
+  Zapisuje użytkownika w sesji, generując wcześniej nowy identyfikator sesji
+  (ochrona przed atakiem session fixation).
+  @param {Object} req - żądanie Express
+  @param {Object} wiersz - rekord użytkownika z bazy
+  @returns {Promise<void>}
+*/
 function zalogujWSesji(req, wiersz) {
   return new Promise(function (resolve, reject) {
     req.session.regenerate(function (blad) {
@@ -112,9 +112,9 @@ function zalogujWSesji(req, wiersz) {
   });
 }
 
-/**
- * Middleware: przepuszcza tylko zalogowanych użytkowników, pozostałym zwraca 401.
- */
+/*
+  Middleware: przepuszcza tylko zalogowanych użytkowników, pozostałym zwraca 401.
+*/
 function wymagajLogowania(req, res, next) {
   if (!req.session.uzytkownikId) {
     return res.status(401).json({ blad: "Musisz być zalogowany." });
@@ -122,12 +122,12 @@ function wymagajLogowania(req, res, next) {
   next();
 }
 
-/* ---------- Endpointy API ---------- */
+/* Endpointy API */
 
-/**
- * POST /api/register - zakłada konto i od razu loguje użytkownika.
- * Body: { imieNazwisko, email, haslo }
- */
+/*
+  POST /api/register - zakłada konto i od razu loguje użytkownika.
+  Body: { imieNazwisko, email, haslo }
+*/
 app.post("/api/register", async function (req, res, next) {
   try {
     const imieNazwisko = String(req.body.imieNazwisko || "").trim();
@@ -162,10 +162,10 @@ app.post("/api/register", async function (req, res, next) {
   }
 });
 
-/**
- * POST /api/login - loguje użytkownika.
- * Body: { email, haslo }. Ten sam komunikat dla złego e-maila i hasła (nie zdradzamy, które konto istnieje).
- */
+/*
+  POST /api/login - loguje użytkownika.
+  Body: { email, haslo }. Ten sam komunikat dla złego e-maila i hasła (nie zdradzamy, które konto istnieje).
+*/
 app.post("/api/login", async function (req, res, next) {
   try {
     const email = normalizujEmail(req.body.email);
@@ -186,9 +186,9 @@ app.post("/api/login", async function (req, res, next) {
   }
 });
 
-/**
- * POST /api/logout - kończy sesję i usuwa ciasteczko.
- */
+/*
+  POST /api/logout - kończy sesję i usuwa ciasteczko.
+*/
 app.post("/api/logout", function (req, res, next) {
   req.session.destroy(function (blad) {
     if (blad) { return next(blad); }
@@ -197,10 +197,10 @@ app.post("/api/logout", function (req, res, next) {
   });
 });
 
-/**
- * GET /api/me - zwraca zalogowanego użytkownika albo { uzytkownik: null } dla gościa.
- * Gość dostaje 200 zamiast 401, żeby przeglądarka nie logowała błędu w konsoli na każdej stronie.
- */
+/*
+  GET /api/me - zwraca zalogowanego użytkownika albo { uzytkownik: null } dla gościa.
+  Gość dostaje 200 zamiast 401, żeby przeglądarka nie logowała błędu w konsoli na każdej stronie.
+*/
 app.get("/api/me", function (req, res) {
   res.json({ uzytkownik: req.session.uzytkownik || null });
 });
@@ -212,11 +212,11 @@ const DOZWOLONE_ALERTU = {
   czestotliwosc: ["natychmiast", "raz-dziennie", "jednorazowo"]
 };
 
-/**
- * POST /api/alerty - zapisuje alert kursowy zalogowanego użytkownika.
- * Body: { waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, czestotliwosc, uwagi, zgodaMarketing }
- * Powiadomienia są wyłącznie e-mailowe, więc kolumna kanal zawsze ma wartość "email".
- */
+/*
+  POST /api/alerty - zapisuje alert kursowy zalogowanego użytkownika.
+  Body: { waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, czestotliwosc, uwagi, zgodaMarketing }
+  Powiadomienia są wyłącznie e-mailowe, więc kolumna kanal zawsze ma wartość "email".
+*/
 app.post("/api/alerty", wymagajLogowania, async function (req, res, next) {
   try {
     const b = req.body;
@@ -248,11 +248,11 @@ app.post("/api/alerty", wymagajLogowania, async function (req, res, next) {
   }
 });
 
-/**
- * Sprawdza nagłówek "Authorization: Bearer <CRON_TOKEN>" w stałym czasie (bez zdradzania tokenu przez pomiar czasu).
- * @param {Object} req - żądanie Express
- * @returns {boolean} true, gdy token jest poprawny
- */
+/*
+  Sprawdza nagłówek "Authorization: Bearer <CRON_TOKEN>" w stałym czasie (bez zdradzania tokenu przez pomiar czasu).
+  @param {Object} req - żądanie Express
+  @returns {boolean} true, gdy token jest poprawny
+*/
 function czyPoprawnyTokenCron(req) {
   const oczekiwany = process.env.CRON_TOKEN;
   const naglowek = String(req.get("authorization") || "");
@@ -264,10 +264,10 @@ function czyPoprawnyTokenCron(req) {
   return crypto.timingSafeEqual(a, b);
 }
 
-/**
- * POST /api/cron/sprawdz-alerty - sprawdza alerty i wysyła e-maile.
- * Wywoływany raz dziennie przez GitHub Actions (.github/workflows/alerty.yml).
- */
+/*
+  POST /api/cron/sprawdz-alerty - sprawdza alerty i wysyła e-maile.
+  Wywoływany raz dziennie przez GitHub Actions (.github/workflows/alerty.yml).
+*/
 app.post("/api/cron/sprawdz-alerty", async function (req, res, next) {
   if (!czyPoprawnyTokenCron(req)) {
     return res.status(401).json({ blad: "Brak uprawnień." });
@@ -286,7 +286,7 @@ app.use("/api", function (req, res) {
   res.status(404).json({ blad: "Nie znaleziono endpointu." });
 });
 
-/* ---------- Pliki statyczne ---------- */
+/* Pliki statyczne */
 
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
 
@@ -298,9 +298,9 @@ app.use(function (blad, req, res, next) {
   res.status(status).json({ blad: status === 400 ? "Niepoprawne dane żądania." : "Błąd serwera. Spróbuj ponownie za chwilę." });
 });
 
-/**
- * Tworzy tabele (db/schema.sql) i uruchamia serwer HTTP.
- */
+/*
+  Tworzy tabele (db/schema.sql) i uruchamia serwer HTTP.
+*/
 async function start() {
   const schemat = fs.readFileSync(path.join(__dirname, "db", "schema.sql"), "utf8");
   await pula.query(schemat);
