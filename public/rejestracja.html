@@ -42,7 +42,7 @@
     <div class="kontener pasek-info-kontener">
       <span class="status-kropka" aria-hidden="true"></span>
       <p class="status-tekst">
-        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>18 grudnia 2026 r.</strong>
       </p>
     </div>
   </div>
@@ -65,7 +65,7 @@
         <span class="nadtytul">Nowe konto użytkownika</span>
         <h1 class="tytul-podstrony">Załóż darmowe konto w serwisie KursyWalut</h1>
         <p class="podstrona-opis">
-          Podaj swoje dane kontaktowe oraz ustaw bezpieczne hasło. Po założeniu konta będziesz mógł aktywować powiadomienia e-mail i SMS o zmianach kursów NBP.
+          Podaj swoje dane kontaktowe oraz ustaw bezpieczne hasło. Po założeniu konta możesz aktywować powiadomienia e-mail o zmianach kursów NBP.
         </p>
       </header>
 
@@ -89,22 +89,14 @@
 
               <div class="grupa-pol">
                 <label for="rej-imie-nazwisko" class="etykieta-pola">Imię i nazwisko <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                <input type="text" id="rej-imie-nazwisko" name="imieNazwisko" class="pole-tekstowe" required minlength="3" maxlength="60" placeholder="np. Jan Kowalski" autocomplete="name">
-                <span class="pole-podpowiedz">Minimum 3 znaki, imię i nazwisko właściciela konta</span>
+                <input type="text" id="rej-imie-nazwisko" name="imieNazwisko" class="pole-tekstowe" required minlength="3" maxlength="60" pattern="[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+([ \-][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+)+" placeholder="np. Jan Kowalski" autocomplete="name">
+                <span class="pole-podpowiedz">Imię i nazwisko oddzielone spacją, tylko litery (dozwolony myślnik)</span>
               </div>
 
-              <div class="siatka-pol-dwa-wiersze">
-                <div class="grupa-pol">
-                  <label for="rej-email" class="etykieta-pola">Adres e-mail <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                  <input type="email" id="rej-email" name="email" class="pole-tekstowe" required placeholder="np. jan.kowalski@example.com" autocomplete="email">
-                  <span class="pole-podpowiedz">Służy do logowania oraz wysyłki alertów e-mail</span>
-                </div>
-
-                <div class="grupa-pol">
-                  <label for="rej-telefon" class="etykieta-pola">Numer telefonu komórkowego <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                  <input type="tel" id="rej-telefon" name="telefon" class="pole-tekstowe" required placeholder="np. 600 123 456" pattern="^(\+48\s?)?[0-9]{3}[\s-]?[0-9]{3}[\s-]?[0-9]{3}$" autocomplete="tel">
-                  <span class="pole-podpowiedz">9 cyfr (opcjonalnie z +48), wykorzystywany do alertów SMS</span>
-                </div>
+              <div class="grupa-pol">
+                <label for="rej-email" class="etykieta-pola">Adres e-mail <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                <input type="email" id="rej-email" name="email" class="pole-tekstowe" required placeholder="np. jan.kowalski@example.com" autocomplete="email">
+                <span class="pole-podpowiedz">Służy do logowania oraz wysyłki alertów e-mail</span>
               </div>
             </fieldset>
 
@@ -139,7 +131,7 @@
                 <label class="opcja-checkbox-kontener">
                   <input type="checkbox" id="rej-zgoda" name="zgoda" required>
                   <span class="checkbox-tekst">
-                    Akceptuję regulamin serwisu oraz wyrażam zgodę na przechowywanie danych konta (e-mail, telefon) w bazie użytkowników w celu obsługi alertów kursowych <span class="znak-wymagane" aria-hidden="true">*</span>
+                    Akceptuję regulamin serwisu oraz wyrażam zgodę na przechowywanie danych konta (imię i nazwisko, e-mail) w bazie użytkowników w celu obsługi alertów kursowych <span class="znak-wymagane" aria-hidden="true">*</span>
                   </span>
                 </label>
               </div>
@@ -163,7 +155,7 @@
             <ul class="lista-krokow-alertu">
               <li>
                 <strong>1. Jednorazowa konfiguracja danych</strong>
-                <p>Imię, e-mail i numer telefonu podajesz tylko tutaj — formularz alertu kursowego korzysta bezpośrednio z Twojego profilu.</p>
+                <p>Imię i e-mail podajesz tylko tutaj — formularz alertu kursowego korzysta bezpośrednio z Twojego profilu.</p>
               </li>
               <li>
                 <strong>2. Wymagania silnego hasła</strong>

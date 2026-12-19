@@ -7,10 +7,13 @@ CREATE TABLE IF NOT EXISTS uzytkownicy (
   id            SERIAL PRIMARY KEY,
   imie_nazwisko VARCHAR(100) NOT NULL,
   email         VARCHAR(254) NOT NULL UNIQUE,
-  telefon       VARCHAR(20)  NOT NULL,
   haslo_hash    VARCHAR(100) NOT NULL,
   utworzono     TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+-- Numer telefonu był potrzebny tylko do alertów SMS, które usunięto.
+-- Usuwamy kolumnę także z bazy utworzonej wcześniejszą wersją schematu.
+ALTER TABLE uzytkownicy DROP COLUMN IF EXISTS telefon;
 
 -- Alerty kursowe zapisane z formularz.html (jeden użytkownik może mieć wiele alertów)
 CREATE TABLE IF NOT EXISTS alerty (
@@ -28,6 +31,10 @@ CREATE TABLE IF NOT EXISTS alerty (
   zgoda_marketing BOOLEAN      NOT NULL DEFAULT FALSE,
   utworzono       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+-- Stan wysyłki powiadomień e-mail (dodane po pierwszej wersji, dlatego ALTER ... IF NOT EXISTS)
+ALTER TABLE alerty ADD COLUMN IF NOT EXISTS aktywny BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE alerty ADD COLUMN IF NOT EXISTS ostatnio_wyslano DATE;
 
 -- Sesje logowania (format wymagany przez bibliotekę connect-pg-simple)
 CREATE TABLE IF NOT EXISTS session (

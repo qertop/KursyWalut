@@ -2,7 +2,7 @@
  * KursyWalut - Obsługa formularzy logowania (logowanie.html) oraz rejestracji (rejestracja.html).
  * Wysyła dane przez fetch do endpointów backendu Express/Render:
  *   - POST /api/login    { email, haslo }
- *   - POST /api/register { imieNazwisko, email, telefon, haslo }
+ *   - POST /api/register { imieNazwisko, email, haslo }
  * Komunikaty renderowane są wyłącznie przez textContent (ochrona przed XSS).
  */
 
@@ -50,19 +50,6 @@ function ukryjKomunikatAuth(idKontenera) {
   }
   kontener.setAttribute("hidden", "true");
   kontener.textContent = "";
-}
-
-/**
- * Sprawdza, czy numer telefonu ma poprawny polski format komórkowy (9 cyfr, opcjonalnie +48).
- * @param {string} telefon - wprowadzony numer telefonu
- * @returns {boolean} true, jeśli numer jest poprawny
- */
-function czyPoprawnyTelefonAuth(telefon) {
-  if (!telefon) {
-    return false;
-  }
-  const regex = /^(\+48\s?)?[0-9]{3}[\s-]?[0-9]{3}[\s-]?[0-9]{3}$/;
-  return regex.test(telefon.trim());
 }
 
 /**
@@ -194,25 +181,19 @@ async function obsluzRejestracje(zdarzenie) {
 
   const imieNazwisko = document.getElementById("rej-imie-nazwisko").value.trim();
   const email = document.getElementById("rej-email").value.trim();
-  const telefon = document.getElementById("rej-telefon").value.trim();
   const haslo = document.getElementById("rej-haslo").value;
   const hasloPowtorz = document.getElementById("rej-haslo-powtorz").value;
   const zgoda = document.getElementById("rej-zgoda").checked;
 
   // Walidacja po stronie klienta (uzupełnia walidację serwerową Express)
-  if (imieNazwisko.length < 3) {
-    pokazKomunikatAuth("rej-komunikat", "Podaj imię i nazwisko (minimum 3 znaki).", "blad");
+  if (imieNazwisko.length < 3 || !form.elements.imieNazwisko.checkValidity()) {
+    pokazKomunikatAuth("rej-komunikat", "Podaj imię i nazwisko oddzielone spacją (same litery, minimum 3 znaki).", "blad");
     document.getElementById("rej-imie-nazwisko").focus();
     return;
   }
   if (!form.elements.email.checkValidity()) {
     pokazKomunikatAuth("rej-komunikat", "Podaj poprawny adres e-mail.", "blad");
     document.getElementById("rej-email").focus();
-    return;
-  }
-  if (!czyPoprawnyTelefonAuth(telefon)) {
-    pokazKomunikatAuth("rej-komunikat", "Podaj poprawny 9-cyfrowy numer telefonu komórkowego (np. 600 123 456 lub +48 600 123 456).", "blad");
-    document.getElementById("rej-telefon").focus();
     return;
   }
   if (haslo.length < 8 || !/[A-ZĄĆĘŁŃÓŚŹŻ]/.test(haslo) || !/[0-9]/.test(haslo)) {
@@ -247,7 +228,6 @@ async function obsluzRejestracje(zdarzenie) {
       body: JSON.stringify({
         imieNazwisko: imieNazwisko,
         email: email,
-        telefon: telefon,
         haslo: haslo
       })
     });
@@ -263,7 +243,7 @@ async function obsluzRejestracje(zdarzenie) {
 
     const cel = pobierzBezpiecznyPowrot();
     if (dane.uzytkownik || dane.user || dane.zalogowany) {
-      const uzytkownik = dane.uzytkownik || dane.user || { imieNazwisko: imieNazwisko, email: email, telefon: telefon };
+      const uzytkownik = dane.uzytkownik || dane.user || { imieNazwisko: imieNazwisko, email: email };
       if (window.KursyAuth) {
         window.KursyAuth.ustawSesje(uzytkownik);
       }

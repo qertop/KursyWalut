@@ -38,17 +38,18 @@ Zmiana nazwy bez uzgodnienia jest niedozwolona. Nowe elementy dopisujemy do tabe
 | analiza | `wskaznik-min`, `wskaznik-max`, `wskaznik-srednia`, `wskaznik-zmiana`, `wykres-glowny` | dashboard |
 | analiza | `tytul-ranking`, `ranking-wzrosty`, `ranking-spadki` | ranking TOP 3 wzrostów i spadków |
 | logowanie | `formularz-logowania`, `login-email`, `login-haslo`, `przycisk-zaloguj`, `login-komunikat` | logowanie użytkownika |
-| rejestracja | `formularz-rejestracji`, `rej-imie-nazwisko`, `rej-email`, `rej-telefon`, `rej-haslo`, `rej-haslo-powtorz`, `rej-zgoda`, `przycisk-zarejestruj`, `rej-komunikat` | rejestracja konta |
+| rejestracja | `formularz-rejestracji`, `rej-imie-nazwisko`, `rej-email`, `rej-haslo`, `rej-haslo-powtorz`, `rej-zgoda`, `przycisk-zarejestruj`, `rej-komunikat` | rejestracja konta |
 | formularz | `alert-baner-gosc`, `alert-baner-zalogowany`, `formularz-alertu`, `przycisk-wyslij-alert`, `alert-podsumowanie` | alert kursowy (wymaga zalogowania) |
 | wszystkie | `przelacznik-motywu`, `strefa-uzytkownika` | motyw jasny/ciemny oraz strefa konta |
 
 ## 3a. Kontrakt API (Frontend ↔ Express na Render)
 Wszystkie wywołania wysyłają `credentials: "same-origin"` i `Content-Type: application/json`:
-- `POST /api/register` — body: `{ imieNazwisko, email, telefon, haslo }` → `201/200` `{ uzytkownik: { imieNazwisko, email, telefon } }` lub błąd `{ blad: "..." }`
-- `POST /api/login` — body: `{ email, haslo }` → `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` lub `401` `{ blad: "..." }`
+- `POST /api/register` — body: `{ imieNazwisko, email, haslo }` → `201/200` `{ uzytkownik: { imieNazwisko, email } }` lub błąd `{ blad: "..." }`
+- `POST /api/login` — body: `{ email, haslo }` → `200` `{ uzytkownik: { imieNazwisko, email } }` lub `401` `{ blad: "..." }`
 - `POST /api/logout` — kończy sesję (`200`)
-- `GET /api/me` — zwraca `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` dla zalogowanego albo `200` `{ uzytkownik: null }` dla gościa (bez `401`, żeby konsola przeglądarki była czysta)
-- `POST /api/alerty` *(opcjonalnie)* — zapisuje alert dla zalogowanego użytkownika (`{ waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, kanal, czestotliwosc, uwagi, zgodaMarketing }`)
+- `GET /api/me` — zwraca `200` `{ uzytkownik: { imieNazwisko, email } }` dla zalogowanego albo `200` `{ uzytkownik: null }` dla gościa (bez `401`, żeby konsola przeglądarki była czysta)
+- `POST /api/alerty` — zapisuje alert dla zalogowanego użytkownika (`{ waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, czestotliwosc, uwagi, zgodaMarketing }`)
+- `POST /api/cron/sprawdz-alerty` — tylko dla GitHub Actions (nagłówek `Authorization: Bearer <CRON_TOKEN>`): sprawdza alerty według bieżących tabel NBP i wysyła e-maile przez Brevo, zwraca podsumowanie `{ dataNotowania, sprawdzone, wyslane, bledy, wygasle }`
 
 Klasy CSS: `kebab-case` (np. `karta-waluty`). Funkcje i zmienne JS: `camelCase`, konsekwentnie w jednym języku w całym projekcie.
 

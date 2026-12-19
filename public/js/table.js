@@ -214,7 +214,7 @@ function filtrujWiersze() {
 
 /**
  * Sortuje wiersze według kolumny i kierunku zapisanych w stanie tabeli.
- * Puste wartości (null) zawsze trafiają na koniec.
+ * Puste wartości (null) zawsze trafiają na koniec, niezależnie od kierunku sortowania.
  * @param {Array<Object>} wiersze - wiersze do posortowania (tablica jest zmieniana)
  * @returns {Array<Object>} posortowane wiersze
  */
@@ -224,14 +224,14 @@ function sortujWiersze(wiersze) {
   return wiersze.sort(function (a, b) {
     const x = a[kolumna];
     const y = b[kolumna];
-    if (x === null || x === undefined) { return 1; }
-    if (y === null || y === undefined) { return -1; }
-    let wynik = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pl");
-    if (wynik === 0) {
-      // Przy remisie kolejność stała: po walucie
-      wynik = a.waluta.localeCompare(b.waluta);
+    const brakX = x === null || x === undefined;
+    const brakY = y === null || y === undefined;
+    if (brakX || brakY) {
+      return brakX === brakY ? a.waluta.localeCompare(b.waluta) : (brakX ? 1 : -1);
     }
-    return wynik * mnoznik;
+    const wynik = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pl");
+    // Przy remisie kolejność stała: alfabetycznie po walucie (niezależnie od kierunku)
+    return wynik === 0 ? a.waluta.localeCompare(b.waluta) : wynik * mnoznik;
   });
 }
 
