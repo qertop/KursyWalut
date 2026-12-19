@@ -15,6 +15,9 @@ on:
   # Ręczne uruchomienie z zakładki Actions (np. do testu)
   workflow_dispatch:
 
+# Workflow nie potrzebuje dostępu do repozytorium, więc token GITHUB_TOKEN nie dostaje żadnych uprawnień
+permissions: {}
+
 jobs:
   sprawdz-alerty:
     runs-on: ubuntu-latest
@@ -24,7 +27,8 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
           CRON_TOKEN: ${{ secrets.CRON_TOKEN }}
         run: |
-          curl --fail-with-body --silent --show-error \
+          # Log Actions w publicznym repozytorium widzi każdy, dlatego wypisujemy tylko kod HTTP
+          curl --fail --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" \
             --max-time 120 --retry 3 --retry-all-errors --retry-delay 30 \
             -X POST \
             -H "Authorization: Bearer $CRON_TOKEN" \

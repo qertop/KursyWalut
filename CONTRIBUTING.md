@@ -44,12 +44,16 @@ Zmiana nazwy bez uzgodnienia jest niedozwolona. Nowe elementy dopisujemy do tabe
 
 ## 3a. Kontrakt API (Frontend ↔ Express na Render)
 Wszystkie wywołania wysyłają `credentials: "same-origin"` i `Content-Type: application/json`:
-- `POST /api/register` — body: `{ imieNazwisko, email, haslo }` → `201/200` `{ uzytkownik: { imieNazwisko, email } }` lub błąd `{ blad: "..." }`
-- `POST /api/login` — body: `{ email, haslo }` → `200` `{ uzytkownik: { imieNazwisko, email } }` lub `401` `{ blad: "..." }`
+- `POST /api/register` — body: `{ imieNazwisko, email, haslo }` → `202` `{ wymagaPotwierdzenia: true, komunikat }` (ta sama odpowiedź dla nowego i zajętego adresu) lub `400` `{ blad: "..." }`; wysyła link aktywacyjny. Limit: 5 żądań na godzinę z jednego IP
+- `GET /api/potwierdz-email?token=...` — aktywuje konto i przekierowuje na `logowanie.html?potwierdzenie=ok|blad`
+- `POST /api/login` — body: `{ email, haslo }` → `200` `{ uzytkownik: { imieNazwisko, email } }`, `401` (złe dane), `403` (konto niepotwierdzone, wysyłany jest nowy link) lub `429` (limit 10 prób na 15 minut)
 - `POST /api/logout` — kończy sesję (`200`)
 - `GET /api/me` — zwraca `200` `{ uzytkownik: { imieNazwisko, email } }` dla zalogowanego albo `200` `{ uzytkownik: null }` dla gościa (bez `401`, żeby konsola przeglądarki była czysta)
-- `POST /api/alerty` — zapisuje alert dla zalogowanego użytkownika (`{ waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, czestotliwosc, uwagi, zgodaMarketing }`)
-- `POST /api/cron/sprawdz-alerty` — tylko dla GitHub Actions (nagłówek `Authorization: Bearer <CRON_TOKEN>`): sprawdza alerty według bieżących tabel NBP i wysyła e-maile przez Brevo, zwraca podsumowanie `{ dataNotowania, sprawdzone, wyslane, bledy, wygasle }`
+- `POST /api/alerty` — zapisuje alert dla zalogowanego użytkownika (`{ waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, czestotliwosc, uwagi, zgodaMarketing }`), najwyżej 5 aktywnych alertów (`409` po przekroczeniu)
+- `GET /api/alerty` — lista alertów zalogowanego użytkownika
+- `DELETE /api/alerty/:id` — usuwa własny alert
+- `DELETE /api/konto` — body: `{ haslo }`, trwale usuwa konto i alerty
+- `POST /api/cron/sprawdz-alerty` — tylko dla GitHub Actions (nagłówek `Authorization: Bearer <CRON_TOKEN>`): sprawdza alerty według bieżących tabel NBP i wysyła e-maile przez Brevo, zwraca `{ ok: true }` (podsumowanie `{ dataNotowania, sprawdzone, wyslane, bledy, wygasle }` trafia tylko do logów serwera)
 
 Klasy CSS: `kebab-case` (np. `karta-waluty`). Funkcje i zmienne JS: `camelCase`, konsekwentnie w jednym języku w całym projekcie.
 

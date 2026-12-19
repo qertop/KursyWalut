@@ -82,6 +82,7 @@ function formatujKurs(wartosc) {
 
 /**
  * Buduje treść e-maila z powiadomieniem (zwykły tekst, więc dane użytkownika nie są interpretowane jako HTML).
+ * Notatka użytkownika celowo nie trafia do e-maila (nie przesyłamy dowolnego tekstu z formularza).
  * @param {Object} alert - wiersz alertu połączony z danymi użytkownika
  * @param {number} kurs - bieżący kurs
  * @param {string} dataNotowania - data tabeli NBP
@@ -102,12 +103,10 @@ function zbudujWiadomosc(alert, kurs, dataNotowania) {
     const wartosc = (Number(alert.kwota) * kurs).toFixed(2);
     linie.push("Szacowana wartość " + Number(alert.kwota) + " " + alert.waluta + ": " + wartosc + " zł.");
   }
-  if (alert.uwagi) {
-    linie.push("Twoja notatka: " + alert.uwagi);
-  }
   linie.push(alert.czestotliwosc === "jednorazowo"
     ? "To był alert jednorazowy, więc został wyłączony."
     : "Alert jest aktywny do " + alert.data_waznosci_tekst + ".");
+  linie.push("Alerty możesz wyłączyć lub usunąć po zalogowaniu na stronie formularza alertów.");
   linie.push("", "KursyWalut – projekt na przedmiot Aplikacje internetowe");
   return { temat: temat, tresc: linie.join("\n") };
 }
@@ -122,6 +121,10 @@ function zbudujWiadomosc(alert, kurs, dataNotowania) {
 async function wyslijEmail(doEmail, doNazwa, wiadomosc) {
   if (!process.env.BREVO_API_KEY || !process.env.MAIL_NADAWCA) {
     console.log("[tryb testowy, bez BREVO_API_KEY] e-mail do " + doEmail + ": " + wiadomosc.temat);
+    // Lokalnie wypisujemy całą treść, żeby dało się kliknąć link aktywacyjny bez skrzynki e-mail
+    if (process.env.NODE_ENV !== "production") {
+      console.log(wiadomosc.tresc);
+    }
     return;
   }
   const odpowiedz = await fetch(ADRES_BREVO, {
@@ -156,11 +159,11 @@ async function sprawdzAlerty(pula) {
     "UPDATE alerty SET aktywny = FALSE WHERE aktywny AND data_waznosci < CURRENT_DATE"
   );
 
-  // Aktywne alerty, które nie dostały jeszcze e-maila dla tej tabeli NBP
+  // Aktywne alerty potwierdzonych kont, które nie dostały jeszcze e-maila dla tej tabeli NBP
   const wynik = await pula.query(
     "SELECT a.*, to_char(a.data_waznosci, 'YYYY-MM-DD') AS data_waznosci_tekst, " +
     "u.email, u.imie_nazwisko FROM alerty a JOIN uzytkownicy u ON u.id = a.uzytkownik_id " +
-    "WHERE a.aktywny AND (a.ostatnio_wyslano IS NULL OR a.ostatnio_wyslano < $1)",
+    "WHERE a.aktywny AND u.email_potwierdzony AND (a.ostatnio_wyslano IS NULL OR a.ostatnio_wyslano < $1)",
     [dataNotowania]
   );
 
@@ -188,4 +191,4 @@ async function sprawdzAlerty(pula) {
   return podsumowanie;
 }
 
-module.exports = { sprawdzAlerty, czyWarunekSpelniony };
+module.exports = { sprawdzAlerty, czyWarunekSpelniony, wyslijEmail };
