@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rejestracja nowego konta w serwisie KursyWalut – podaj dane kontaktowe raz i korzystaj z alertów kursowych NBP.">
+  <title>Rejestracja konta | KursyWalut</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Główny nagłówek witryny z logo, nawigacją, strefą konta i przełącznikiem motywu -->
+  <header class="naglowek-glowny">
+    <div class="kontener naglowek-kontener">
+      <a href="index.html" class="logo-link" aria-label="Strona główna KursyWalut">
+        <img src="img/logo.svg" alt="Logo KursyWalut" class="logo-obrazek" width="40" height="40">
+        <span class="logo-tekst">Kursy<strong>Walut</strong></span>
+      </a>
+
+      <nav class="nawigacja-glowna" aria-label="Główne menu nawigacyjne">
+        <ul class="menu-lista">
+          <li class="menu-element"><a href="index.html" class="menu-link">Strona główna</a></li>
+          <li class="menu-element"><a href="dane.html" class="menu-link">Tabela kursów</a></li>
+          <li class="menu-element"><a href="analiza.html" class="menu-link">Analiza i wykresy</a></li>
+          <li class="menu-element"><a href="formularz.html" class="menu-link">Alert kursowy</a></li>
+          <li class="menu-element"><a href="o-projekcie.html" class="menu-link">O projekcie</a></li>
+        </ul>
+      </nav>
+
+      <div class="akcje-naglowka">
+        <div id="strefa-uzytkownika" class="strefa-uzytkownika">
+          <a href="logowanie.html" id="link-logowanie" class="przycisk-naglowek-konto">Zaloguj się</a>
+        </div>
+        <button type="button" id="przelacznik-motywu" class="przycisk-motyw" aria-label="Przełącz motyw jasny / ciemny">
+          Motyw ciemny
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pasek informacyjny z datą notowań NBP -->
+  <div class="pasek-info" role="region" aria-label="Informacja o aktualności notowań">
+    <div class="kontener pasek-info-kontener">
+      <span class="status-kropka" aria-hidden="true"></span>
+      <p class="status-tekst">
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Główna zawartość podstrony rejestracji -->
+  <main class="glowna-zawartosc">
+    <div class="kontener">
+
+      <!-- Okruszki chleba (breadcrumbs) -->
+      <nav class="okruszki" aria-label="Ścieżka powrotu">
+        <ol class="okruszki-lista">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="logowanie.html">Logowanie</a></li>
+          <li aria-current="page">Rejestracja</li>
+        </ol>
+      </nav>
+
+      <!-- Nagłówek podstrony -->
+      <header class="podstrona-naglowek">
+        <span class="nadtytul">Nowe konto użytkownika</span>
+        <h1 class="tytul-podstrony">Załóż darmowe konto w serwisie KursyWalut</h1>
+        <p class="podstrona-opis">
+          Podaj swoje dane kontaktowe oraz ustaw bezpieczne hasło. Po założeniu konta będziesz mógł aktywować powiadomienia e-mail i SMS o zmianach kursów NBP.
+        </p>
+      </header>
+
+      <div class="uklad-formularza-siatka">
+
+        <!-- Karta formularza rejestracji -->
+        <section class="panel-formularza-glowny" aria-labelledby="naglowek-rejestracji">
+          <header class="panel-formularza-naglowek">
+            <h2 id="naglowek-rejestracji" class="sekcja-tytul-maly">Formularz rejestracji konta</h2>
+            <p class="podpowiedz-formularza">Wszystkie pola oznaczone gwiazdką (*) są wymagane</p>
+          </header>
+
+          <!-- Komunikat walidacji / połączenia z serwerem -->
+          <div id="rej-komunikat" class="alert-komunikat" role="alert" aria-live="assertive" hidden></div>
+
+          <form id="formularz-rejestracji" class="formularz-alertu" novalidate>
+
+            <!-- Grupa 1: Dane kontaktowe -->
+            <fieldset class="grupa-formularza">
+              <legend class="legenda-formularza">1. Dane kontaktowe profilu</legend>
+
+              <div class="grupa-pol">
+                <label for="rej-imie-nazwisko" class="etykieta-pola">Imię i nazwisko <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                <input type="text" id="rej-imie-nazwisko" name="imieNazwisko" class="pole-tekstowe" required minlength="3" maxlength="60" placeholder="np. Jan Kowalski" autocomplete="name">
+                <span class="pole-podpowiedz">Minimum 3 znaki, imię i nazwisko właściciela konta</span>
+              </div>
+
+              <div class="siatka-pol-dwa-wiersze">
+                <div class="grupa-pol">
+                  <label for="rej-email" class="etykieta-pola">Adres e-mail <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                  <input type="email" id="rej-email" name="email" class="pole-tekstowe" required placeholder="np. jan.kowalski@example.com" autocomplete="email">
+                  <span class="pole-podpowiedz">Służy do logowania oraz wysyłki alertów e-mail</span>
+                </div>
+
+                <div class="grupa-pol">
+                  <label for="rej-telefon" class="etykieta-pola">Numer telefonu komórkowego <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                  <input type="tel" id="rej-telefon" name="telefon" class="pole-tekstowe" required placeholder="np. 600 123 456" pattern="^(\+48\s?)?[0-9]{3}[\s-]?[0-9]{3}[\s-]?[0-9]{3}$" autocomplete="tel">
+                  <span class="pole-podpowiedz">9 cyfr (opcjonalnie z +48), wykorzystywany do alertów SMS</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Grupa 2: Zabezpieczenie konta -->
+            <fieldset class="grupa-formularza">
+              <legend class="legenda-formularza">2. Zabezpieczenie konta (hasło)</legend>
+
+              <div class="siatka-pol-dwa-wiersze">
+                <div class="grupa-pol">
+                  <label for="rej-haslo" class="etykieta-pola">Hasło <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                  <div class="pole-haslo-kontener">
+                    <input type="password" id="rej-haslo" name="haslo" class="pole-tekstowe" required minlength="8" placeholder="Minimum 8 znaków" autocomplete="new-password">
+                    <button type="button" class="przycisk-pokaz-haslo" data-cel="rej-haslo" aria-pressed="false" aria-label="Pokaż lub ukryj hasło">Pokaż</button>
+                  </div>
+                  <div class="pasek-sily-hasla" aria-hidden="true">
+                    <div id="pasek-sily-hasla-wypelnienie" class="pasek-sily-wypelnienie"></div>
+                  </div>
+                  <span id="tekst-sily-hasla" class="pole-podpowiedz">Minimum 8 znaków, co najmniej 1 wielka litera i 1 cyfra.</span>
+                </div>
+
+                <div class="grupa-pol">
+                  <label for="rej-haslo-powtorz" class="etykieta-pola">Powtórz hasło <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                  <div class="pole-haslo-kontener">
+                    <input type="password" id="rej-haslo-powtorz" name="hasloPowtorz" class="pole-tekstowe" required minlength="8" placeholder="Wpisz hasło ponownie" autocomplete="new-password">
+                    <button type="button" class="przycisk-pokaz-haslo" data-cel="rej-haslo-powtorz" aria-pressed="false" aria-label="Pokaż lub ukryj powtórzone hasło">Pokaż</button>
+                  </div>
+                  <span class="pole-podpowiedz">Musi być identyczne z hasłem obok</span>
+                </div>
+              </div>
+
+              <div class="sekcja-zgod">
+                <label class="opcja-checkbox-kontener">
+                  <input type="checkbox" id="rej-zgoda" name="zgoda" required>
+                  <span class="checkbox-tekst">
+                    Akceptuję regulamin serwisu oraz wyrażam zgodę na przechowywanie danych konta (e-mail, telefon) w bazie użytkowników w celu obsługi alertów kursowych <span class="znak-wymagane" aria-hidden="true">*</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="belka-akcji-formularza">
+              <button type="submit" id="przycisk-zarejestruj" class="przycisk przycisk-glowny">
+                Załóż konto
+              </button>
+              <a href="logowanie.html" class="przycisk przycisk-drugorzedny">
+                Masz już konto? Zaloguj się
+              </a>
+            </div>
+          </form>
+        </section>
+
+        <!-- Panel boczny z informacjami o bezpieczeństwie -->
+        <aside class="panel-boczny-pomoc" aria-labelledby="naglowek-ochrony">
+          <div class="karta-pomocy">
+            <h3 id="naglowek-ochrony" class="pomoc-tytul">Zasady bezpieczeństwa konta</h3>
+            <ul class="lista-krokow-alertu">
+              <li>
+                <strong>1. Jednorazowa konfiguracja danych</strong>
+                <p>Imię, e-mail i numer telefonu podajesz tylko tutaj — formularz alertu kursowego korzysta bezpośrednio z Twojego profilu.</p>
+              </li>
+              <li>
+                <strong>2. Wymagania silnego hasła</strong>
+                <p>Użyj co najmniej 8 znaków, w tym wielkiej litery i cyfry. Hasła są zabezpieczane po stronie serwera przed zapisem w bazie PostgreSQL.</p>
+              </li>
+              <li>
+                <strong>3. Ochrona przed nadużyciami</strong>
+                <p>System rejestracji i sesji chroni formularz alertów przed nieautoryzowanym wysyłaniem zgłoszeń.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="karta-pomocy">
+            <h4 class="pomoc-podtytul">Czas odpowiedzi serwera</h4>
+            <p class="auth-notatka-render">
+              Aplikacja działa na darmowym planie Web Service (Render). Jeśli serwer był nieaktywny ponad 15 minut, pierwsze żądanie rejestracji może potrwać około 30 sekund.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Stopka witryny -->
+  <footer class="stopka-glowna">
+    <div class="kontener stopka-kontener">
+      <div class="stopka-kolumna">
+        <div class="logo-stopka">
+          <img src="img/logo.svg" alt="KursyWalut" width="32" height="32">
+          <span>Kursy<strong>Walut</strong></span>
+        </div>
+        <p class="stopka-opis">
+          Projekt witryny internetowej prezentującej i analizującej zbiór danych kursów walut NBP.
+          Kierunek: Inżynieria i analiza danych | III rok | Rok akademicki 2026/2027.
+        </p>
+      </div>
+
+      <div class="stopka-kolumna">
+        <h4 class="stopka-naglowek">Podstrony serwisu</h4>
+        <ul class="stopka-lista">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="dane.html">Tabela kursów</a></li>
+          <li><a href="analiza.html">Analiza i wykresy</a></li>
+          <li><a href="formularz.html">Alert kursowy</a></li>
+          <li><a href="o-projekcie.html">O projekcie i autorach</a></li>
+          <li><a href="logowanie.html">Logowanie / Konto</a></li>
+        </ul>
+      </div>
+
+      <div class="stopka-kolumna">
+        <h4 class="stopka-naglowek">Źródła danych</h4>
+        <ul class="stopka-lista">
+          <li><a href="https://api.nbp.pl/" target="_blank" rel="noopener noreferrer">Oficjalne API NBP</a></li>
+          <li><a href="https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/" target="_blank" rel="noopener noreferrer">Archiwum kursów NBP</a></li>
+          <li><a href="https://www.chartjs.org/" target="_blank" rel="noopener noreferrer">Biblioteka Chart.js</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stopka-dol">
+      <div class="kontener stopka-dol-kontener">
+        <p>&copy; 2026 KursyWalut. Projekt zrealizowany w ramach przedmiotu Aplikacje Internetowe.</p>
+        <p class="stopka-technologie">HTML5 &bull; CSS3 &bull; Vanilla JavaScript &bull; Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skrypty względne: wspólna obsługa motywu/sesji oraz rejestracja -->
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

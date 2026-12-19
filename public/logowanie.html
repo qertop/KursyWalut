@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Logowanie do konta KursyWalut – uzyskaj dostęp do konfiguracji i aktywacji alertów kursowych NBP.">
+  <title>Logowanie do konta | KursyWalut</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Główny nagłówek witryny z logo, nawigacją, strefą konta i przełącznikiem motywu -->
+  <header class="naglowek-glowny">
+    <div class="kontener naglowek-kontener">
+      <a href="index.html" class="logo-link" aria-label="Strona główna KursyWalut">
+        <img src="img/logo.svg" alt="Logo KursyWalut" class="logo-obrazek" width="40" height="40">
+        <span class="logo-tekst">Kursy<strong>Walut</strong></span>
+      </a>
+
+      <nav class="nawigacja-glowna" aria-label="Główne menu nawigacyjne">
+        <ul class="menu-lista">
+          <li class="menu-element"><a href="index.html" class="menu-link">Strona główna</a></li>
+          <li class="menu-element"><a href="dane.html" class="menu-link">Tabela kursów</a></li>
+          <li class="menu-element"><a href="analiza.html" class="menu-link">Analiza i wykresy</a></li>
+          <li class="menu-element"><a href="formularz.html" class="menu-link">Alert kursowy</a></li>
+          <li class="menu-element"><a href="o-projekcie.html" class="menu-link">O projekcie</a></li>
+        </ul>
+      </nav>
+
+      <div class="akcje-naglowka">
+        <div id="strefa-uzytkownika" class="strefa-uzytkownika">
+          <a href="logowanie.html" id="link-logowanie" class="przycisk-naglowek-konto aktywny" aria-current="page">Zaloguj się</a>
+        </div>
+        <button type="button" id="przelacznik-motywu" class="przycisk-motyw" aria-label="Przełącz motyw jasny / ciemny">
+          Motyw ciemny
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pasek informacyjny z datą notowań NBP -->
+  <div class="pasek-info" role="region" aria-label="Informacja o aktualności notowań">
+    <div class="kontener pasek-info-kontener">
+      <span class="status-kropka" aria-hidden="true"></span>
+      <p class="status-tekst">
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Główna zawartość podstrony logowania -->
+  <main class="glowna-zawartosc">
+    <div class="kontener">
+
+      <!-- Okruszki chleba (breadcrumbs) -->
+      <nav class="okruszki" aria-label="Ścieżka powrotu">
+        <ol class="okruszki-lista">
+          <li><a href="index.html">Strona główna</a></li>
+          <li aria-current="page">Logowanie</li>
+        </ol>
+      </nav>
+
+      <!-- Nagłówek podstrony -->
+      <header class="podstrona-naglowek">
+        <span class="nadtytul">Dostęp do konta użytkownika</span>
+        <h1 class="tytul-podstrony">Zaloguj się do serwisu KursyWalut</h1>
+        <p class="podstrona-opis">
+          Zalogowanie umożliwia potwierdzanie i aktywację alertów kursowych bez ponownego podawania adresu e-mail ani numeru telefonu.
+        </p>
+      </header>
+
+      <div class="uklad-formularza-siatka">
+
+        <!-- Karta formularza logowania -->
+        <section class="panel-formularza-glowny" aria-labelledby="naglowek-logowania">
+          <header class="panel-formularza-naglowek">
+            <h2 id="naglowek-logowania" class="sekcja-tytul-maly">Dane logowania</h2>
+            <p class="podpowiedz-formularza">Wpisz adres e-mail i hasło użyte podczas rejestracji</p>
+          </header>
+
+          <!-- Komunikat błędów / statusu połączenia z serwerem -->
+          <div id="login-komunikat" class="alert-komunikat" role="alert" aria-live="assertive" hidden></div>
+
+          <form id="formularz-logowania" class="formularz-alertu" novalidate>
+            <fieldset class="grupa-formularza">
+              <legend class="legenda-formularza">Uwierzytelnianie konta</legend>
+
+              <div class="grupa-pol">
+                <label for="login-email" class="etykieta-pola">Adres e-mail <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                <input type="email" id="login-email" name="email" class="pole-tekstowe" required placeholder="np. jan.kowalski@example.com" autocomplete="email">
+              </div>
+
+              <div class="grupa-pol">
+                <label for="login-haslo" class="etykieta-pola">Hasło <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
+                <div class="pole-haslo-kontener">
+                  <input type="password" id="login-haslo" name="haslo" class="pole-tekstowe" required minlength="8" placeholder="Wpisz swoje hasło" autocomplete="current-password">
+                  <button type="button" class="przycisk-pokaz-haslo" data-cel="login-haslo" aria-pressed="false" aria-label="Pokaż lub ukryj hasło">Pokaż</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="belka-akcji-formularza">
+              <button type="submit" id="przycisk-zaloguj" class="przycisk przycisk-glowny">
+                Zaloguj się
+              </button>
+              <a href="rejestracja.html" class="przycisk przycisk-drugorzedny">
+                Nie masz konta? Załóż konto
+              </a>
+            </div>
+          </form>
+
+          <p class="auth-stopka-link">
+            Chcesz wrócić do konfiguracji powiadomień? <a href="formularz.html">Przejdź do formularza alertu kursowego</a>.
+          </p>
+        </section>
+
+        <!-- Panel boczny z informacjami o bezpieczeństwie i serwerze -->
+        <aside class="panel-boczny-pomoc" aria-labelledby="naglowek-bezpieczenstwa">
+          <div class="karta-pomocy">
+            <h3 id="naglowek-bezpieczenstwa" class="pomoc-tytul">Dlaczego warto się zalogować?</h3>
+            <ul class="lista-krokow-alertu">
+              <li>
+                <strong>1. Aktywacja alertów kursowych</strong>
+                <p>Tylko zalogowani użytkownicy mogą zatwierdzać nowe zlecenia monitorowania kursów NBP.</p>
+              </li>
+              <li>
+                <strong>2. Dane kontaktowe w jednym miejscu</strong>
+                <p>Twój adres e-mail i numer telefonu są zapisane w profilu — nie musisz wpisywać ich przy każdym alercie.</p>
+              </li>
+              <li>
+                <strong>3. Bezpieczna sesja</strong>
+                <p>Uwierzytelnianie obsługiwane jest przez backend Node/Express z bazą PostgreSQL na platformie Render.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="karta-pomocy">
+            <h4 class="pomoc-podtytul">Informacja o pierwszym logowaniu</h4>
+            <p class="auth-notatka-render">
+              Darmowy serwer aplikacji na platformie Render przechodzi w stan uśpienia po 15 minutach bezczynności. Pierwsze żądanie logowania może potrwać około 30 sekund — to normalne zachowanie usługi.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Stopka witryny -->
+  <footer class="stopka-glowna">
+    <div class="kontener stopka-kontener">
+      <div class="stopka-kolumna">
+        <div class="logo-stopka">
+          <img src="img/logo.svg" alt="KursyWalut" width="32" height="32">
+          <span>Kursy<strong>Walut</strong></span>
+        </div>
+        <p class="stopka-opis">
+          Projekt witryny internetowej prezentującej i analizującej zbiór danych kursów walut NBP.
+          Kierunek: Inżynieria i analiza danych | III rok | Rok akademicki 2026/2027.
+        </p>
+      </div>
+
+      <div class="stopka-kolumna">
+        <h4 class="stopka-naglowek">Podstrony serwisu</h4>
+        <ul class="stopka-lista">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="dane.html">Tabela kursów</a></li>
+          <li><a href="analiza.html">Analiza i wykresy</a></li>
+          <li><a href="formularz.html">Alert kursowy</a></li>
+          <li><a href="o-projekcie.html">O projekcie i autorach</a></li>
+          <li><a href="logowanie.html">Logowanie / Konto</a></li>
+        </ul>
+      </div>
+
+      <div class="stopka-kolumna">
+        <h4 class="stopka-naglowek">Źródła danych</h4>
+        <ul class="stopka-lista">
+          <li><a href="https://api.nbp.pl/" target="_blank" rel="noopener noreferrer">Oficjalne API NBP</a></li>
+          <li><a href="https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/" target="_blank" rel="noopener noreferrer">Archiwum kursów NBP</a></li>
+          <li><a href="https://www.chartjs.org/" target="_blank" rel="noopener noreferrer">Biblioteka Chart.js</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stopka-dol">
+      <div class="kontener stopka-dol-kontener">
+        <p>&copy; 2026 KursyWalut. Projekt zrealizowany w ramach przedmiotu Aplikacje Internetowe.</p>
+        <p class="stopka-technologie">HTML5 &bull; CSS3 &bull; Vanilla JavaScript &bull; Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skrypty względne: wspólna obsługa motywu/sesji oraz logowanie -->
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

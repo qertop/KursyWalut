@@ -1,0 +1,20 @@
+{
+  "name": "kursywalut",
+  "version": "1.0.0",
+  "description": "Kursy walut NBP - frontend statyczny (public/) i backend Express + PostgreSQL",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1"
+  }
+}

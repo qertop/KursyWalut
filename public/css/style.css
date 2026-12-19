@@ -70,6 +70,11 @@
   padding: 0;
 }
 
+/* Atrybut hidden ma zawsze ukrywać element, nawet gdy klasa ustawia display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-family: var(--font);
   font-size: 16px;
@@ -80,11 +85,13 @@ html {
 body {
   background-color: var(--kolor-tlo);
   color: var(--kolor-tekst);
-  font: var(--tekst-tresc);
-  line-height: 1.5;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -110,11 +117,11 @@ img {
 
 .kontener {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1600px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--odstep-4);
-  padding-right: var(--odstep-4);
+  padding-left: clamp(16px, 2.5vw, 48px);
+  padding-right: clamp(16px, 2.5vw, 48px);
 }
 
 .glowna-zawartosc {
@@ -265,10 +272,10 @@ img {
 
 .sekcja-hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: var(--odstep-5);
-  padding: var(--odstep-5) 0 var(--odstep-6) 0;
+  padding: var(--odstep-2) 0 var(--odstep-5) 0;
 }
 
 .nadtytul {
@@ -282,19 +289,22 @@ img {
 }
 
 .tytul-glowny {
-  font: var(--tekst-naglowek);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  line-height: 1.22;
   color: var(--kolor-tekst);
   margin-bottom: var(--odstep-3);
   letter-spacing: -0.02em;
 }
 
 .hero-opis {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.6;
   color: var(--kolor-tekst);
-  opacity: 0.9;
+  opacity: 0.85;
   margin-bottom: var(--odstep-4);
-  max-width: 560px;
+  max-width: 680px;
 }
 
 .hero-przyciski {
@@ -310,6 +320,11 @@ img {
   border: 1px solid var(--kolor-obramowanie);
   box-shadow: var(--cien);
   text-align: center;
+}
+
+.hero-grafika img {
+  width: 100%;
+  height: auto;
 }
 
 .podpis-grafiki {
@@ -397,7 +412,7 @@ img {
 
 .siatka-kart-walut {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--odstep-4);
   margin-bottom: var(--odstep-5);
 }
@@ -874,13 +889,15 @@ img {
 /* Nagłówek podstrony */
 .podstrona-naglowek {
   margin-bottom: var(--odstep-5);
-  max-width: 800px;
+  max-width: 960px;
 }
 
 .tytul-podstrony {
-  font: var(--tekst-naglowek);
-  font-size: 2.25rem;
-  line-height: 1.25;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   color: var(--kolor-tekst);
   margin-bottom: var(--odstep-2);
 }
@@ -2324,5 +2341,494 @@ img {
 
   .siatka-modulow-projektu {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   Spójne dopracowanie wersji mobilnych dla wszystkich podstron
+   ========================================================== */
+
+@media (max-width: 992px) {
+  .naglowek-kontener {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+  }
+
+  .nawigacja-glowna {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu-lista {
+    width: 100%;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
+
+  .menu-link {
+    white-space: nowrap;
+  }
+
+  .sekcja-hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: var(--odstep-4);
+  }
+
+  .hero-opis {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+  }
+
+  .hero-przyciski {
+    justify-content: flex-start;
+  }
+
+  .hero-grafika {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .glowna-zawartosc {
+    padding-top: var(--odstep-4);
+    padding-bottom: var(--odstep-5);
+  }
+
+  .pasek-info-kontener {
+    align-items: flex-start;
+  }
+
+  .status-kropka {
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .hero-przyciski .przycisk {
+    width: 100%;
+  }
+
+  .panel-kalkulator,
+  .panel-wykres,
+  .panel-filtrow-kontener,
+  .karta-wykresu-duza,
+  .panel-karta-zaawansowana,
+  .panel-formularza-glowny,
+  .karta-informacyjna-pelna,
+  .karta-podsumowania-alertu {
+    padding: var(--odstep-3);
+  }
+
+  .grupa-formularza {
+    padding: var(--odstep-3);
+  }
+
+  .kalk-wynik-liczba {
+    font-size: 1.65rem;
+    word-break: break-word;
+  }
+
+  .karta-szczegoly {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wiersz-wyboru-par {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .separator-vs {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .grupa-przyciskow-zakresu {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .przycisk-zakres {
+    padding: 8px 6px;
+  }
+}
+
+
+/* ==========================================================
+   Spójna typografia i proporcje strony głównej z podstronami
+   ========================================================== */
+
+.naglowek-przyciski {
+  margin-top: var(--odstep-4);
+}
+
+.menu-link {
+  font-size: 0.95rem;
+}
+
+.przycisk-motyw {
+  font-size: 0.88rem;
+}
+
+.pasek-info {
+  font-size: 0.88rem;
+}
+
+.karta-kod {
+  font-size: 1.25rem;
+}
+
+.karta-pelna-nazwa {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+.etykieta-kursu {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.liczba-kursu {
+  font-size: 1.95rem;
+  line-height: 1.2;
+}
+
+.karta-szczegoly {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  padding-top: var(--odstep-3);
+}
+
+.odznaka-zmiany {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+}
+
+.uklad-roboczy-grid {
+  align-items: stretch;
+}
+
+.panel-wykres {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.canvas-opakowanie {
+  height: 320px;
+}
+
+.etykieta-pola {
+  font-size: 0.95rem;
+}
+
+.pole-tekstowe,
+.pole-wyboru {
+  font-size: 1rem;
+}
+
+.wynik-naglowek {
+  font-size: 0.85rem;
+}
+
+.kalk-wynik-liczba {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.wynik-zrodlo {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: block;
+}
+
+.wykres-naglowek {
+  font-size: 1rem;
+}
+
+.wykres-notatka {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   Baner otwierający na stronie głównej z grafiką wykresu
+   ========================================================== */
+
+.baner-glowny {
+  background-color: var(--kolor-powierzchnia);
+  border: 1px solid var(--kolor-obramowanie);
+  border-radius: var(--promien);
+  padding: var(--odstep-5);
+  box-shadow: var(--cien);
+  margin-bottom: var(--odstep-5);
+}
+
+.baner-glowny-siatka {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: var(--odstep-5);
+}
+
+.baner-glowny-tresc {
+  display: flex;
+  flex-direction: column;
+}
+
+.baner-glowny .hero-grafika {
+  background-color: var(--kolor-tlo);
+  padding: var(--odstep-3);
+  border-radius: var(--promien);
+  border: 1px solid var(--kolor-obramowanie);
+  box-shadow: none;
+}
+
+.baner-glowny .podpis-grafiki {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 992px) {
+  .baner-glowny-siatka {
+    grid-template-columns: 1fr;
+    gap: var(--odstep-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .baner-glowny {
+    padding: var(--odstep-3);
+  }
+}
+
+
+/* ==========================================================
+   System logowania, rejestracji i blokady alertu (auth UI)
+   ========================================================== */
+
+.akcje-naglowka {
+  display: flex;
+  align-items: center;
+  gap: var(--odstep-2);
+}
+
+.strefa-uzytkownika {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--odstep-2);
+}
+
+.przycisk-naglowek-konto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--odstep-2) var(--odstep-3);
+  background-color: var(--kolor-glowny);
+  color: #ffffff;
+  border: 1px solid var(--kolor-glowny);
+  border-radius: var(--promien);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.przycisk-naglowek-konto:hover {
+  background-color: #1e40af;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+}
+
+.przycisk-naglowek-konto:focus-visible {
+  outline: var(--obrys-fokus);
+}
+
+.uzytkownik-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background-color: rgba(29, 78, 216, 0.1);
+  color: var(--kolor-link);
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Banery statusu konta na stronie alertu kursowego */
+.baner-wymagane-logowanie,
+.baner-zalogowany {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--odstep-4);
+  padding: var(--odstep-4);
+  border-radius: var(--promien);
+  margin-bottom: var(--odstep-4);
+  flex-wrap: wrap;
+}
+
+.baner-wymagane-logowanie {
+  background-color: rgba(29, 78, 216, 0.06);
+  border: 1px solid rgba(29, 78, 216, 0.28);
+}
+
+.baner-zalogowany {
+  background-color: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.baner-auth-tekst {
+  flex: 1 1 280px;
+}
+
+.baner-auth-tekst strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--kolor-tekst);
+}
+
+.baner-zalogowany .baner-auth-tekst strong {
+  color: var(--kolor-wzrost-tekst);
+}
+
+.baner-auth-tekst p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.baner-auth-akcje {
+  display: flex;
+  gap: var(--odstep-2);
+  flex-wrap: wrap;
+}
+
+/* Styl nieaktywnego przycisku wysyłki przed zalogowaniem */
+.przycisk:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Komunikat informacyjny (np. wybudzanie serwera na Render) */
+.alert-komunikat-info {
+  background-color: rgba(29, 78, 216, 0.08);
+  border: 1px solid rgba(29, 78, 216, 0.28);
+  color: var(--kolor-link);
+}
+
+/* Pole hasła z przyciskiem Pokaż / Ukryj */
+.pole-haslo-kontener {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pole-haslo-kontener .pole-tekstowe {
+  width: 100%;
+  padding-right: 76px;
+}
+
+.przycisk-pokaz-haslo {
+  position: absolute;
+  right: 8px;
+  background-color: transparent;
+  border: 1px solid var(--kolor-obramowanie);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--kolor-tekst);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.przycisk-pokaz-haslo:hover {
+  border-color: var(--kolor-glowny);
+  color: var(--kolor-glowny);
+}
+
+.przycisk-pokaz-haslo:focus-visible {
+  outline: var(--obrys-fokus);
+}
+
+/* Wskaźnik siły hasła na stronie rejestracji */
+.pasek-sily-hasla {
+  width: 100%;
+  height: 6px;
+  background-color: var(--kolor-obramowanie);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.pasek-sily-wypelnienie {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.sila-slaba { background-color: var(--kolor-spadek); }
+.sila-srednia { background-color: #d97706; }
+.sila-dobra { background-color: var(--kolor-akcent); }
+.sila-silna { background-color: var(--kolor-wzrost); }
+
+.auth-stopka-link {
+  margin-top: var(--odstep-4);
+  padding-top: var(--odstep-3);
+  border-top: 1px solid var(--kolor-obramowanie);
+  font-size: 0.92rem;
+}
+
+.auth-notatka-render {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .akcje-naglowka {
+    gap: 6px;
+  }
+
+  .uzytkownik-badge {
+    max-width: 120px;
+    font-size: 0.8rem;
+  }
+
+  .baner-wymagane-logowanie,
+  .baner-zalogowany {
+    padding: var(--odstep-3);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .baner-auth-akcje {
+    flex-direction: column;
+  }
+
+  .baner-auth-akcje .przycisk {
+    width: 100%;
   }
 }
