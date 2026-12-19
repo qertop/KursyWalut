@@ -8,15 +8,19 @@
  *   DATABASE_URL   - adres bazy PostgreSQL (na Render: Internal Database URL)
  *   SESSION_SECRET - losowy sekret do podpisywania ciasteczka sesji
  *   PORT           - port HTTP (Render ustawia go automatycznie)
+ *   CRON_TOKEN     - sekret, którym GitHub Actions uruchamia sprawdzanie alertów
+ *   BREVO_API_KEY, MAIL_NADAWCA - wysyłka e-maili (patrz powiadomienia.js)
  */
 
 const path = require("path");
 const fs = require("fs");
+const crypto = require("crypto");
 const express = require("express");
 const session = require("express-session");
 const PgSession = require("connect-pg-simple")(session);
 const { Pool } = require("pg");
 const bcrypt = require("bcryptjs");
+const { sprawdzAlerty } = require("./powiadomienia");
 
 const PORT = process.env.PORT || 3000;
 const PRODUKCJA = process.env.NODE_ENV === "production";
@@ -61,16 +65,6 @@ app.use(session({
 const WZOR_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Sprawdza polski numer komórkowy (9 cyfr, opcjonalnie +48, spacje i myślniki dozwolone).
- * @param {string} telefon - numer z formularza
- * @returns {boolean} true, jeśli numer jest poprawny
- */
-function czyPoprawnyTelefon(telefon) {
-  const cyfry = String(telefon || "").replace(/[\s-]/g, "");
-  return /^(\+48)?\d{9}$/.test(cyfry);
-}
-
-/**
  * Sprawdza siłę hasła: minimum 8 znaków, wielka litera i cyfra.
  * @param {string} haslo - hasło z formularza
  * @returns {boolean} true, jeśli hasło spełnia wymagania
@@ -92,10 +86,10 @@ function normalizujEmail(email) {
 /**
  * Zamienia wiersz z tabeli uzytkownicy na obiekt zwracany przez API.
  * @param {Object} wiersz - rekord z bazy
- * @returns {Object} { imieNazwisko, email, telefon }
+ * @returns {Object} { imieNazwisko, email }
  */
 function doJsonUzytkownika(wiersz) {
-  return { imieNazwisko: wiersz.imie_nazwisko, email: wiersz.email, telefon: wiersz.telefon };
+  return { imieNazwisko: wiersz.imie_nazwisko, email: wiersz.email };
 }
 
 /**
@@ -132,13 +126,12 @@ function wymagajLogowania(req, res, next) {
 
 /**
  * POST /api/register - zakłada konto i od razu loguje użytkownika.
- * Body: { imieNazwisko, email, telefon, haslo }
+ * Body: { imieNazwisko, email, haslo }
  */
 app.post("/api/register", async function (req, res, next) {
   try {
     const imieNazwisko = String(req.body.imieNazwisko || "").trim();
     const email = normalizujEmail(req.body.email);
-    const telefon = String(req.body.telefon || "").trim();
     const haslo = req.body.haslo;
 
     if (imieNazwisko.length < 3 || imieNazwisko.length > 100) {
@@ -147,18 +140,15 @@ app.post("/api/register", async function (req, res, next) {
     if (!WZOR_EMAIL.test(email) || email.length > 254) {
       return res.status(400).json({ blad: "Podaj poprawny adres e-mail." });
     }
-    if (!czyPoprawnyTelefon(telefon)) {
-      return res.status(400).json({ blad: "Podaj poprawny 9-cyfrowy numer telefonu komórkowego." });
-    }
     if (!czySilneHaslo(haslo)) {
       return res.status(400).json({ blad: "Hasło musi mieć 8-72 znaki, wielką literę i cyfrę." });
     }
 
     const hash = await bcrypt.hash(haslo, 10);
     const wynik = await pula.query(
-      "INSERT INTO uzytkownicy (imie_nazwisko, email, telefon, haslo_hash) VALUES ($1, $2, $3, $4) " +
+      "INSERT INTO uzytkownicy (imie_nazwisko, email, haslo_hash) VALUES ($1, $2, $3) " +
       "ON CONFLICT (email) DO NOTHING RETURNING *",
-      [imieNazwisko, email, telefon, hash]
+      [imieNazwisko, email, hash]
     );
 
     if (wynik.rowCount === 0) {
@@ -219,13 +209,13 @@ const DOZWOLONE_ALERTU = {
   waluta: ["EUR", "USD", "GBP", "CHF", "JPY", "AUD"],
   rodzajKursu: ["sredni", "kupno", "sprzedaz"],
   kierunek: ["powyzej", "ponizej"],
-  kanal: ["email", "sms", "oba"],
   czestotliwosc: ["natychmiast", "raz-dziennie", "jednorazowo"]
 };
 
 /**
  * POST /api/alerty - zapisuje alert kursowy zalogowanego użytkownika.
- * Body: { waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, kanal, czestotliwosc, uwagi, zgodaMarketing }
+ * Body: { waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, czestotliwosc, uwagi, zgodaMarketing }
+ * Powiadomienia są wyłącznie e-mailowe, więc kolumna kanal zawsze ma wartość "email".
  */
 app.post("/api/alerty", wymagajLogowania, async function (req, res, next) {
   try {
@@ -250,9 +240,42 @@ app.post("/api/alerty", wymagajLogowania, async function (req, res, next) {
       "INSERT INTO alerty (uzytkownik_id, waluta, rodzaj_kursu, kierunek, prog, kwota, data_waznosci, " +
       "kanal, czestotliwosc, uwagi, zgoda_marketing) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id",
       [req.session.uzytkownikId, b.waluta, b.rodzajKursu, b.kierunek, prog, kwota, dataWaznosci,
-        b.kanal, b.czestotliwosc, uwagi, Boolean(b.zgodaMarketing)]
+        "email", b.czestotliwosc, uwagi, Boolean(b.zgodaMarketing)]
     );
     res.status(201).json({ id: wynik.rows[0].id });
+  } catch (blad) {
+    next(blad);
+  }
+});
+
+/**
+ * Sprawdza nagłówek "Authorization: Bearer <CRON_TOKEN>" w stałym czasie (bez zdradzania tokenu przez pomiar czasu).
+ * @param {Object} req - żądanie Express
+ * @returns {boolean} true, gdy token jest poprawny
+ */
+function czyPoprawnyTokenCron(req) {
+  const oczekiwany = process.env.CRON_TOKEN;
+  const naglowek = String(req.get("authorization") || "");
+  if (!oczekiwany || !naglowek.startsWith("Bearer ")) {
+    return false;
+  }
+  const a = crypto.createHash("sha256").update(naglowek.slice(7)).digest();
+  const b = crypto.createHash("sha256").update(oczekiwany).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+/**
+ * POST /api/cron/sprawdz-alerty - sprawdza alerty i wysyła e-maile.
+ * Wywoływany raz dziennie przez GitHub Actions (.github/workflows/alerty.yml).
+ */
+app.post("/api/cron/sprawdz-alerty", async function (req, res, next) {
+  if (!czyPoprawnyTokenCron(req)) {
+    return res.status(401).json({ blad: "Brak uprawnień." });
+  }
+  try {
+    const podsumowanie = await sprawdzAlerty(pula);
+    console.log("Sprawdzanie alertów:", podsumowanie);
+    res.json(podsumowanie);
   } catch (blad) {
     next(blad);
   }

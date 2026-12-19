@@ -1,0 +1,31 @@
+# Codzienne sprawdzanie alertów kursowych.
+# Darmowy serwer na Render usypia się po 15 minutach, więc sam nie wystartuje o stałej porze.
+# Ten workflow w dni robocze, po publikacji tabeli A NBP (ok. 12:00), wywołuje endpoint
+# /api/cron/sprawdz-alerty. Pierwsze żądanie budzi serwer, dlatego są ponowienia i długi limit czasu.
+#
+# Wymagane sekrety repozytorium (Settings > Secrets and variables > Actions):
+#   APP_URL    - adres strony na Render, np. https://kursywalut.onrender.com
+#   CRON_TOKEN - ten sam losowy ciąg, który ustawiono w zmiennej CRON_TOKEN na Render
+name: Sprawdzanie alertów kursowych
+
+on:
+  schedule:
+    # 11:30 UTC = 12:30 czasu polskiego zimą (13:30 latem), poniedziałek-piątek
+    - cron: "30 11 * * 1-5"
+  # Ręczne uruchomienie z zakładki Actions (np. do testu)
+  workflow_dispatch:
+
+jobs:
+  sprawdz-alerty:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wywołanie endpointu sprawdzającego alerty
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_TOKEN: ${{ secrets.CRON_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --max-time 120 --retry 3 --retry-all-errors --retry-delay 30 \
+            -X POST \
+            -H "Authorization: Bearer $CRON_TOKEN" \
+            "$APP_URL/api/cron/sprawdz-alerty"

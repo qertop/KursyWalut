@@ -177,8 +177,9 @@ function przelicz() {
     return;
   }
 
-  const wynik = kwota * kursZ / kursNa;
-  const przelicznik = kursZ / kursNa;
+  // Ta sama waluta po obu stronach: nic nie wymieniamy, kwota zostaje bez zmian
+  const przelicznik = z === na ? 1 : kursZ / kursNa;
+  const wynik = kwota * przelicznik;
   const dataKursu = (notowanieZ || notowanieNa) ? (notowanieZ || notowanieNa).data : data;
 
   let opis = "Zastosowany przelicznik: 1 " + z + " = " + formatujPrzelicznik(przelicznik) + " " + na;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formularz powiadomień i alertów kursowych NBP – po zalogowaniu skonfiguruj powiadomienia e-mail lub SMS po osiągnięciu docelowego progu kursu waluty.">
+  <meta name="description" content="Formularz powiadomień i alertów kursowych NBP – po zalogowaniu skonfiguruj powiadomienia e-mail po osiągnięciu docelowego progu kursu waluty.">
   <title>Konfigurator Alertu Kursowego NBP – Powiadomienia | KursyWalut</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -42,7 +42,7 @@
     <div class="kontener pasek-info-kontener">
       <span class="status-kropka" aria-hidden="true"></span>
       <p class="status-tekst">
-        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>18 grudnia 2026 r.</strong>
       </p>
     </div>
   </div>
@@ -64,7 +64,7 @@
         <span class="nadtytul">Automatyczne powiadomienia rynkowe</span>
         <h1 class="tytul-podstrony">Konfigurator alertu kursowego i powiadomień</h1>
         <p class="podstrona-opis">
-          Ustaw powiadomienie o zmianie kursu jednej z 6 podstawowych walut. Dane kontaktowe (e-mail i numer telefonu) pobierane są automatycznie z Twojego konta — zatwierdzenie alertu wymaga zalogowania.
+          Ustaw powiadomienie o zmianie kursu jednej z 6 podstawowych walut. Powiadomienia trafiają na adres e-mail zapisany w Twoim koncie — zatwierdzenie alertu wymaga zalogowania.
         </p>
       </header>
 
@@ -93,7 +93,7 @@
           <div id="alert-baner-zalogowany" class="baner-zalogowany" role="status" aria-live="polite" hidden>
             <div class="baner-auth-tekst">
               <strong>Zalogowano jako: <span id="alert-zalogowany-uzytkownik">—</span></strong>
-              <p>Powiadomienia zostaną wysłane na dane kontaktowe zapisane w Twoim koncie (<span id="alert-zalogowany-kontakt">—</span>).</p>
+              <p>Powiadomienia zostaną wysłane na adres e-mail zapisany w Twoim koncie (<span id="alert-zalogowany-kontakt">—</span>).</p>
             </div>
           </div>
 
@@ -111,12 +111,12 @@
                   <label for="alert-waluta" class="etykieta-pola">Monitorowana waluta <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
                   <select id="alert-waluta" name="waluta" class="pole-wyboru" required>
                     <option value="" disabled selected>-- Wybierz walutę --</option>
-                    <option value="EUR">EUR - Euro (kurs akt.: 4.4673 zł)</option>
-                    <option value="USD">USD - Dolar amerykański (kurs akt.: 4.0754 zł)</option>
-                    <option value="GBP">GBP - Funt szterling (kurs akt.: 5.3497 zł)</option>
-                    <option value="CHF">CHF - Frank szwajcarski (kurs akt.: 4.8775 zł)</option>
-                    <option value="JPY">JPY - Jen japoński (kurs akt.: 0.025549 zł)</option>
-                    <option value="AUD">AUD - Dolar australijski (kurs akt.: 2.7202 zł)</option>
+                    <option value="EUR">EUR - Euro (kurs akt.: 4.4470 zł)</option>
+                    <option value="USD">USD - Dolar amerykański (kurs akt.: 4.1458 zł)</option>
+                    <option value="GBP">GBP - Funt szterling (kurs akt.: 5.3045 zł)</option>
+                    <option value="CHF">CHF - Frank szwajcarski (kurs akt.: 4.7825 zł)</option>
+                    <option value="JPY">JPY - Jen japoński (kurs akt.: 0.025673 zł)</option>
+                    <option value="AUD">AUD - Dolar australijski (kurs akt.: 2.6819 zł)</option>
                   </select>
                 </div>
 
@@ -130,11 +130,17 @@
                 </div>
 
                 <div class="grupa-pol">
-                  <label for="alert-kierunek" class="etykieta-pola">Warunek aktywacji <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                  <select id="alert-kierunek" name="kierunek" class="pole-wyboru" required>
-                    <option value="powyzej" selected>Kurs wzrośnie powyżej (&ge;)</option>
-                    <option value="ponizej">Kurs spadnie poniżej (&le;)</option>
-                  </select>
+                  <span class="etykieta-pola" id="etykieta-kierunek">Warunek aktywacji <span class="znak-wymagane" aria-hidden="true">*</span>:</span>
+                  <div class="opcje-wyboru-radio" role="radiogroup" aria-labelledby="etykieta-kierunek">
+                    <label class="opcja-radio-kontener">
+                      <input type="radio" name="kierunek" value="powyzej" checked>
+                      <span class="radio-tekst">Kurs wzrośnie powyżej (&ge;)</span>
+                    </label>
+                    <label class="opcja-radio-kontener">
+                      <input type="radio" name="kierunek" value="ponizej">
+                      <span class="radio-tekst">Kurs spadnie poniżej (&le;)</span>
+                    </label>
+                  </div>
                 </div>
               </div>
 
@@ -159,34 +165,15 @@
               </div>
             </fieldset>
 
-            <!-- GRUPA 2: Kanał dostarczenia, częstotliwość, notatki i zgody -->
+            <!-- GRUPA 2: Częstotliwość, notatki i zgody (powiadomienia wyłącznie e-mailem) -->
             <fieldset class="grupa-formularza">
-              <legend class="legenda-formularza">2. Kanał dostarczenia, konfiguracja i zgody</legend>
-
-              <div class="grupa-pol">
-                <span class="etykieta-pola">Preferowany kanał dostarczenia <span class="znak-wymagane" aria-hidden="true">*</span>:</span>
-                <div class="opcje-wyboru-radio" role="radiogroup" aria-label="Wybierz kanał powiadomienia">
-                  <label class="opcja-radio-kontener">
-                    <input type="radio" name="kanal" value="email" checked>
-                    <span class="radio-tekst">Tylko E-mail (z konta)</span>
-                  </label>
-                  <label class="opcja-radio-kontener">
-                    <input type="radio" name="kanal" value="sms">
-                    <span class="radio-tekst">Tylko SMS (z konta)</span>
-                  </label>
-                  <label class="opcja-radio-kontener">
-                    <input type="radio" name="kanal" value="oba">
-                    <span class="radio-tekst">E-mail oraz SMS</span>
-                  </label>
-                </div>
-              </div>
+              <legend class="legenda-formularza">2. Konfiguracja powiadomień i zgody</legend>
 
               <div class="siatka-pol-dwa-wiersze">
                 <div class="grupa-pol">
-                  <label for="alert-czestotliwosc" class="etykieta-pola">Częstotliwość sprawdzania tabeli:</label>
+                  <label for="alert-czestotliwosc" class="etykieta-pola">Częstotliwość powiadomień:</label>
                   <select id="alert-czestotliwosc" name="czestotliwosc" class="pole-wyboru">
-                    <option value="natychmiast" selected>Natychmiast po publikacji tabeli NBP (ok. 12:00)</option>
-                    <option value="raz-dziennie">Raport dzienny zbiorczy (o godz. 17:00)</option>
+                    <option value="natychmiast" selected>Codziennie po publikacji tabeli NBP (ok. 12:30), gdy warunek jest spełniony</option>
                     <option value="jednorazowo">Alert jednorazowy (wyłącz po pierwszym spełnieniu)</option>
                   </select>
                 </div>
@@ -203,7 +190,7 @@
                 <label class="opcja-checkbox-kontener">
                   <input type="checkbox" id="alert-zgoda-regulamin" name="zgodaRegulamin" required>
                   <span class="checkbox-tekst">
-                    Potwierdzam aktywację alertu kursowego i wyrażam zgodę na wysyłkę powiadomień na dane kontaktowe z mojego konta <span class="znak-wymagane" aria-hidden="true">*</span>
+                    Potwierdzam aktywację alertu kursowego i wyrażam zgodę na wysyłkę powiadomień na adres e-mail z mojego konta <span class="znak-wymagane" aria-hidden="true">*</span>
                   </span>
                 </label>
 
@@ -244,7 +231,7 @@
                 <strong id="podsumowanie-osoba" class="wartosc-podsumowania">-</strong>
               </div>
               <div class="pozycja-podsumowania">
-                <span class="etykieta-podsumowania">Kanał dostarczenia:</span>
+                <span class="etykieta-podsumowania">Powiadomienia na e-mail:</span>
                 <strong id="podsumowanie-kontakt" class="wartosc-podsumowania">-</strong>
               </div>
               <div class="pozycja-podsumowania">
@@ -280,7 +267,7 @@
             <ol class="lista-krokow-alertu">
               <li>
                 <strong>1. Logowanie do konta</strong>
-                <p>Załóż konto lub zaloguj się, aby bezpiecznie powiązać alerty ze swoim adresem e-mail i numerem telefonu.</p>
+                <p>Załóż konto lub zaloguj się, aby bezpiecznie powiązać alerty ze swoim adresem e-mail.</p>
               </li>
               <li>
                 <strong>2. Konfiguracja progu NBP</strong>
@@ -288,7 +275,7 @@
               </li>
               <li>
                 <strong>3. Powiadomienie po publikacji</strong>
-                <p>Po spełnieniu warunku w dniu roboczym otrzymasz wiadomość e-mail lub SMS wybranym kanałem.</p>
+                <p>Po spełnieniu warunku w dniu roboczym otrzymasz wiadomość e-mail na adres z konta.</p>
               </li>
             </ol>
           </div>
@@ -297,7 +284,7 @@
             <h4 class="pomoc-podtytul">Najczęściej zadawane pytania (FAQ)</h4>
             <div class="faq-element">
               <strong>Dlaczego muszę się zalogować?</strong>
-              <p>System kont chroni formularz przed nadużyciami i sprawia, że e-mail oraz telefon podajesz tylko raz przy rejestracji.</p>
+              <p>System kont chroni formularz przed nadużyciami i sprawia, że adres e-mail podajesz tylko raz przy rejestracji.</p>
             </div>
             <div class="faq-element">
               <strong>Kiedy publikowane są kursy walut?</strong>
@@ -357,6 +344,7 @@
 
   <!-- Dołączenie skryptu wspólnego (motyw i sesja) oraz logiki formularza -->
   <script src="js/common.js"></script>
+  <script src="js/data.js"></script>
   <script src="js/formularz.js"></script>
 </body>
 </html>

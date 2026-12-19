@@ -75,6 +75,23 @@
   display: none !important;
 }
 
+/* Elementy siatek mogą się zwężać poniżej szerokości treści (bez poziomego przewijania na telefonach) */
+.panel-kalkulator,
+.panel-wykres,
+.panel-karta-zaawansowana,
+.panel-formularza-glowny,
+.panel-boczny-pomoc,
+.grupa-pol,
+fieldset {
+  min-width: 0;
+}
+
+select,
+input,
+textarea {
+  max-width: 100%;
+}
+
 html {
   font-family: var(--font);
   font-size: 16px;
@@ -1856,8 +1873,8 @@ img {
 /* Kontrolki Radio i Checkbox */
 .opcje-wyboru-radio {
   display: flex;
-  gap: var(--odstep-3);
-  height: var(--wysokosc-pola);
+  gap: var(--odstep-1) var(--odstep-3);
+  min-height: var(--wysokosc-pola);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -2822,6 +2839,11 @@ img {
     padding: var(--odstep-3);
     flex-direction: column;
     align-items: stretch;
+  }
+
+  /* W układzie kolumnowym flex-basis działałby jak wysokość, więc wyłączamy go */
+  .baner-auth-tekst {
+    flex-basis: auto;
   }
 
   .baner-auth-akcje {

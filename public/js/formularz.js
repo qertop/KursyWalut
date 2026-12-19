@@ -6,18 +6,68 @@
  * Realizuje walidację HTML5 + 3 dodatkowe warunki w JavaScript:
  *   1. Wymagane aktywne konto (zalogowanie) do zatwierdzenia alertu.
  *   2. Data ważności musi być w przyszłości i przypadać w dzień roboczy NBP (pon–pt).
- *   3. Logiczna weryfikacja progu kursowego względem aktualnego kursu rynkowego NBP.
+ *   3. Logiczna weryfikacja progu kursowego względem ostatniego kursu NBP z js/data.js
+ *      (warunek „powyżej” wymaga progu wyższego od kursu, „poniżej” – niższego).
+ * Powiadomienia wysyłane są wyłącznie e-mailem na adres z konta.
  */
 
-// Aktualne kursy referencyjne NBP (6 podstawowych walut, stan na 27.11.2026)
-const KURSY_REFERENCYJNE = {
-  EUR: 4.4673,
-  USD: 4.0754,
-  GBP: 5.3497,
-  CHF: 4.8775,
-  JPY: 0.025549,
-  AUD: 2.7202
-};
+/**
+ * Zwraca ostatni dostępny kurs waluty danego rodzaju z js/data.js.
+ * @param {string} waluta - kod waluty, np. "EUR"
+ * @param {string} rodzaj - "sredni", "kupno" albo "sprzedaz"
+ * @returns {number|null} kurs w PLN albo null, gdy brak danych
+ */
+function kursReferencyjny(waluta, rodzaj) {
+  if (typeof znajdzKurs !== "function" || typeof ostatniaData !== "function") {
+    return null;
+  }
+  return znajdzKurs(waluta, ostatniaData(), rodzaj);
+}
+
+/**
+ * Zamienia obiekt Date na tekst "RRRR-MM-DD" w czasie lokalnym przeglądarki.
+ * @param {Date} data - data do sformatowania
+ * @returns {string} np. "2026-12-19"
+ */
+function dataNaTekst(data) {
+  const mm = String(data.getMonth() + 1).padStart(2, "0");
+  const dd = String(data.getDate()).padStart(2, "0");
+  return data.getFullYear() + "-" + mm + "-" + dd;
+}
+
+/**
+ * Wpisuje do listy walut aktualny kurs średni z js/data.js (np. „EUR - Euro (kurs akt.: 4.4470 zł)”),
+ * żeby etykiety nie wymagały ręcznej zmiany po aktualizacji danych.
+ */
+function odswiezEtykietyWalut() {
+  document.querySelectorAll("#alert-waluta option[value]").forEach(function (opcja) {
+    const kurs = kursReferencyjny(opcja.value, "sredni");
+    if (opcja.value && kurs) {
+      opcja.textContent = opcja.textContent.replace(/\(kurs akt\.: [^)]*\)/, "(kurs akt.: " + formatujProgKursu(kurs) + " zł)");
+    }
+  });
+}
+
+/**
+ * Ustawia zakres pola „Ważność alertu do”: od dziś do roku naprzód,
+ * a domyślnie pierwszy dzień roboczy za 30 dni.
+ */
+function ustawZakresDatyWaznosci() {
+  const pole = document.getElementById("alert-data-waznosci");
+  if (!pole) {
+    return;
+  }
+  const dzis = new Date();
+  const zaRok = new Date(dzis.getFullYear() + 1, dzis.getMonth(), dzis.getDate());
+  const domyslna = new Date(dzis.getFullYear(), dzis.getMonth(), dzis.getDate() + 30);
+  while (!czyDzienRoboczy(dataNaTekst(domyslna))) {
+    domyslna.setDate(domyslna.getDate() + 1);
+  }
+  pole.min = dataNaTekst(dzis);
+  pole.max = dataNaTekst(zaRok);
+  pole.value = dataNaTekst(domyslna);
+  pole.defaultValue = pole.value;
+}
 
 /**
  * Sprawdza, czy podana data przypada w dzień roboczy (poniedziałek–piątek).
@@ -71,15 +121,36 @@ function ukryjBlad() {
   kontener.textContent = "";
 }
 
+// Konto zastępcze dla strony otwartej z dysku (file://), gdzie nie ma serwera do logowania.
+// Dzięki niemu formularz (walidacja i podsumowanie) działa także lokalnie, bez zapisu alertu.
+const KONTO_LOKALNE = {
+  imieNazwisko: "Tryb lokalny (bez serwera)",
+  email: "brak – w trybie lokalnym alert nie jest wysyłany",
+  lokalne: true
+};
+
 /**
- * Zwraca bieżącego zalogowanego użytkownika (z window.KursyAuth) albo null.
- * @returns {Object|null} { imieNazwisko, email, telefon } albo null
+ * Sprawdza, czy strona została otwarta bezpośrednio z pliku, bez serwera.
+ * @returns {boolean} true dla adresu file://
+ */
+function czyTrybLokalny() {
+  return window.location.protocol === "file:";
+}
+
+/**
+ * Zwraca bieżącego zalogowanego użytkownika (z window.KursyAuth),
+ * w trybie lokalnym konto zastępcze, a w pozostałych przypadkach null.
+ * @returns {Object|null} { imieNazwisko, email } albo null
  */
 function pobierzAktywneKonto() {
+  let uzytkownik = null;
   if (window.KursyAuth && typeof window.KursyAuth.pobierzUzytkownika === "function") {
-    return window.KursyAuth.pobierzUzytkownika();
+    uzytkownik = window.KursyAuth.pobierzUzytkownika();
   }
-  return null;
+  if (!uzytkownik && czyTrybLokalny()) {
+    return KONTO_LOKALNE;
+  }
+  return uzytkownik;
 }
 
 /**
@@ -93,16 +164,26 @@ function zaktualizujWidokDostepu(uzytkownik) {
   const poleKontakt = document.getElementById("alert-zalogowany-kontakt");
   const przyciskWyslij = document.getElementById("przycisk-wyslij-alert");
 
-  if (uzytkownik) {
+  if (uzytkownik && uzytkownik.lokalne) {
+    // Strona z dysku: zostaje baner gościa z wyjaśnieniem, ale wysyłka jest odblokowana
+    if (banerGosc) {
+      banerGosc.removeAttribute("hidden");
+      const opis = banerGosc.querySelector(".baner-auth-tekst p");
+      if (opis) {
+        opis.textContent = "Strona jest otwarta z dysku, bez serwera, więc logowanie jest niedostępne. Formularz możesz przetestować w trybie lokalnym: walidacja i podsumowanie działają, ale alert nie zostanie zapisany.";
+      }
+    }
+    if (banerZalogowany) { banerZalogowany.setAttribute("hidden", "true"); }
+    if (przyciskWyslij) {
+      przyciskWyslij.disabled = false;
+      przyciskWyslij.textContent = "Aktywuj alert kursowy (tryb lokalny)";
+      przyciskWyslij.removeAttribute("title");
+    }
+  } else if (uzytkownik) {
     if (banerGosc) { banerGosc.setAttribute("hidden", "true"); }
     if (banerZalogowany) { banerZalogowany.removeAttribute("hidden"); }
     if (poleNazwa) { poleNazwa.textContent = uzytkownik.imieNazwisko; }
-    if (poleKontakt) {
-      const daneKontaktowe = uzytkownik.telefon
-        ? uzytkownik.email + ", tel. " + uzytkownik.telefon
-        : uzytkownik.email;
-      poleKontakt.textContent = daneKontaktowe;
-    }
+    if (poleKontakt) { poleKontakt.textContent = uzytkownik.email; }
     if (przyciskWyslij) {
       przyciskWyslij.disabled = false;
       przyciskWyslij.textContent = "Aktywuj alert kursowy";
@@ -140,20 +221,14 @@ function walidujFormularzJS(form, uzytkownik) {
     return false;
   }
 
-  const kanal = form.querySelector('input[name="kanal"]:checked')?.value || "email";
   const dataWaznosci = document.getElementById("alert-data-waznosci")?.value || "";
   const waluta = document.getElementById("alert-waluta")?.value || "";
   const prog = parseFloat(document.getElementById("alert-prog")?.value || "0");
-  const kierunek = document.getElementById("alert-kierunek")?.value || "powyzej";
-
-  // Sprawdzenie, czy konto ma numer telefonu przy wyborze SMS
-  if ((kanal === "sms" || kanal === "oba") && !uzytkownik.telefon) {
-    pokazKomunikatFormularza("Na Twoim koncie nie zapisano numeru telefonu dla powiadomień SMS. Wybierz kanał „Tylko E-mail” lub uzupełnij telefon w profilu.", "blad");
-    return false;
-  }
+  const kierunek = form.querySelector('input[name="kierunek"]:checked')?.value || "powyzej";
+  const rodzajKursu = document.getElementById("alert-rodzaj-kursu")?.value || "sredni";
 
   // WARUNEK DODATKOWY 2: Weryfikacja daty (przyszłość + wyłącznie dni robocze NBP)
-  const dzis = new Date().toISOString().split("T")[0];
+  const dzis = dataNaTekst(new Date());
   if (dataWaznosci < dzis) {
     pokazKomunikatFormularza("Data ważności alertu nie może być datą z przeszłości.", "blad");
     document.getElementById("alert-data-waznosci")?.focus();
@@ -166,16 +241,23 @@ function walidujFormularzJS(form, uzytkownik) {
     return false;
   }
 
-  // WARUNEK DODATKOWY 3: Logiczna weryfikacja progu kursowego względem rynku NBP
-  if (waluta && KURSY_REFERENCYJNE[waluta]) {
-    const kursAktualny = KURSY_REFERENCYJNE[waluta];
-    if (kierunek === "powyzej" && prog <= kursAktualny * 0.7) {
-      pokazKomunikatFormularza(`Docelowy próg kursowy (${formatujProgKursu(prog)} zł) jest znacznie niższy od obecnego kursu rynkowego ${waluta} (${formatujProgKursu(kursAktualny)} zł) dla warunku „powyżej”. Sprawdź poprawność wprowadzonej wartości.`, "blad");
+  // WARUNEK DODATKOWY 3: Próg musi leżeć po właściwej stronie ostatniego kursu NBP
+  // (inaczej warunek byłby spełniony od razu) i nie dalej niż 30% od niego (literówka).
+  const kursAktualny = kursReferencyjny(waluta, rodzajKursu);
+  if (kursAktualny) {
+    const opisKursu = `ostatni kurs ${waluta} (${formatujProgKursu(kursAktualny)} zł)`;
+    if (kierunek === "powyzej" && prog <= kursAktualny) {
+      pokazKomunikatFormularza(`Próg ${formatujProgKursu(prog)} zł nie jest wyższy niż ${opisKursu}, więc warunek „wzrośnie powyżej” byłby spełniony od razu. Podaj wyższy próg lub wybierz „spadnie poniżej”.`, "blad");
       document.getElementById("alert-prog")?.focus();
       return false;
     }
-    if (kierunek === "ponizej" && prog >= kursAktualny * 1.3) {
-      pokazKomunikatFormularza(`Docelowy próg kursowy (${formatujProgKursu(prog)} zł) jest znacznie wyższy od obecnego kursu rynkowego ${waluta} (${formatujProgKursu(kursAktualny)} zł) dla warunku „poniżej”. Sprawdź poprawność wprowadzonej wartości.`, "blad");
+    if (kierunek === "ponizej" && prog >= kursAktualny) {
+      pokazKomunikatFormularza(`Próg ${formatujProgKursu(prog)} zł nie jest niższy niż ${opisKursu}, więc warunek „spadnie poniżej” byłby spełniony od razu. Podaj niższy próg lub wybierz „wzrośnie powyżej”.`, "blad");
+      document.getElementById("alert-prog")?.focus();
+      return false;
+    }
+    if (Math.abs(prog - kursAktualny) / kursAktualny > 0.3) {
+      pokazKomunikatFormularza(`Próg ${formatujProgKursu(prog)} zł różni się o ponad 30% od ${opisKursu}. Sprawdź, czy wartość jest poprawna.`, "blad");
       document.getElementById("alert-prog")?.focus();
       return false;
     }
@@ -193,11 +275,10 @@ function zbierzDaneAlertu(form) {
   return {
     waluta: document.getElementById("alert-waluta")?.value || "",
     rodzajKursu: document.getElementById("alert-rodzaj-kursu")?.value || "sredni",
-    kierunek: document.getElementById("alert-kierunek")?.value || "powyzej",
+    kierunek: form.querySelector('input[name="kierunek"]:checked')?.value || "powyzej",
     prog: parseFloat(document.getElementById("alert-prog")?.value || "0"),
     kwota: parseFloat(document.getElementById("alert-kwota")?.value || "0") || null,
     dataWaznosci: document.getElementById("alert-data-waznosci")?.value || "",
-    kanal: form.querySelector('input[name="kanal"]:checked')?.value || "email",
     czestotliwosc: document.getElementById("alert-czestotliwosc")?.value || "natychmiast",
     uwagi: document.getElementById("alert-uwagi")?.value.trim() || "",
     zgodaMarketing: Boolean(document.getElementById("alert-zgoda-marketing")?.checked)
@@ -212,12 +293,6 @@ function zbierzDaneAlertu(form) {
  * @param {Object} daneAlertu - dane z zbierzDaneAlertu()
  */
 function pokazPodsumowanieAlertu(form, uzytkownik, daneAlertu) {
-  const etykietyKanalu = {
-    email: `E-mail (${uzytkownik.email})`,
-    sms: `SMS (${uzytkownik.telefon || "z profilu"})`,
-    oba: `E-mail (${uzytkownik.email}) oraz SMS (${uzytkownik.telefon || "z profilu"})`
-  };
-
   const etykietyRodzaju = {
     sredni: "kurs średni NBP (Tabela A)",
     sprzedaz: "kurs sprzedaży (Tabela C)",
@@ -226,11 +301,18 @@ function pokazPodsumowanieAlertu(form, uzytkownik, daneAlertu) {
 
   const kierunekTekst = daneAlertu.kierunek === "powyzej" ? "Wzrost powyżej (≥)" : "Spadek poniżej (≤)";
 
+  const tytul = document.querySelector("#alert-podsumowanie .podsumowanie-tytul");
+  if (tytul) {
+    tytul.textContent = uzytkownik.lokalne
+      ? "Alert kursowy poprawny (tryb lokalny, bez zapisu na serwerze)"
+      : "Alert kursowy został pomyślnie zarejestrowany!";
+  }
+
   const poleOsoba = document.getElementById("podsumowanie-osoba");
   if (poleOsoba) { poleOsoba.textContent = uzytkownik.imieNazwisko; }
 
   const poleKontakt = document.getElementById("podsumowanie-kontakt");
-  if (poleKontakt) { poleKontakt.textContent = etykietyKanalu[daneAlertu.kanal] || uzytkownik.email; }
+  if (poleKontakt) { poleKontakt.textContent = uzytkownik.email; }
 
   const poleWaluta = document.getElementById("podsumowanie-waluta");
   if (poleWaluta) { poleWaluta.textContent = `${daneAlertu.waluta} / PLN (${etykietyRodzaju[daneAlertu.rodzajKursu] || daneAlertu.rodzajKursu})`; }
@@ -294,8 +376,8 @@ async function obsluzWyslanieAlertu(zdarzenie) {
   const daneAlertu = zbierzDaneAlertu(form);
   const przycisk = document.getElementById("przycisk-wyslij-alert");
 
-  // Jeśli strona działa na serwerze Express/Render, próbujemy zapisać alert przez /api/alerty
-  if (window.location.protocol !== "file:") {
+  // Jeśli strona działa na serwerze Express/Render, zapisujemy alert przez /api/alerty
+  if (!czyTrybLokalny()) {
     if (przycisk) { przycisk.disabled = true; }
     pokazKomunikatFormularza("Zapisywanie alertu na serwerze…", "info");
 
@@ -347,10 +429,13 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
+  ustawZakresDatyWaznosci();
+  odswiezEtykietyWalut();
+
   // Ustawienie początkowego stanu dostępu oraz reakcja na zmianę sesji z common.js
   zaktualizujWidokDostepu(pobierzAktywneKonto());
   document.addEventListener("kursywalut:zmianaSesji", function (zdarzenie) {
-    zaktualizujWidokDostepu(zdarzenie.detail);
+    zaktualizujWidokDostepu(zdarzenie.detail || pobierzAktywneKonto());
   });
 
   form.addEventListener("submit", obsluzWyslanieAlertu);
@@ -367,10 +452,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputProg = document.getElementById("alert-prog");
   if (selectWaluta && inputProg) {
     selectWaluta.addEventListener("change", function () {
-      const kod = selectWaluta.value;
-      if (kod && KURSY_REFERENCYJNE[kod]) {
-        const sugerowany = formatujProgKursu(KURSY_REFERENCYJNE[kod] * 1.01);
-        inputProg.placeholder = "np. " + sugerowany;
+      const kurs = kursReferencyjny(selectWaluta.value, "sredni");
+      if (kurs) {
+        inputProg.placeholder = "np. " + formatujProgKursu(kurs * 1.01);
       }
     });
   }

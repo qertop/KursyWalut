@@ -58,7 +58,7 @@ function przelaczMotyw() {
 /**
  * Normalizuje obiekt użytkownika zwracany przez backend (obsługuje polskie i angielskie nazwy pól).
  * @param {Object|null} dane - obiekt użytkownika z API lub sessionStorage
- * @returns {Object|null} ujednolicony obiekt { imieNazwisko, email, telefon } albo null
+ * @returns {Object|null} ujednolicony obiekt { imieNazwisko, email } albo null
  */
 function normalizujUzytkownika(dane) {
   if (!dane || typeof dane !== "object") {
@@ -70,8 +70,7 @@ function normalizujUzytkownika(dane) {
   }
   return {
     imieNazwisko: zrodlo.imieNazwisko || zrodlo.imie_nazwisko || zrodlo.name || zrodlo.email,
-    email: String(zrodlo.email),
-    telefon: zrodlo.telefon || zrodlo.phone || ""
+    email: String(zrodlo.email)
   };
 }
 

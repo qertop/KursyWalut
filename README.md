@@ -12,10 +12,10 @@ Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *I
 ## Funkcje aplikacji
 
 - **Kalkulator walut** (`public/index.html`) – przeliczanie kwot między 6 podstawowymi walutami (EUR, USD, GBP, CHF, JPY, AUD) i PLN po kursie średnim NBP (Tabela A) lub w trybie wymiany kantorowej (kurs kupna/sprzedaży z Tabeli C) z wybranego dnia oraz dynamiczny mini-wykres trendu.
-- **Tabela kursów** (`public/dane.html`) – dynamicznie generowana tabela z 246 notowaniami historycznymi NBP (6 walut × 41 dni sesyjnych), filtrowanie po walucie, zakresie dat i wyszukiwarce tekstowej, szybkie kategorie, sortowanie po wszystkich 8 kolumnach oraz paginacja.
+- **Tabela kursów** (`public/dane.html`) – dynamicznie generowana tabela z 336 notowaniami historycznymi NBP (6 walut × 56 dni sesyjnych), filtrowanie po walucie, zakresie dat i wyszukiwarce tekstowej, szybkie kategorie, sortowanie po wszystkich 8 kolumnach oraz paginacja.
 - **Panel analizy i wykresów** (`public/analiza.html`) – 5 dynamicznie wyliczanych wskaźników statystycznych (Min, Max, Średnia, Zmiana, Rozstęp), wykres Chart.js (liniowy, obszarowy, słupkowy) dla 4 horyzontów czasowych, ranking TOP 3 wzrostów i spadków oraz porównywarka dwóch walut.
-- **System kont (Logowanie i Rejestracja)** (`public/logowanie.html`, `public/rejestracja.html`) – zakładanie konta z danymi kontaktowymi (imię i nazwisko, e-mail, telefon, silne hasło ze wskaźnikiem siły) oraz logowanie wysyłane przez `fetch` do `/api/register` i `/api/login` (Node + Express + PostgreSQL na Render).
-- **Formularz alertu kursowego** (`public/formularz.html`) – 11 kontrolek w 2 sekcjach `fieldset` (parametry walutowe + kanał dostarczenia i zgody), dostępny do zatwierdzenia wyłącznie po zalogowaniu; walidacja HTML5 + 3 reguły JS oraz dynamiczne podsumowanie zlecenia na stronie.
+- **System kont (Logowanie i Rejestracja)** (`public/logowanie.html`, `public/rejestracja.html`) – zakładanie konta z danymi kontaktowymi (imię i nazwisko, e-mail, silne hasło ze wskaźnikiem siły) oraz logowanie wysyłane przez `fetch` do `/api/register` i `/api/login` (Node + Express + PostgreSQL na Render).
+- **Formularz alertu kursowego** (`public/formularz.html`) – 11 kontrolek w 2 sekcjach `fieldset` (parametry walutowe + konfiguracja powiadomień e-mail i zgody), dostępny do zatwierdzenia wyłącznie po zalogowaniu; walidacja HTML5 + 3 reguły JS oraz dynamiczne podsumowanie zlecenia na stronie.
 - **Tryb jasny / ciemny** – przełącznik dostępny na każdej podstronie, zapamiętywany w `localStorage` i automatycznie dostosowujący kolory wykresów Chart.js.
 
 ## Podstrony (katalog `public/`)
@@ -27,7 +27,7 @@ Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *I
 | `public/analiza.html` | panel statystyczny, wykres główny Chart.js, ranking TOP 3, porównywarka |
 | `public/formularz.html` | konfigurator alertu kursowego (aktywacja wymaga zalogowania) |
 | `public/logowanie.html` | formularz logowania użytkownika (`POST /api/login`) |
-| `public/rejestracja.html` | formularz rejestracji konta z e-mailem i telefonem (`POST /api/register`) |
+| `public/rejestracja.html` | formularz rejestracji konta (imię i nazwisko, e-mail, hasło) (`POST /api/register`) |
 | `public/o-projekcie.html` | opis projektu, architektura, technologie i źródła danych |
 
 ## Uruchomienie i hosting
@@ -39,13 +39,14 @@ Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *I
       DATABASE_URL=postgres://uzytkownik:haslo@localhost:5432/kursywalut npm start
 
   Strona będzie pod `http://localhost:3000`. Tabele (`db/schema.sql`) tworzą się automatycznie przy starcie serwera.
-- **Render:** Web Service (`npm install` / `npm start`) połączony z bazą Render PostgreSQL. Zmienne środowiskowe: `DATABASE_URL` (Internal Database URL), `SESSION_SECRET` (losowy ciąg), `NODE_ENV=production`. Darmowy serwer przechodzi w stan uśpienia po 15 minutach bezczynności, więc pierwsze wejście może potrwać ok. 30 sekund.
+- **Render:** Web Service (`npm install` / `npm start`) połączony z bazą Render PostgreSQL. Zmienne środowiskowe: `DATABASE_URL` (Internal Database URL), `SESSION_SECRET` (losowy ciąg), `NODE_ENV=production`, a do alertów e-mail także `BREVO_API_KEY`, `MAIL_NADAWCA` i `CRON_TOKEN`.
+- **Alerty e-mail:** w dni robocze ok. 12:30 workflow GitHub Actions (`.github/workflows/alerty.yml`) wywołuje `POST /api/cron/sprawdz-alerty`. Serwer pobiera bieżące tabele A i C z API NBP, sprawdza aktywne alerty i wysyła e-maile przez API [Brevo](https://www.brevo.com/) (darmowy Render blokuje SMTP). Workflow potrzebuje sekretów repozytorium `APP_URL` i `CRON_TOKEN`. Darmowy serwer przechodzi w stan uśpienia po 15 minutach bezczynności, więc pierwsze wejście może potrwać ok. 30 sekund.
 
 ## Technologie i źródła
 
 - **Front-end:** HTML5 · CSS3 (Flexbox, Grid, Custom Properties, RWD) · czysty JavaScript (ES6+) · [Chart.js](https://www.chartjs.org/)
 - **Back-end i hosting:** Node.js · Express · PostgreSQL · Render
-- **Źródło danych:** [Oficjalne API NBP](https://api.nbp.pl/) – Tabela A (kursy średnie) oraz Tabela C (kursy kupna i sprzedaży), okres `2026-10-01` – `2026-11-27`.
+- **Źródło danych:** [Oficjalne API NBP](https://api.nbp.pl/) – Tabela A (kursy średnie) oraz Tabela C (kursy kupna i sprzedaży), okres `2026-10-01` – `2026-12-18`.
 - **Zasoby graficzne:** własne wektorowe pliki SVG (logo, ilustracja oraz flagi państw) w katalogu `public/img/`.
 
 ## Współpraca

@@ -42,7 +42,7 @@
     <div class="kontener pasek-info-kontener">
       <span class="status-kropka" aria-hidden="true"></span>
       <p class="status-tekst">
-        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>27 listopada 2026 r.</strong>
+        Oficjalne notowania Narodowego Banku Polskiego (Tabela A i C) | Ostatnia aktualizacja danych: <strong>18 grudnia 2026 r.</strong>
       </p>
     </div>
   </div>
@@ -125,7 +125,7 @@
               </div>
             </div>
             <p class="modul-opis">
-              Zbiór 246 historycznych notowań NBP (6 walut &times; 41 sesji, Tabela A i C). Wyposażona w zaawansowane filtry wielokryterialne (wyszukiwanie tekstowe, selektor waluty, zakres dat), szybki wybór, paginację oraz pełne sortowanie po każdej kolumnie.
+              Zbiór 336 historycznych notowań NBP (6 walut &times; 56 sesji, Tabela A i C). Wyposażona w zaawansowane filtry wielokryterialne (wyszukiwanie tekstowe, selektor waluty, zakres dat), szybki wybór, paginację oraz pełne sortowanie po każdej kolumnie.
             </p>
           </article>
 
@@ -149,7 +149,7 @@
               </div>
             </div>
             <p class="modul-opis">
-              Konfigurator powiadomień dostępny do zatwierdzenia po zalogowaniu (11 kontrolek w 2 sekcjach <code>fieldset</code>). Korzysta z danych kontaktowych konta, posiada walidację HTML5 + 3 reguły JS oraz dynamiczne podsumowanie.
+              Konfigurator powiadomień dostępny do zatwierdzenia po zalogowaniu (11 kontrolek w 2 sekcjach <code>fieldset</code>). Korzysta z danych kontaktowych konta, posiada walidację HTML5 + 3 reguły JS oraz dynamiczne podsumowanie. W dni robocze serwer porównuje alerty z bieżącymi tabelami NBP i wysyła e-mail, gdy warunek jest spełniony.
             </p>
           </article>
 
@@ -161,7 +161,7 @@
               </div>
             </div>
             <p class="modul-opis">
-              System kont użytkowników oparty na backendzie Node/Express i bazie PostgreSQL (deploy na Render). Obsługuje rejestrację z danymi kontaktowymi (e-mail, telefon), wskaźnik siły hasła oraz bezpieczne logowanie przez <code>/api/login</code> i <code>/api/register</code>.
+              System kont użytkowników oparty na backendzie Node/Express i bazie PostgreSQL (deploy na Render). Obsługuje rejestrację z danymi konta (imię i nazwisko, e-mail), wskaźnik siły hasła oraz bezpieczne logowanie przez <code>/api/login</code> i <code>/api/register</code>.
             </p>
           </article>
 
@@ -173,7 +173,7 @@
               </div>
             </div>
             <p class="modul-opis">
-              Metadane projektu, wykaz technologii, szczegółowa specyfikacja źródeł danych NBP, podział ról w zespole projektowym oraz kompletna lista kontrolna spełnienia wymagań regulaminowych.
+              Metadane projektu, wykaz technologii, szczegółowa specyfikacja źródeł danych NBP, podział ról w zespole projektowym oraz instrukcja uruchomienia.
             </p>
           </article>
         </div>
@@ -197,7 +197,7 @@
                 <span class="tech-badge badge-css">CSS3</span>
                 <strong>Nowoczesny Design System</strong>
               </div>
-              <p>System zmiennych CSS, zaawansowane siatki CSS Grid i układy Flexbox, płynne przejścia <code>transition</code>, animacje kluczowe oraz responsywność (4 reguły <code>@media</code> dla urządzeń mobilnych).</p>
+              <p>System zmiennych CSS, zaawansowane siatki CSS Grid i układy Flexbox, płynne przejścia <code>transition</code>, animacje kluczowe oraz responsywność (reguły <code>@media</code> dla tabletów i telefonów).</p>
             </div>
 
             <div class="technologia-boks">
@@ -255,7 +255,7 @@
                 <h3 class="rola-tytul">Architektura widoków i stylizacja</h3>
               </div>
               <ul class="lista-roli">
-                <li>Opracowanie semantycznej struktury 5 plików HTML5 (<code>index.html</code>, <code>dane.html</code>, <code>analiza.html</code>, <code>formularz.html</code>, <code>o-projekcie.html</code>).</li>
+                <li>Opracowanie semantycznej struktury 7 plików HTML5 (<code>index.html</code>, <code>dane.html</code>, <code>analiza.html</code>, <code>formularz.html</code>, <code>o-projekcie.html</code>, <code>logowanie.html</code>, <code>rejestracja.html</code>).</li>
                 <li>Implementacja kompletnego arkusza stylów <code>css/style.css</code> (zmienne motywu, Flexbox, Grid, responsywność).</li>
                 <li>Przygotowanie wektorowych grafik SVG w katalogu <code>img/</code> (logo, ilustracje hero, 20 flag państw).</li>
                 <li>Implementacja logiki walidacji formularza i generowania podsumowania (<code>js/formularz.js</code>).</li>
@@ -285,13 +285,16 @@
         <div class="panel-informacyjny-tresc">
           <h3 id="naglowek-uruchomienie" class="aside-tytul">Instrukcja uruchomienia projektu</h3>
           <p>
-            Projekt nie wymaga kompilacji, instalacji środowiska Node.js ani uruchamiania serwera lokalnego. Aby uruchomić aplikację:
+            Aplikacja działa online na platformie Render (serwer Node.js + Express i baza PostgreSQL). Aby uruchomić ją lokalnie:
           </p>
           <ol class="lista-cech">
-            <li>Sklonuj lub pobierz repozytorium na dysk komputera.</li>
-            <li>Otwórz plik <code>index.html</code> w dowolnej nowoczesnej przeglądarce internetowej (Google Chrome, Mozilla Firefox, Microsoft Edge, Safari).</li>
-            <li>Nawiguj pomiędzy podstronami za pomocą głównego menu umieszczonego w nagłówku strony.</li>
+            <li>Sklonuj repozytorium i zainstaluj zależności poleceniem <code>npm install</code> (wymagany Node.js 20+).</li>
+            <li>Uruchom serwer poleceniem <code>npm start</code>, ustawiając zmienną <code>DATABASE_URL</code> na adres bazy PostgreSQL. Tabele utworzą się automatycznie.</li>
+            <li>Otwórz w przeglądarce adres <code>http://localhost:3000</code>.</li>
           </ol>
+          <p>
+            Bez serwera można też otworzyć plik <code>public/index.html</code> bezpośrednio w przeglądarce. Działają wtedy kalkulator, tabela i analiza, ale nie logowanie ani zapis alertów.
+          </p>
         </div>
       </aside>
 
