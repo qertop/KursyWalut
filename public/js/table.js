@@ -108,13 +108,7 @@ function wypelnijListeWalut() {
   wszystkie.value = "wszystkie";
   wszystkie.textContent = "Wszystkie waluty (" + waluty.length + ")";
   lista.appendChild(wszystkie);
-
-  waluty.forEach(function (kod) {
-    const opcja = document.createElement("option");
-    opcja.value = kod;
-    opcja.textContent = kod + " - " + nazwyWalut[kod];
-    lista.appendChild(opcja);
-  });
+  wypelnijListeWalutOpcjami(lista, waluty);
 }
 
 /**

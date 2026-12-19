@@ -81,15 +81,8 @@ function formatujKwote(kwota) {
  */
 function wypelnijListeKalkulatora(id, domyslna) {
   const lista = document.getElementById(id);
-  const kody = listaWalut().concat(["PLN"]);
   lista.textContent = "";
-  kody.forEach(function (kod) {
-    const opcja = document.createElement("option");
-    opcja.value = kod;
-    opcja.textContent = kod + " - " + nazwyWalut[kod];
-    opcja.selected = kod === domyslna;
-    lista.appendChild(opcja);
-  });
+  wypelnijListeWalutOpcjami(lista, listaWalut().concat(["PLN"]), domyslna);
 }
 
 /**
