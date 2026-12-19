@@ -47,7 +47,7 @@ Wszystkie wywołania wysyłają `credentials: "same-origin"` i `Content-Type: ap
 - `POST /api/register` — body: `{ imieNazwisko, email, telefon, haslo }` → `201/200` `{ uzytkownik: { imieNazwisko, email, telefon } }` lub błąd `{ blad: "..." }`
 - `POST /api/login` — body: `{ email, haslo }` → `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` lub `401` `{ blad: "..." }`
 - `POST /api/logout` — kończy sesję (`200`)
-- `GET /api/me` — zwraca `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` dla zalogowanego albo `401` dla gościa
+- `GET /api/me` — zwraca `200` `{ uzytkownik: { imieNazwisko, email, telefon } }` dla zalogowanego albo `200` `{ uzytkownik: null }` dla gościa (bez `401`, żeby konsola przeglądarki była czysta)
 - `POST /api/alerty` *(opcjonalnie)* — zapisuje alert dla zalogowanego użytkownika (`{ waluta, rodzajKursu, kierunek, prog, kwota, dataWaznosci, kanal, czestotliwosc, uwagi, zgodaMarketing }`)
 
 Klasy CSS: `kebab-case` (np. `karta-waluty`). Funkcje i zmienne JS: `camelCase`, konsekwentnie w jednym języku w całym projekcie.

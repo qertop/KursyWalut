@@ -32,8 +32,14 @@ Projekt zrealizowany w ramach przedmiotu **Aplikacje internetowe** (kierunek: *I
 
 ## Uruchomienie i hosting
 
-- **Lokalnie (podgląd statyczny):** otwórz `public/index.html` bezpośrednio w dowolnej nowoczesnej przeglądarce (Chrome, Firefox, Edge, Safari) — wszystkie ścieżki są względne.
-- **Z backendem (Node + Express / Render):** aplikacja hostowana jest jako Web Service na **Render** z bazą **PostgreSQL**. Darmowy serwer przechodzi w stan uśpienia po 15 minutach bezczynności, więc pierwsze wejście / logowanie może potrwać ok. 30 sekund.
+- **Lokalnie (podgląd statyczny):** otwórz `public/index.html` bezpośrednio w przeglądarce. Działają kalkulator, tabela i analiza; logowanie i zapis alertów wymagają serwera.
+- **Lokalnie z backendem:** potrzebny Node.js 20+ i PostgreSQL.
+
+      npm install
+      DATABASE_URL=postgres://uzytkownik:haslo@localhost:5432/kursywalut npm start
+
+  Strona będzie pod `http://localhost:3000`. Tabele (`db/schema.sql`) tworzą się automatycznie przy starcie serwera.
+- **Render:** Web Service (`npm install` / `npm start`) połączony z bazą Render PostgreSQL. Zmienne środowiskowe: `DATABASE_URL` (Internal Database URL), `SESSION_SECRET` (losowy ciąg), `NODE_ENV=production`. Darmowy serwer przechodzi w stan uśpienia po 15 minutach bezczynności, więc pierwsze wejście może potrwać ok. 30 sekund.
 
 ## Technologie i źródła
 
