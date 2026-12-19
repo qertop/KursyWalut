@@ -15,6 +15,15 @@ CREATE TABLE IF NOT EXISTS uzytkownicy (
 -- Usuwamy kolumnę także z bazy utworzonej wcześniejszą wersją schematu.
 ALTER TABLE uzytkownicy DROP COLUMN IF EXISTS telefon;
 
+-- Potwierdzanie adresu e-mail (link aktywacyjny). Konta założone przed wprowadzeniem
+-- potwierdzania dostają TRUE (DEFAULT przy dodaniu kolumny), nowe konta zapisują FALSE jawnie w INSERT.
+ALTER TABLE uzytkownicy ADD COLUMN IF NOT EXISTS email_potwierdzony BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE uzytkownicy ALTER COLUMN email_potwierdzony SET DEFAULT FALSE;
+-- Przechowujemy wyłącznie skrót SHA-256 tokenu, nie sam token
+ALTER TABLE uzytkownicy ADD COLUMN IF NOT EXISTS token_potwierdzenia CHAR(64);
+ALTER TABLE uzytkownicy ADD COLUMN IF NOT EXISTS token_wygasa TIMESTAMPTZ;
+CREATE INDEX IF NOT EXISTS idx_uzytkownicy_token ON uzytkownicy (token_potwierdzenia);
+
 -- Alerty kursowe zapisane z formularz.html (jeden użytkownik może mieć wiele alertów)
 CREATE TABLE IF NOT EXISTS alerty (
   id              SERIAL PRIMARY KEY,

@@ -122,7 +122,7 @@
 
                 <div class="grupa-pol">
                   <label for="alert-rodzaj-kursu" class="etykieta-pola">Podstawa notowania <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
-                  <select id="alert-rodzaj-kursu" name="rodzajKursu" class="pole-wyboru" required>
+                  <select id="alert-rodzaj-kursu" name="rodzajKursu" class="pole-wyboru">
                     <option value="sredni" selected>Kurs średni NBP (Tabela A)</option>
                     <option value="sprzedaz">Kurs sprzedaży NBP (Tabela C)</option>
                     <option value="kupno">Kurs kupna NBP (Tabela C)</option>
@@ -262,6 +262,22 @@
 
         <!-- Pasek boczny (aside): Jak działają alerty i FAQ -->
         <aside class="panel-boczny-pomoc" aria-labelledby="naglowek-pomocy">
+          <!-- Zarządzanie alertami i kontem (RODO): widoczne tylko po zalogowaniu -->
+          <div id="moje-konto" class="karta-pomocy karta-moje-konto" hidden>
+            <h3 class="pomoc-tytul">Moje alerty</h3>
+            <p id="moje-alerty-pusto" class="pole-podpowiedz">Nie masz jeszcze żadnych alertów.</p>
+            <ul id="moje-alerty-lista" class="lista-moich-alertow"></ul>
+            <p id="moje-konto-komunikat" class="alert-komunikat" hidden></p>
+            <details class="usun-konto">
+              <summary>Usuń konto i wszystkie dane</summary>
+              <form id="formularz-usun-konto" class="formularz-usun-konto">
+                <label for="usun-konto-haslo" class="etykieta-pola">Potwierdź hasłem:</label>
+                <input type="password" id="usun-konto-haslo" class="pole-tekstowe" required autocomplete="current-password">
+                <button type="submit" class="przycisk przycisk-drugorzedny przycisk-niebezpieczny">Usuń konto na stałe</button>
+              </form>
+            </details>
+          </div>
+
           <div class="karta-pomocy">
             <h3 id="naglowek-pomocy" class="pomoc-tytul">Jak działa system alertów?</h3>
             <ol class="lista-krokow-alertu">

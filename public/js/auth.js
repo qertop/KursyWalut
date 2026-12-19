@@ -52,17 +52,26 @@ function ukryjKomunikatAuth(idKontenera) {
   kontener.textContent = "";
 }
 
+const MIN_DLUGOSC_HASLA = 10;
+
 /**
  * Ocenia siłę hasła w skali 0–4 (długość, małe/wielkie litery, cyfry, znaki specjalne).
  * @param {string} haslo - hasło wpisane przez użytkownika
  * @returns {Object} { punkty, etykieta, klasa }
  */
 function ocenSileHasla(haslo) {
-  let punkty = 0;
-  if (haslo.length >= 8) { punkty += 1; }
-  if (/[A-ZĄĆĘŁŃÓŚŹŻ]/.test(haslo)) { punkty += 1; }
-  if (/[0-9]/.test(haslo)) { punkty += 1; }
-  if (/[^A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż]/.test(haslo) || haslo.length >= 12) { punkty += 1; }
+  // Długość liczy się najbardziej (NIST SP 800-63B); rodzaje znaków tylko ją uzupełniają
+  if (haslo.length < MIN_DLUGOSC_HASLA) {
+    return { punkty: 0, etykieta: "Zbyt krótkie (minimum " + MIN_DLUGOSC_HASLA + " znaków)", klasa: "sila-slaba" };
+  }
+  const litery = haslo.toLowerCase().replace(/[^a-ząćęłńóśźż]/g, "");
+  if (litery.length < 4 || new Set(haslo.toLowerCase()).size < 4) {
+    return { punkty: 1, etykieta: "Słabe hasło (za mało liter lub powtarzające się znaki)", klasa: "sila-slaba" };
+  }
+  let punkty = 1;
+  if (haslo.length >= 14) { punkty += 1; }
+  if (/[A-ZĄĆĘŁŃÓŚŹŻ]/.test(haslo) && /[a-ząćęłńóśźż]/.test(haslo)) { punkty += 1; }
+  if (/[0-9]/.test(haslo) || /[^A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż]/.test(haslo)) { punkty += 1; }
 
   const opisy = [
     { etykieta: "Zbyt krótkie", klasa: "sila-slaba" },
@@ -88,7 +97,7 @@ function odswiezSileHasla() {
   if (!haslo) {
     wypelnienie.style.width = "0%";
     wypelnienie.className = "pasek-sily-wypelnienie";
-    tekst.textContent = "Minimum 8 znaków, co najmniej 1 wielka litera i 1 cyfra.";
+    tekst.textContent = "Minimum " + MIN_DLUGOSC_HASLA + " znaków. Najlepiej kilka losowych słów, np. „zielony-rower-pada-deszcz”.";
     return;
   }
   const ocena = ocenSileHasla(haslo);
@@ -196,8 +205,8 @@ async function obsluzRejestracje(zdarzenie) {
     document.getElementById("rej-email").focus();
     return;
   }
-  if (haslo.length < 8 || !/[A-ZĄĆĘŁŃÓŚŹŻ]/.test(haslo) || !/[0-9]/.test(haslo)) {
-    pokazKomunikatAuth("rej-komunikat", "Hasło musi mieć minimum 8 znaków oraz zawierać co najmniej jedną wielką literę i jedną cyfrę.", "blad");
+  if (haslo.length < MIN_DLUGOSC_HASLA) {
+    pokazKomunikatAuth("rej-komunikat", "Hasło musi mieć co najmniej " + MIN_DLUGOSC_HASLA + " znaków.", "blad");
     document.getElementById("rej-haslo").focus();
     return;
   }
@@ -242,7 +251,13 @@ async function obsluzRejestracje(zdarzenie) {
     }
 
     const cel = pobierzBezpiecznyPowrot();
-    if (dane.uzytkownik || dane.user || dane.zalogowany) {
+    if (dane.wymagaPotwierdzenia) {
+      // Konto aktywuje się dopiero po kliknięciu linku z e-maila
+      pokazKomunikatAuth("rej-komunikat", dane.komunikat || "Sprawdź skrzynkę e-mail i kliknij link aktywacyjny.", "sukces");
+      form.reset();
+      odswiezSileHasla();
+      przycisk.disabled = false;
+    } else if (dane.uzytkownik || dane.user || dane.zalogowany) {
       const uzytkownik = dane.uzytkownik || dane.user || { imieNazwisko: imieNazwisko, email: email };
       if (window.KursyAuth) {
         window.KursyAuth.ustawSesje(uzytkownik);
@@ -287,6 +302,12 @@ document.addEventListener("DOMContentLoaded", function () {
   podepnijPrzelacznikiHasla();
 
   const formLogowania = document.getElementById("formularz-logowania");
+  const potwierdzenie = new URLSearchParams(window.location.search).get("potwierdzenie");
+  if (formLogowania && potwierdzenie === "ok") {
+    pokazKomunikatAuth("login-komunikat", "Adres e-mail został potwierdzony. Możesz się teraz zalogować.", "sukces");
+  } else if (formLogowania && potwierdzenie === "blad") {
+    pokazKomunikatAuth("login-komunikat", "Link aktywacyjny jest nieprawidłowy lub wygasł. Zaloguj się, a wyślemy nowy.", "blad");
+  }
   if (formLogowania) {
     formLogowania.addEventListener("submit", obsluzLogowanie);
     formLogowania.addEventListener("input", function () {

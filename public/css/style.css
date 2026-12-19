@@ -1376,6 +1376,7 @@ img {
 }
 
 .wskaznik-etykieta {
+  margin: 0;
   font: var(--tekst-etykieta);
   font-weight: 600;
   opacity: 0.75;
@@ -2022,6 +2023,58 @@ img {
   border-radius: var(--promien);
   padding: var(--odstep-4);
   box-shadow: var(--cien);
+}
+
+/* Karta „Moje alerty” i usuwanie konta na stronie formularza */
+.karta-moje-konto {
+  margin-bottom: var(--odstep-4);
+}
+
+.lista-moich-alertow {
+  list-style: none;
+  margin: 0 0 var(--odstep-3);
+  padding: 0;
+}
+
+.lista-moich-alertow li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--odstep-2);
+  padding: var(--odstep-2) 0;
+  border-bottom: 1px solid var(--kolor-obramowanie);
+}
+
+.przycisk-usun-alert {
+  background: none;
+  border: 1px solid var(--kolor-obramowanie);
+  border-radius: var(--promien);
+  color: var(--kolor-spadek-tekst);
+  cursor: pointer;
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+}
+
+.przycisk-usun-alert:hover,
+.przycisk-usun-alert:focus-visible {
+  border-color: var(--kolor-spadek-tekst);
+}
+
+.usun-konto summary {
+  cursor: pointer;
+  color: var(--kolor-spadek-tekst);
+}
+
+.formularz-usun-konto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--odstep-2);
+  margin-top: var(--odstep-2);
+}
+
+.przycisk-niebezpieczny {
+  color: var(--kolor-spadek-tekst);
+  border-color: var(--kolor-spadek-tekst);
 }
 
 .pomoc-tytul {

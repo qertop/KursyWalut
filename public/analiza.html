@@ -75,7 +75,7 @@
           <span class="podpowiedz-filtrow">Wybierz parę walutową oraz horyzont czasowy</span>
         </div>
 
-        <form class="formularz-analizy" id="formularz-analizy" onsubmit="return false;">
+        <form class="formularz-analizy" id="formularz-analizy" data-bez-wysylki>
           <div class="siatka-kontroli-analizy">
             <!-- Waluta do analizy -->
             <div class="grupa-filtra">
@@ -133,7 +133,7 @@
           <!-- Wskaźnik: Kurs minimalny -->
           <article class="karta-wskaznika">
             <div class="karta-wskaznika-naglowek">
-              <span class="wskaznik-etykieta">Kurs minimalny (Min)</span>
+              <h3 class="wskaznik-etykieta">Kurs minimalny (Min)</h3>
               <span class="ikona-wskaznika ikona-min" aria-hidden="true">&#x25BC;</span>
             </div>
             <div class="wskaznik-wartosc-blok">
@@ -147,7 +147,7 @@
           <!-- Wskaźnik: Kurs maksymalny -->
           <article class="karta-wskaznika">
             <div class="karta-wskaznika-naglowek">
-              <span class="wskaznik-etykieta">Kurs maksymalny (Max)</span>
+              <h3 class="wskaznik-etykieta">Kurs maksymalny (Max)</h3>
               <span class="ikona-wskaznika ikona-max" aria-hidden="true">&#x25B2;</span>
             </div>
             <div class="wskaznik-wartosc-blok">
@@ -161,7 +161,7 @@
           <!-- Wskaźnik: Kurs średni -->
           <article class="karta-wskaznika">
             <div class="karta-wskaznika-naglowek">
-              <span class="wskaznik-etykieta">Średnia arytmetyczna (&mu;)</span>
+              <h3 class="wskaznik-etykieta">Średnia arytmetyczna (&mu;)</h3>
               <span class="ikona-wskaznika ikona-srednia" aria-hidden="true">&#x2248;</span>
             </div>
             <div class="wskaznik-wartosc-blok">
@@ -175,7 +175,7 @@
           <!-- Wskaźnik: Zmiana w okresie -->
           <article class="karta-wskaznika">
             <div class="karta-wskaznika-naglowek">
-              <span class="wskaznik-etykieta">Zmiana w okresie (&Delta;)</span>
+              <h3 class="wskaznik-etykieta">Zmiana w okresie (&Delta;)</h3>
               <span class="odznaka-zmiany odznaka-wzrost">+2.48%</span>
             </div>
             <div class="wskaznik-wartosc-blok">
@@ -189,7 +189,7 @@
           <!-- Wskaźnik 5: Amplituda / Rozstęp -->
           <article class="karta-wskaznika">
             <div class="karta-wskaznika-naglowek">
-              <span class="wskaznik-etykieta">Rozstęp notowań (Max - Min)</span>
+              <h3 class="wskaznik-etykieta">Rozstęp notowań (Max - Min)</h3>
               <span class="ikona-wskaznika ikona-rozstep" aria-hidden="true">&#x2195;</span>
             </div>
             <div class="wskaznik-wartosc-blok">
@@ -267,7 +267,7 @@
             <span class="etykieta-podreczna">Zestawienie parametrów rynkowych</span>
           </header>
 
-          <form class="formularz-porownania" id="formularz-porownania" onsubmit="return false;">
+          <form class="formularz-porownania" id="formularz-porownania" data-bez-wysylki>
             <div class="wiersz-wyboru-par">
               <div class="pole-pary">
                 <label for="porownaj-waluta-a" class="etykieta-filtra">Waluta A:</label>

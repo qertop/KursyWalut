@@ -217,6 +217,14 @@ document.addEventListener("DOMContentLoaded", function () {
     przycisk.addEventListener("click", przelaczMotyw);
   }
 
+  // Formularze działające tylko w JavaScripcie (kalkulator, filtry, analiza) nie mogą przeładować strony.
+  // Zastępuje dawne atrybuty onsubmit="return false;", które blokuje polityka CSP (script-src-attr 'none').
+  document.querySelectorAll("form[data-bez-wysylki]").forEach(function (formularz) {
+    formularz.addEventListener("submit", function (zdarzenie) {
+      zdarzenie.preventDefault();
+    });
+  });
+
   // Natychmiastowe odświeżenie nagłówka z cache, a następnie weryfikacja na serwerze
   aktualizujNaglowekKonta(pobierzZalogowanegoUzytkownika());
   sprawdzSesje();

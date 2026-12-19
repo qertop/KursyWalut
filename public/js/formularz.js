@@ -420,6 +420,122 @@ async function obsluzWyslanieAlertu(zdarzenie) {
 
   ukryjBlad();
   pokazPodsumowanieAlertu(form, uzytkownik, daneAlertu);
+  odswiezMojeAlerty();
+}
+
+/* ---------- Moje alerty i usuwanie konta (RODO) ---------- */
+
+const OPISY_KIERUNKU = { powyzej: "≥", ponizej: "≤" };
+
+/**
+ * Pokazuje komunikat w karcie „Moje alerty”.
+ * @param {string} tresc - treść komunikatu
+ * @param {string} typ - "blad", "sukces" albo "info"
+ */
+function pokazKomunikatKonta(tresc, typ) {
+  const kontener = document.getElementById("moje-konto-komunikat");
+  if (!kontener) {
+    return;
+  }
+  kontener.textContent = tresc;
+  kontener.className = "alert-komunikat alert-komunikat-" + typ;
+  kontener.removeAttribute("hidden");
+}
+
+/**
+ * Pobiera alerty zalogowanego użytkownika (GET /api/alerty) i wyświetla je z przyciskiem „Usuń”.
+ */
+async function odswiezMojeAlerty() {
+  const karta = document.getElementById("moje-konto");
+  const lista = document.getElementById("moje-alerty-lista");
+  const pusto = document.getElementById("moje-alerty-pusto");
+  if (!karta || !lista || czyTrybLokalny() || !pobierzAktywneKonto()) {
+    if (karta) { karta.setAttribute("hidden", "true"); }
+    return;
+  }
+  try {
+    const odpowiedz = await fetch("/api/alerty", { credentials: "same-origin" });
+    if (!odpowiedz.ok) {
+      karta.setAttribute("hidden", "true");
+      return;
+    }
+    const dane = await odpowiedz.json();
+    lista.textContent = "";
+    dane.alerty.forEach(function (alert) {
+      const element = document.createElement("li");
+      const opis = document.createElement("span");
+      opis.textContent = alert.waluta + " " + (OPISY_KIERUNKU[alert.kierunek] || "") + " " +
+        formatujProgKursu(alert.prog) + " zł" + (alert.aktywny ? "" : " (nieaktywny)");
+      const przycisk = document.createElement("button");
+      przycisk.type = "button";
+      przycisk.className = "przycisk-usun-alert";
+      przycisk.textContent = "Usuń";
+      przycisk.setAttribute("aria-label", "Usuń alert " + opis.textContent);
+      przycisk.addEventListener("click", function () {
+        usunAlert(alert.id, przycisk);
+      });
+      element.appendChild(opis);
+      element.appendChild(przycisk);
+      lista.appendChild(element);
+    });
+    if (pusto) { pusto.hidden = dane.alerty.length > 0; }
+    karta.removeAttribute("hidden");
+  } catch (e) {
+    karta.setAttribute("hidden", "true");
+  }
+}
+
+/**
+ * Usuwa alert (DELETE /api/alerty/:id) i odświeża listę.
+ * @param {number} id - identyfikator alertu
+ * @param {HTMLButtonElement} przycisk - przycisk, który wywołał akcję
+ */
+async function usunAlert(id, przycisk) {
+  przycisk.disabled = true;
+  try {
+    const odpowiedz = await fetch("/api/alerty/" + encodeURIComponent(id), { method: "DELETE", credentials: "same-origin" });
+    if (!odpowiedz.ok) {
+      pokazKomunikatKonta("Nie udało się usunąć alertu.", "blad");
+      przycisk.disabled = false;
+      return;
+    }
+    await odswiezMojeAlerty();
+  } catch (e) {
+    pokazKomunikatKonta("Brak połączenia z serwerem.", "blad");
+    przycisk.disabled = false;
+  }
+}
+
+/**
+ * Trwale usuwa konto po potwierdzeniu hasłem (DELETE /api/konto).
+ * @param {Event} zdarzenie - zdarzenie submit
+ */
+async function obsluzUsuniecieKonta(zdarzenie) {
+  zdarzenie.preventDefault();
+  const pole = document.getElementById("usun-konto-haslo");
+  const przycisk = zdarzenie.currentTarget.querySelector("button[type=submit]");
+  przycisk.disabled = true;
+  try {
+    const odpowiedz = await fetch("/api/konto", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ haslo: pole.value })
+    });
+    const dane = await odpowiedz.json().catch(function () { return {}; });
+    if (!odpowiedz.ok) {
+      pokazKomunikatKonta(dane.blad || "Nie udało się usunąć konta.", "blad");
+      przycisk.disabled = false;
+      return;
+    }
+    if (window.KursyAuth) {
+      window.KursyAuth.ustawSesje(null);
+    }
+    window.location.href = "index.html";
+  } catch (e) {
+    pokazKomunikatKonta("Brak połączenia z serwerem.", "blad");
+    przycisk.disabled = false;
+  }
 }
 
 // Inicjalizacja zdarzeń po załadowaniu DOM
@@ -436,7 +552,14 @@ document.addEventListener("DOMContentLoaded", function () {
   zaktualizujWidokDostepu(pobierzAktywneKonto());
   document.addEventListener("kursywalut:zmianaSesji", function (zdarzenie) {
     zaktualizujWidokDostepu(zdarzenie.detail || pobierzAktywneKonto());
+    odswiezMojeAlerty();
   });
+  odswiezMojeAlerty();
+
+  const formUsunKonto = document.getElementById("formularz-usun-konto");
+  if (formUsunKonto) {
+    formUsunKonto.addEventListener("submit", obsluzUsuniecieKonta);
+  }
 
   form.addEventListener("submit", obsluzWyslanieAlertu);
 

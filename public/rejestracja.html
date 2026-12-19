@@ -108,19 +108,19 @@
                 <div class="grupa-pol">
                   <label for="rej-haslo" class="etykieta-pola">Hasło <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
                   <div class="pole-haslo-kontener">
-                    <input type="password" id="rej-haslo" name="haslo" class="pole-tekstowe" required minlength="8" placeholder="Minimum 8 znaków" autocomplete="new-password">
+                    <input type="password" id="rej-haslo" name="haslo" class="pole-tekstowe" required minlength="10" placeholder="Minimum 10 znaków" autocomplete="new-password">
                     <button type="button" class="przycisk-pokaz-haslo" data-cel="rej-haslo" aria-pressed="false" aria-label="Pokaż lub ukryj hasło">Pokaż</button>
                   </div>
                   <div class="pasek-sily-hasla" aria-hidden="true">
                     <div id="pasek-sily-hasla-wypelnienie" class="pasek-sily-wypelnienie"></div>
                   </div>
-                  <span id="tekst-sily-hasla" class="pole-podpowiedz">Minimum 8 znaków, co najmniej 1 wielka litera i 1 cyfra.</span>
+                  <span id="tekst-sily-hasla" class="pole-podpowiedz">Minimum 10 znaków. Najlepiej kilka losowych słów, np. „zielony-rower-pada-deszcz”.</span>
                 </div>
 
                 <div class="grupa-pol">
                   <label for="rej-haslo-powtorz" class="etykieta-pola">Powtórz hasło <span class="znak-wymagane" aria-hidden="true">*</span>:</label>
                   <div class="pole-haslo-kontener">
-                    <input type="password" id="rej-haslo-powtorz" name="hasloPowtorz" class="pole-tekstowe" required minlength="8" placeholder="Wpisz hasło ponownie" autocomplete="new-password">
+                    <input type="password" id="rej-haslo-powtorz" name="hasloPowtorz" class="pole-tekstowe" required minlength="10" placeholder="Wpisz hasło ponownie" autocomplete="new-password">
                     <button type="button" class="przycisk-pokaz-haslo" data-cel="rej-haslo-powtorz" aria-pressed="false" aria-label="Pokaż lub ukryj powtórzone hasło">Pokaż</button>
                   </div>
                   <span class="pole-podpowiedz">Musi być identyczne z hasłem obok</span>
@@ -159,7 +159,7 @@
               </li>
               <li>
                 <strong>2. Wymagania silnego hasła</strong>
-                <p>Użyj co najmniej 8 znaków, w tym wielkiej litery i cyfry. Hasła są zabezpieczane po stronie serwera przed zapisem w bazie PostgreSQL.</p>
+                <p>Użyj co najmniej 10 znaków; serwer odrzuca hasła popularne i łatwe do odgadnięcia. Hasła są zapisywane w bazie wyłącznie jako skrót bcrypt. Po rejestracji wyślemy link aktywacyjny na podany adres e-mail.</p>
               </li>
               <li>
                 <strong>3. Ochrona przed nadużyciami</strong>
